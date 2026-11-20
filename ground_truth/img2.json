@@ -1,0 +1,3 @@
+{"file": "imgs/img2.png", "case": "2 different layout (Qty, fields reordered)",
+ "lines": [{"po_number": "PO-562447", "source_ticket_id": "DT-284918", "date": "2026-11-06",
+            "item": "HL3 Hot Mix Asphalt", "quantity": 24.75, "unit": "tonne"}]}

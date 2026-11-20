@@ -1,0 +1,153 @@
+{
+ "source_file": "imgs/img1.png",
+ "service": "azure-di/prebuilt-layout",
+ "model_version": null,
+ "lines": [
+  {
+   "line_no": 1,
+   "po_number": {
+    "raw": "PO-561904",
+    "value": "PO-561904",
+    "confidence": 0.997,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       355,
+       436,
+       494,
+       436,
+       494,
+       463,
+       355,
+       463
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "source_ticket_id": {
+    "raw": "DT-284731",
+    "value": "DT-284731",
+    "confidence": 0.998,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       355,
+       386,
+       491,
+       386,
+       491,
+       413,
+       355,
+       413
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "date": {
+    "raw": "November 4, 2026",
+    "value": "2026-11-04",
+    "confidence": 0.997,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       354,
+       483,
+       582,
+       484,
+       582,
+       513,
+       354,
+       512
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "item": {
+    "raw": "Granular A",
+    "value": "Granular A",
+    "confidence": 0.994,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       57,
+       748,
+       512,
+       749,
+       513,
+       817,
+       56,
+       816
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "quantity": {
+    "raw": "18.50",
+    "value": 18.5,
+    "confidence": 0.995,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       512,
+       749,
+       784,
+       750,
+       784,
+       817,
+       513,
+       817
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "unit": {
+    "raw": "tonnes",
+    "value": "tonne",
+    "confidence": 0.998,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       784,
+       750,
+       1046,
+       750,
+       1046,
+       818,
+       784,
+       817
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   }
+  }
+ ],
+ "raw_response_path": "runs\\20261112T213257Z\\adi-layout\\img1.raw.json",
+ "extracted_at": "2026-11-12T21:35:46+00:00",
+ "warnings": [],
+ "schema_version": "1.0",
+ "needs_review": false
+}

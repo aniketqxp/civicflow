@@ -1,0 +1,5 @@
+{"file": "imgs/img3.png", "case": "3 two line items; 'Ton' (short ton) is NOT 'tonne'",
+ "lines": [{"po_number": "PO-009873", "source_ticket_id": "DT-103487", "date": "2025-01-28",
+            "item": "Crushed Aggregate Base (3/4\" Class II)", "quantity": 20, "unit": "ton"},
+           {"po_number": "PO-009873", "source_ticket_id": "DT-103487", "date": "2025-01-28",
+            "item": "Ready-Mix Concrete (3,000 psi)", "quantity": 10, "unit": "cy"}]}

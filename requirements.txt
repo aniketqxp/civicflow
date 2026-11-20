@@ -1,0 +1,5 @@
+azure-ai-documentintelligence==1.0.2
+python-dotenv>=1.0
+pytest>=8
+flask>=3.0
+openpyxl>=3.1

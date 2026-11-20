@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "extraction-ui", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["-m", "app.server"], "port": 5000}
+  ]
+}

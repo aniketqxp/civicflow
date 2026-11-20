@@ -1,0 +1,155 @@
+{
+ "source_file": "imgs/img5.png",
+ "service": "azure-di/prebuilt-layout",
+ "model_version": null,
+ "lines": [
+  {
+   "line_no": 1,
+   "po_number": {
+    "raw": "PO-009875",
+    "value": "PO-009875",
+    "confidence": 0.998,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       638,
+       336,
+       798,
+       326,
+       800,
+       355,
+       640,
+       365
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "source_ticket_id": {
+    "raw": "DT-103490",
+    "value": "DT-103490",
+    "confidence": 0.998,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       219,
+       359,
+       378,
+       351,
+       380,
+       379,
+       220,
+       388
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "date": {
+    "raw": "Jan 30, 2025",
+    "value": "2025-01-30",
+    "confidence": 0.996,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1047,
+       315,
+       1226,
+       300,
+       1228,
+       331,
+       1050,
+       345
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "item": {
+    "raw": "Aluminum Fence Panel (6' x 8')",
+    "value": "Aluminum Fence Panel (6' x 8')",
+    "confidence": 0.607,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       107,
+       678,
+       771,
+       631,
+       776,
+       718,
+       109,
+       764
+      ]
+     }
+    ],
+    "needs_review": true,
+    "review_reasons": [
+     "low confidence (0.61)"
+    ]
+   },
+   "quantity": {
+    "raw": "75",
+    "value": 75,
+    "confidence": 0.999,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       771,
+       631,
+       1105,
+       608,
+       1112,
+       694,
+       776,
+       718
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "unit": {
+    "raw": "pcs",
+    "value": "pcs",
+    "confidence": 0.996,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1105,
+       608,
+       1334,
+       594,
+       1346,
+       678,
+       1112,
+       694
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   }
+  }
+ ],
+ "raw_response_path": "runs\\20261112T213257Z\\adi-layout\\img5.raw.json",
+ "extracted_at": "2026-11-12T21:35:46+00:00",
+ "warnings": [],
+ "schema_version": "1.0",
+ "needs_review": true
+}

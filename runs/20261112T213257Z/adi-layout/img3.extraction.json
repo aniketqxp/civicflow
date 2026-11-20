@@ -1,0 +1,296 @@
+{
+ "source_file": "imgs/img3.png",
+ "service": "azure-di/prebuilt-layout",
+ "model_version": null,
+ "lines": [
+  {
+   "line_no": 1,
+   "po_number": {
+    "raw": "PO-009873",
+    "value": "PO-009873",
+    "confidence": 0.996,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1198,
+       283,
+       1374,
+       283,
+       1374,
+       315,
+       1198,
+       315
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "source_ticket_id": {
+    "raw": "DT-103487",
+    "value": "DT-103487",
+    "confidence": 0.996,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1198,
+       223,
+       1369,
+       223,
+       1369,
+       255,
+       1198,
+       255
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "date": {
+    "raw": "Jan 28, 2025",
+    "value": "2025-01-28",
+    "confidence": 0.996,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1198,
+       345,
+       1395,
+       344,
+       1395,
+       378,
+       1198,
+       378
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "item": {
+    "raw": "Crushed Aggregate Base (3/4\" Class II)",
+    "value": "Crushed Aggregate Base (3/4\" Class II)",
+    "confidence": 0.704,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       158,
+       569,
+       1036,
+       569,
+       1036,
+       647,
+       158,
+       647
+      ]
+     }
+    ],
+    "needs_review": true,
+    "review_reasons": [
+     "low confidence (0.70)"
+    ]
+   },
+   "quantity": {
+    "raw": "20.00",
+    "value": 20,
+    "confidence": 0.999,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1036,
+       569,
+       1286,
+       569,
+       1286,
+       647,
+       1036,
+       647
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "unit": {
+    "raw": "Ton",
+    "value": "ton",
+    "confidence": 0.998,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1286,
+       569,
+       1509,
+       569,
+       1509,
+       647,
+       1286,
+       647
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   }
+  },
+  {
+   "line_no": 2,
+   "po_number": {
+    "raw": "PO-009873",
+    "value": "PO-009873",
+    "confidence": 0.996,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1198,
+       283,
+       1374,
+       283,
+       1374,
+       315,
+       1198,
+       315
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "source_ticket_id": {
+    "raw": "DT-103487",
+    "value": "DT-103487",
+    "confidence": 0.996,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1198,
+       223,
+       1369,
+       223,
+       1369,
+       255,
+       1198,
+       255
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "date": {
+    "raw": "Jan 28, 2025",
+    "value": "2025-01-28",
+    "confidence": 0.996,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1198,
+       345,
+       1395,
+       344,
+       1395,
+       378,
+       1198,
+       378
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "item": {
+    "raw": "Ready-Mix Concrete (3,000 psi)",
+    "value": "Ready-Mix Concrete (3,000 psi)",
+    "confidence": 0.989,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       158,
+       647,
+       1036,
+       647,
+       1036,
+       728,
+       158,
+       730
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "quantity": {
+    "raw": "10.00",
+    "value": 10,
+    "confidence": 0.998,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1036,
+       647,
+       1286,
+       647,
+       1286,
+       728,
+       1036,
+       728
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "unit": {
+    "raw": "CY",
+    "value": "cy",
+    "confidence": 0.993,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1286,
+       647,
+       1509,
+       647,
+       1509,
+       728,
+       1286,
+       728
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   }
+  }
+ ],
+ "raw_response_path": "runs\\20261112T213257Z\\adi-layout\\img3.raw.json",
+ "extracted_at": "2026-11-12T21:35:46+00:00",
+ "warnings": [],
+ "schema_version": "1.0",
+ "needs_review": true
+}

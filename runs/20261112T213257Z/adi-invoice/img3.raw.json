@@ -1,0 +1,3545 @@
+{
+ "apiVersion": "2024-11-30",
+ "modelId": "prebuilt-invoice",
+ "stringIndexType": "textElements",
+ "content": "Riverbend Building Materials\n1250 Industrial Way, Riverside, CA 92507\nDELIVERY TICKET\n(951) 555-0199 | www.riverbendmaterials.com\nDeliver To:\nTicket No .:\nDT-103487\nCity of Riverside - Public Works\nCivic Center Park Improvement Project\nPO No .:\nPO-009873\n500 Civic Center Dr.\nRiverside, CA 92501\nDelivery Date:\nJan 28, 2025\nProject: Civic Center Park Improvement Project (City Project No. PW-24-017)\nLine\nItem\nQty\nUnit\n1\nCrushed Aggregate Base (3/4\" Class II)\n20.00\nTon\n2\nReady-Mix Concrete (3,000 psi)\n10.00\nCY\nReceived By:\nPrint Name:\nMiguel Torres\nM. Torres\nDate:\nJan 28, 2025\nSignature\nCompany:\nCity of Riverside - Public Works",
+ "pages": [
+  {
+   "pageNumber": 1,
+   "angle": 0.12115290015935898,
+   "width": 1536,
+   "height": 1024,
+   "unit": "pixel",
+   "words": [
+    {
+     "content": "Riverbend",
+     "polygon": [
+      275,
+      32,
+      504,
+      32,
+      504,
+      81,
+      274,
+      79
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 0,
+      "length": 9
+     }
+    },
+    {
+     "content": "Building",
+     "polygon": [
+      518,
+      32,
+      707,
+      31,
+      706,
+      83,
+      518,
+      81
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 10,
+      "length": 8
+     }
+    },
+    {
+     "content": "Materials",
+     "polygon": [
+      719,
+      32,
+      942,
+      32,
+      942,
+      81,
+      718,
+      83
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 19,
+      "length": 9
+     }
+    },
+    {
+     "content": "1250",
+     "polygon": [
+      276,
+      91,
+      337,
+      91,
+      337,
+      122,
+      276,
+      122
+     ],
+     "confidence": 0.99,
+     "span": {
+      "offset": 29,
+      "length": 4
+     }
+    },
+    {
+     "content": "Industrial",
+     "polygon": [
+      344,
+      91,
+      472,
+      91,
+      472,
+      122,
+      343,
+      122
+     ],
+     "confidence": 0.967,
+     "span": {
+      "offset": 34,
+      "length": 10
+     }
+    },
+    {
+     "content": "Way,",
+     "polygon": [
+      482,
+      91,
+      547,
+      91,
+      547,
+      123,
+      482,
+      123
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 45,
+      "length": 4
+     }
+    },
+    {
+     "content": "Riverside,",
+     "polygon": [
+      558,
+      91,
+      688,
+      91,
+      688,
+      123,
+      558,
+      123
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 50,
+      "length": 10
+     }
+    },
+    {
+     "content": "CA",
+     "polygon": [
+      697,
+      91,
+      735,
+      91,
+      735,
+      122,
+      697,
+      123
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 61,
+      "length": 2
+     }
+    },
+    {
+     "content": "92507",
+     "polygon": [
+      743,
+      91,
+      829,
+      91,
+      829,
+      122,
+      743,
+      122
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 64,
+      "length": 5
+     }
+    },
+    {
+     "content": "DELIVERY",
+     "polygon": [
+      1058,
+      90,
+      1277,
+      90,
+      1277,
+      131,
+      1058,
+      131
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 70,
+      "length": 8
+     }
+    },
+    {
+     "content": "TICKET",
+     "polygon": [
+      1308,
+      89,
+      1476,
+      90,
+      1476,
+      131,
+      1308,
+      131
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 79,
+      "length": 6
+     }
+    },
+    {
+     "content": "(951)",
+     "polygon": [
+      275,
+      129,
+      341,
+      129,
+      341,
+      160,
+      275,
+      161
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 86,
+      "length": 5
+     }
+    },
+    {
+     "content": "555-0199",
+     "polygon": [
+      352,
+      129,
+      471,
+      129,
+      470,
+      160,
+      352,
+      160
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 92,
+      "length": 8
+     }
+    },
+    {
+     "content": "|",
+     "polygon": [
+      489,
+      129,
+      509,
+      129,
+      509,
+      160,
+      489,
+      160
+     ],
+     "confidence": 0.977,
+     "span": {
+      "offset": 101,
+      "length": 1
+     }
+    },
+    {
+     "content": "www.riverbendmaterials.com",
+     "polygon": [
+      518,
+      129,
+      917,
+      129,
+      917,
+      159,
+      518,
+      160
+     ],
+     "confidence": 0.989,
+     "span": {
+      "offset": 103,
+      "length": 26
+     }
+    },
+    {
+     "content": "Deliver",
+     "polygon": [
+      40,
+      207,
+      160,
+      207,
+      160,
+      241,
+      40,
+      240
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 130,
+      "length": 7
+     }
+    },
+    {
+     "content": "To:",
+     "polygon": [
+      167,
+      207,
+      222,
+      207,
+      222,
+      241,
+      167,
+      241
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 138,
+      "length": 3
+     }
+    },
+    {
+     "content": "Ticket",
+     "polygon": [
+      927,
+      225,
+      1020,
+      225,
+      1020,
+      255,
+      927,
+      254
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 142,
+      "length": 6
+     }
+    },
+    {
+     "content": "No",
+     "polygon": [
+      1029,
+      226,
+      1060,
+      226,
+      1060,
+      255,
+      1029,
+      255
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 149,
+      "length": 2
+     }
+    },
+    {
+     "content": ".:",
+     "polygon": [
+      1066,
+      226,
+      1088,
+      226,
+      1088,
+      255,
+      1066,
+      255
+     ],
+     "confidence": 0.984,
+     "span": {
+      "offset": 152,
+      "length": 2
+     }
+    },
+    {
+     "content": "DT-103487",
+     "polygon": [
+      1198,
+      223,
+      1369,
+      223,
+      1369,
+      255,
+      1198,
+      255
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 155,
+      "length": 9
+     }
+    },
+    {
+     "content": "City",
+     "polygon": [
+      42,
+      257,
+      97,
+      257,
+      97,
+      290,
+      42,
+      290
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 165,
+      "length": 4
+     }
+    },
+    {
+     "content": "of",
+     "polygon": [
+      107,
+      257,
+      135,
+      257,
+      135,
+      290,
+      107,
+      290
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 170,
+      "length": 2
+     }
+    },
+    {
+     "content": "Riverside",
+     "polygon": [
+      145,
+      257,
+      273,
+      257,
+      273,
+      290,
+      145,
+      290
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 173,
+      "length": 9
+     }
+    },
+    {
+     "content": "-",
+     "polygon": [
+      284,
+      257,
+      302,
+      257,
+      302,
+      290,
+      284,
+      290
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 183,
+      "length": 1
+     }
+    },
+    {
+     "content": "Public",
+     "polygon": [
+      315,
+      257,
+      396,
+      257,
+      396,
+      289,
+      315,
+      290
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 185,
+      "length": 6
+     }
+    },
+    {
+     "content": "Works",
+     "polygon": [
+      406,
+      257,
+      498,
+      258,
+      498,
+      289,
+      406,
+      289
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 192,
+      "length": 5
+     }
+    },
+    {
+     "content": "Civic",
+     "polygon": [
+      42,
+      295,
+      106,
+      295,
+      106,
+      327,
+      42,
+      326
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 198,
+      "length": 5
+     }
+    },
+    {
+     "content": "Center",
+     "polygon": [
+      115,
+      295,
+      207,
+      296,
+      207,
+      328,
+      115,
+      327
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 204,
+      "length": 6
+     }
+    },
+    {
+     "content": "Park",
+     "polygon": [
+      218,
+      296,
+      275,
+      296,
+      275,
+      328,
+      218,
+      328
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 211,
+      "length": 4
+     }
+    },
+    {
+     "content": "Improvement",
+     "polygon": [
+      282,
+      296,
+      473,
+      297,
+      473,
+      328,
+      282,
+      328
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 216,
+      "length": 11
+     }
+    },
+    {
+     "content": "Project",
+     "polygon": [
+      483,
+      297,
+      583,
+      297,
+      583,
+      328,
+      483,
+      328
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 228,
+      "length": 7
+     }
+    },
+    {
+     "content": "PO",
+     "polygon": [
+      928,
+      286,
+      970,
+      286,
+      970,
+      314,
+      928,
+      314
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 236,
+      "length": 2
+     }
+    },
+    {
+     "content": "No",
+     "polygon": [
+      980,
+      286,
+      1012,
+      286,
+      1012,
+      315,
+      980,
+      314
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 239,
+      "length": 2
+     }
+    },
+    {
+     "content": ".:",
+     "polygon": [
+      1017,
+      286,
+      1039,
+      286,
+      1039,
+      315,
+      1017,
+      315
+     ],
+     "confidence": 0.987,
+     "span": {
+      "offset": 242,
+      "length": 2
+     }
+    },
+    {
+     "content": "PO-009873",
+     "polygon": [
+      1198,
+      283,
+      1374,
+      283,
+      1374,
+      315,
+      1198,
+      315
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 245,
+      "length": 9
+     }
+    },
+    {
+     "content": "500",
+     "polygon": [
+      42,
+      334,
+      95,
+      334,
+      95,
+      365,
+      42,
+      365
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 255,
+      "length": 3
+     }
+    },
+    {
+     "content": "Civic",
+     "polygon": [
+      105,
+      334,
+      169,
+      334,
+      169,
+      365,
+      105,
+      365
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 259,
+      "length": 5
+     }
+    },
+    {
+     "content": "Center",
+     "polygon": [
+      179,
+      334,
+      272,
+      335,
+      272,
+      365,
+      179,
+      365
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 265,
+      "length": 6
+     }
+    },
+    {
+     "content": "Dr.",
+     "polygon": [
+      282,
+      335,
+      323,
+      335,
+      323,
+      365,
+      282,
+      365
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 272,
+      "length": 3
+     }
+    },
+    {
+     "content": "Riverside,",
+     "polygon": [
+      42,
+      373,
+      179,
+      372,
+      179,
+      404,
+      42,
+      404
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 276,
+      "length": 10
+     }
+    },
+    {
+     "content": "CA",
+     "polygon": [
+      190,
+      372,
+      228,
+      372,
+      228,
+      404,
+      190,
+      404
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 287,
+      "length": 2
+     }
+    },
+    {
+     "content": "92501",
+     "polygon": [
+      238,
+      372,
+      327,
+      373,
+      327,
+      403,
+      238,
+      404
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 290,
+      "length": 5
+     }
+    },
+    {
+     "content": "Delivery",
+     "polygon": [
+      928,
+      345,
+      1052,
+      346,
+      1052,
+      378,
+      928,
+      377
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 296,
+      "length": 8
+     }
+    },
+    {
+     "content": "Date:",
+     "polygon": [
+      1060,
+      346,
+      1139,
+      346,
+      1139,
+      378,
+      1060,
+      378
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 305,
+      "length": 5
+     }
+    },
+    {
+     "content": "Jan",
+     "polygon": [
+      1198,
+      345,
+      1251,
+      345,
+      1251,
+      378,
+      1198,
+      378
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 311,
+      "length": 3
+     }
+    },
+    {
+     "content": "28,",
+     "polygon": [
+      1263,
+      345,
+      1308,
+      345,
+      1308,
+      378,
+      1263,
+      378
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 315,
+      "length": 3
+     }
+    },
+    {
+     "content": "2025",
+     "polygon": [
+      1319,
+      345,
+      1395,
+      344,
+      1395,
+      378,
+      1319,
+      378
+     ],
+     "confidence": 0.983,
+     "span": {
+      "offset": 319,
+      "length": 4
+     }
+    },
+    {
+     "content": "Project:",
+     "polygon": [
+      42,
+      445,
+      163,
+      445,
+      163,
+      479,
+      42,
+      480
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 324,
+      "length": 8
+     }
+    },
+    {
+     "content": "Civic",
+     "polygon": [
+      175,
+      445,
+      236,
+      446,
+      236,
+      479,
+      175,
+      479
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 333,
+      "length": 5
+     }
+    },
+    {
+     "content": "Center",
+     "polygon": [
+      245,
+      446,
+      334,
+      446,
+      334,
+      479,
+      245,
+      479
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 339,
+      "length": 6
+     }
+    },
+    {
+     "content": "Park",
+     "polygon": [
+      340,
+      446,
+      402,
+      446,
+      402,
+      479,
+      340,
+      479
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 346,
+      "length": 4
+     }
+    },
+    {
+     "content": "Improvement",
+     "polygon": [
+      409,
+      446,
+      595,
+      446,
+      595,
+      479,
+      408,
+      479
+     ],
+     "confidence": 0.975,
+     "span": {
+      "offset": 351,
+      "length": 11
+     }
+    },
+    {
+     "content": "Project",
+     "polygon": [
+      602,
+      446,
+      702,
+      446,
+      702,
+      479,
+      602,
+      479
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 363,
+      "length": 7
+     }
+    },
+    {
+     "content": "(City",
+     "polygon": [
+      712,
+      446,
+      772,
+      445,
+      772,
+      479,
+      712,
+      479
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 371,
+      "length": 5
+     }
+    },
+    {
+     "content": "Project",
+     "polygon": [
+      781,
+      445,
+      874,
+      445,
+      874,
+      479,
+      781,
+      479
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 377,
+      "length": 7
+     }
+    },
+    {
+     "content": "No.",
+     "polygon": [
+      881,
+      445,
+      930,
+      445,
+      930,
+      478,
+      881,
+      479
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 385,
+      "length": 3
+     }
+    },
+    {
+     "content": "PW-24-017)",
+     "polygon": [
+      940,
+      445,
+      1106,
+      445,
+      1106,
+      478,
+      941,
+      478
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 389,
+      "length": 10
+     }
+    },
+    {
+     "content": "Line",
+     "polygon": [
+      61,
+      522,
+      127,
+      522,
+      127,
+      552,
+      61,
+      551
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 400,
+      "length": 4
+     }
+    },
+    {
+     "content": "Item",
+     "polygon": [
+      190,
+      524,
+      264,
+      524,
+      264,
+      552,
+      190,
+      551
+     ],
+     "confidence": 0.936,
+     "span": {
+      "offset": 405,
+      "length": 4
+     }
+    },
+    {
+     "content": "Qty",
+     "polygon": [
+      1132,
+      524,
+      1190,
+      525,
+      1190,
+      558,
+      1131,
+      556
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 410,
+      "length": 3
+     }
+    },
+    {
+     "content": "Unit",
+     "polygon": [
+      1365,
+      522,
+      1434,
+      522,
+      1434,
+      552,
+      1365,
+      551
+     ],
+     "confidence": 0.989,
+     "span": {
+      "offset": 414,
+      "length": 4
+     }
+    },
+    {
+     "content": "1",
+     "polygon": [
+      86,
+      594,
+      104,
+      594,
+      104,
+      622,
+      86,
+      622
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 419,
+      "length": 1
+     }
+    },
+    {
+     "content": "Crushed",
+     "polygon": [
+      198,
+      592,
+      318,
+      592,
+      318,
+      628,
+      198,
+      627
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 421,
+      "length": 7
+     }
+    },
+    {
+     "content": "Aggregate",
+     "polygon": [
+      328,
+      592,
+      477,
+      592,
+      477,
+      628,
+      327,
+      628
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 429,
+      "length": 9
+     }
+    },
+    {
+     "content": "Base",
+     "polygon": [
+      489,
+      592,
+      556,
+      592,
+      556,
+      628,
+      489,
+      628
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 439,
+      "length": 4
+     }
+    },
+    {
+     "content": "(3/4\"",
+     "polygon": [
+      567,
+      592,
+      643,
+      592,
+      643,
+      628,
+      567,
+      628
+     ],
+     "confidence": 0.935,
+     "span": {
+      "offset": 444,
+      "length": 5
+     }
+    },
+    {
+     "content": "Class",
+     "polygon": [
+      655,
+      592,
+      729,
+      592,
+      729,
+      628,
+      655,
+      628
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 450,
+      "length": 5
+     }
+    },
+    {
+     "content": "II)",
+     "polygon": [
+      736,
+      592,
+      769,
+      591,
+      769,
+      628,
+      736,
+      628
+     ],
+     "confidence": 0.704,
+     "span": {
+      "offset": 456,
+      "length": 3
+     }
+    },
+    {
+     "content": "20.00",
+     "polygon": [
+      1132,
+      593,
+      1219,
+      593,
+      1219,
+      624,
+      1132,
+      623
+     ],
+     "confidence": 0.999,
+     "span": {
+      "offset": 460,
+      "length": 5
+     }
+    },
+    {
+     "content": "Ton",
+     "polygon": [
+      1367,
+      593,
+      1425,
+      594,
+      1425,
+      623,
+      1367,
+      623
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 466,
+      "length": 3
+     }
+    },
+    {
+     "content": "2",
+     "polygon": [
+      83,
+      668,
+      103,
+      668,
+      103,
+      696,
+      83,
+      696
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 470,
+      "length": 1
+     }
+    },
+    {
+     "content": "Ready-Mix",
+     "polygon": [
+      197,
+      665,
+      353,
+      666,
+      353,
+      702,
+      197,
+      702
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 472,
+      "length": 9
+     }
+    },
+    {
+     "content": "Concrete",
+     "polygon": [
+      362,
+      666,
+      493,
+      666,
+      493,
+      702,
+      362,
+      702
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 482,
+      "length": 8
+     }
+    },
+    {
+     "content": "(3,000",
+     "polygon": [
+      504,
+      666,
+      599,
+      665,
+      599,
+      702,
+      504,
+      702
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 491,
+      "length": 6
+     }
+    },
+    {
+     "content": "psi)",
+     "polygon": [
+      610,
+      665,
+      664,
+      665,
+      664,
+      702,
+      610,
+      702
+     ],
+     "confidence": 0.989,
+     "span": {
+      "offset": 498,
+      "length": 4
+     }
+    },
+    {
+     "content": "10.00",
+     "polygon": [
+      1134,
+      667,
+      1220,
+      667,
+      1220,
+      698,
+      1134,
+      697
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 503,
+      "length": 5
+     }
+    },
+    {
+     "content": "CY",
+     "polygon": [
+      1375,
+      667,
+      1417,
+      667,
+      1417,
+      697,
+      1375,
+      697
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 509,
+      "length": 2
+     }
+    },
+    {
+     "content": "Received",
+     "polygon": [
+      30,
+      832,
+      183,
+      832,
+      183,
+      869,
+      30,
+      867
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 512,
+      "length": 8
+     }
+    },
+    {
+     "content": "By:",
+     "polygon": [
+      194,
+      832,
+      247,
+      832,
+      247,
+      869,
+      194,
+      869
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 521,
+      "length": 3
+     }
+    },
+    {
+     "content": "Print",
+     "polygon": [
+      879,
+      824,
+      940,
+      825,
+      940,
+      851,
+      879,
+      851
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 525,
+      "length": 5
+     }
+    },
+    {
+     "content": "Name:",
+     "polygon": [
+      948,
+      825,
+      1031,
+      825,
+      1031,
+      852,
+      948,
+      851
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 531,
+      "length": 5
+     }
+    },
+    {
+     "content": "Miguel",
+     "polygon": [
+      1056,
+      814,
+      1147,
+      815,
+      1147,
+      847,
+      1056,
+      847
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 537,
+      "length": 6
+     }
+    },
+    {
+     "content": "Torres",
+     "polygon": [
+      1157,
+      815,
+      1247,
+      815,
+      1247,
+      847,
+      1157,
+      847
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 544,
+      "length": 6
+     }
+    },
+    {
+     "content": "M.",
+     "polygon": [
+      260,
+      862,
+      393,
+      860,
+      393,
+      935,
+      260,
+      936
+     ],
+     "confidence": 0.963,
+     "span": {
+      "offset": 551,
+      "length": 2
+     }
+    },
+    {
+     "content": "Torres",
+     "polygon": [
+      422,
+      859,
+      615,
+      856,
+      615,
+      936,
+      422,
+      935
+     ],
+     "confidence": 0.609,
+     "span": {
+      "offset": 554,
+      "length": 6
+     }
+    },
+    {
+     "content": "Date:",
+     "polygon": [
+      880,
+      876,
+      951,
+      877,
+      951,
+      902,
+      880,
+      901
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 561,
+      "length": 5
+     }
+    },
+    {
+     "content": "Jan",
+     "polygon": [
+      1055,
+      869,
+      1101,
+      869,
+      1101,
+      899,
+      1055,
+      899
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 567,
+      "length": 3
+     }
+    },
+    {
+     "content": "28,",
+     "polygon": [
+      1111,
+      869,
+      1158,
+      869,
+      1158,
+      899,
+      1111,
+      899
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 571,
+      "length": 3
+     }
+    },
+    {
+     "content": "2025",
+     "polygon": [
+      1165,
+      869,
+      1234,
+      869,
+      1234,
+      899,
+      1165,
+      899
+     ],
+     "confidence": 0.991,
+     "span": {
+      "offset": 575,
+      "length": 4
+     }
+    },
+    {
+     "content": "Signature",
+     "polygon": [
+      437,
+      943,
+      549,
+      944,
+      549,
+      969,
+      437,
+      970
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 580,
+      "length": 9
+     }
+    },
+    {
+     "content": "Company:",
+     "polygon": [
+      879,
+      927,
+      1013,
+      928,
+      1013,
+      957,
+      879,
+      955
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 590,
+      "length": 8
+     }
+    },
+    {
+     "content": "City",
+     "polygon": [
+      1054,
+      922,
+      1108,
+      922,
+      1108,
+      955,
+      1054,
+      955
+     ],
+     "confidence": 0.985,
+     "span": {
+      "offset": 599,
+      "length": 4
+     }
+    },
+    {
+     "content": "of",
+     "polygon": [
+      1116,
+      922,
+      1143,
+      922,
+      1143,
+      955,
+      1116,
+      955
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 604,
+      "length": 2
+     }
+    },
+    {
+     "content": "Riverside",
+     "polygon": [
+      1152,
+      922,
+      1268,
+      922,
+      1268,
+      954,
+      1152,
+      955
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 607,
+      "length": 9
+     }
+    },
+    {
+     "content": "-",
+     "polygon": [
+      1276,
+      922,
+      1294,
+      922,
+      1294,
+      954,
+      1276,
+      954
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 617,
+      "length": 1
+     }
+    },
+    {
+     "content": "Public",
+     "polygon": [
+      1303,
+      922,
+      1379,
+      922,
+      1380,
+      953,
+      1303,
+      954
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 619,
+      "length": 6
+     }
+    },
+    {
+     "content": "Works",
+     "polygon": [
+      1387,
+      922,
+      1474,
+      922,
+      1474,
+      953,
+      1387,
+      953
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 626,
+      "length": 5
+     }
+    }
+   ],
+   "lines": [
+    {
+     "content": "Riverbend Building Materials",
+     "polygon": [
+      275,
+      31,
+      942,
+      32,
+      941,
+      83,
+      274,
+      81
+     ],
+     "spans": [
+      {
+       "offset": 0,
+       "length": 28
+      }
+     ]
+    },
+    {
+     "content": "1250 Industrial Way, Riverside, CA 92507",
+     "polygon": [
+      276,
+      91,
+      828,
+      90,
+      829,
+      122,
+      276,
+      123
+     ],
+     "spans": [
+      {
+       "offset": 29,
+       "length": 40
+      }
+     ]
+    },
+    {
+     "content": "DELIVERY TICKET",
+     "polygon": [
+      1058,
+      89,
+      1476,
+      89,
+      1476,
+      131,
+      1058,
+      131
+     ],
+     "spans": [
+      {
+       "offset": 70,
+       "length": 15
+      }
+     ]
+    },
+    {
+     "content": "(951) 555-0199 | www.riverbendmaterials.com",
+     "polygon": [
+      275,
+      129,
+      917,
+      127,
+      917,
+      159,
+      275,
+      160
+     ],
+     "spans": [
+      {
+       "offset": 86,
+       "length": 43
+      }
+     ]
+    },
+    {
+     "content": "Deliver To:",
+     "polygon": [
+      40,
+      207,
+      221,
+      207,
+      221,
+      240,
+      40,
+      240
+     ],
+     "spans": [
+      {
+       "offset": 130,
+       "length": 11
+      }
+     ]
+    },
+    {
+     "content": "Ticket No .:",
+     "polygon": [
+      927,
+      225,
+      1088,
+      226,
+      1088,
+      255,
+      926,
+      254
+     ],
+     "spans": [
+      {
+       "offset": 142,
+       "length": 12
+      }
+     ]
+    },
+    {
+     "content": "DT-103487",
+     "polygon": [
+      1198,
+      222,
+      1368,
+      223,
+      1368,
+      255,
+      1198,
+      254
+     ],
+     "spans": [
+      {
+       "offset": 155,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "content": "City of Riverside - Public Works",
+     "polygon": [
+      42,
+      257,
+      497,
+      256,
+      497,
+      289,
+      42,
+      290
+     ],
+     "spans": [
+      {
+       "offset": 165,
+       "length": 32
+      }
+     ]
+    },
+    {
+     "content": "Civic Center Park Improvement Project",
+     "polygon": [
+      42,
+      295,
+      583,
+      297,
+      583,
+      328,
+      42,
+      327
+     ],
+     "spans": [
+      {
+       "offset": 198,
+       "length": 37
+      }
+     ]
+    },
+    {
+     "content": "PO No .:",
+     "polygon": [
+      928,
+      286,
+      1038,
+      286,
+      1038,
+      314,
+      928,
+      314
+     ],
+     "spans": [
+      {
+       "offset": 236,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "content": "PO-009873",
+     "polygon": [
+      1198,
+      282,
+      1373,
+      283,
+      1373,
+      315,
+      1198,
+      314
+     ],
+     "spans": [
+      {
+       "offset": 245,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "content": "500 Civic Center Dr.",
+     "polygon": [
+      42,
+      334,
+      323,
+      335,
+      323,
+      365,
+      42,
+      364
+     ],
+     "spans": [
+      {
+       "offset": 255,
+       "length": 20
+      }
+     ]
+    },
+    {
+     "content": "Riverside, CA 92501",
+     "polygon": [
+      42,
+      373,
+      327,
+      372,
+      327,
+      404,
+      42,
+      404
+     ],
+     "spans": [
+      {
+       "offset": 276,
+       "length": 19
+      }
+     ]
+    },
+    {
+     "content": "Delivery Date:",
+     "polygon": [
+      928,
+      345,
+      1138,
+      346,
+      1138,
+      378,
+      928,
+      377
+     ],
+     "spans": [
+      {
+       "offset": 296,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "content": "Jan 28, 2025",
+     "polygon": [
+      1198,
+      345,
+      1395,
+      344,
+      1395,
+      378,
+      1198,
+      378
+     ],
+     "spans": [
+      {
+       "offset": 311,
+       "length": 12
+      }
+     ]
+    },
+    {
+     "content": "Project: Civic Center Park Improvement Project (City Project No. PW-24-017)",
+     "polygon": [
+      42,
+      445,
+      1106,
+      445,
+      1106,
+      479,
+      42,
+      479
+     ],
+     "spans": [
+      {
+       "offset": 324,
+       "length": 75
+      }
+     ]
+    },
+    {
+     "content": "Line",
+     "polygon": [
+      61,
+      522,
+      126,
+      522,
+      126,
+      551,
+      61,
+      551
+     ],
+     "spans": [
+      {
+       "offset": 400,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "content": "Item",
+     "polygon": [
+      190,
+      523,
+      264,
+      524,
+      264,
+      552,
+      190,
+      551
+     ],
+     "spans": [
+      {
+       "offset": 405,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "content": "Qty",
+     "polygon": [
+      1132,
+      524,
+      1190,
+      525,
+      1189,
+      557,
+      1131,
+      556
+     ],
+     "spans": [
+      {
+       "offset": 410,
+       "length": 3
+      }
+     ]
+    },
+    {
+     "content": "Unit",
+     "polygon": [
+      1365,
+      522,
+      1433,
+      522,
+      1433,
+      551,
+      1365,
+      551
+     ],
+     "spans": [
+      {
+       "offset": 414,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "content": "1",
+     "polygon": [
+      86,
+      594,
+      103,
+      594,
+      103,
+      622,
+      86,
+      622
+     ],
+     "spans": [
+      {
+       "offset": 419,
+       "length": 1
+      }
+     ]
+    },
+    {
+     "content": "Crushed Aggregate Base (3/4\" Class II)",
+     "polygon": [
+      198,
+      591,
+      768,
+      591,
+      768,
+      628,
+      198,
+      627
+     ],
+     "spans": [
+      {
+       "offset": 421,
+       "length": 38
+      }
+     ]
+    },
+    {
+     "content": "20.00",
+     "polygon": [
+      1132,
+      592,
+      1218,
+      592,
+      1218,
+      623,
+      1132,
+      623
+     ],
+     "spans": [
+      {
+       "offset": 460,
+       "length": 5
+      }
+     ]
+    },
+    {
+     "content": "Ton",
+     "polygon": [
+      1367,
+      593,
+      1425,
+      593,
+      1425,
+      623,
+      1367,
+      622
+     ],
+     "spans": [
+      {
+       "offset": 466,
+       "length": 3
+      }
+     ]
+    },
+    {
+     "content": "2",
+     "polygon": [
+      83,
+      668,
+      103,
+      668,
+      103,
+      696,
+      83,
+      696
+     ],
+     "spans": [
+      {
+       "offset": 470,
+       "length": 1
+      }
+     ]
+    },
+    {
+     "content": "Ready-Mix Concrete (3,000 psi)",
+     "polygon": [
+      197,
+      665,
+      663,
+      665,
+      663,
+      702,
+      197,
+      701
+     ],
+     "spans": [
+      {
+       "offset": 472,
+       "length": 30
+      }
+     ]
+    },
+    {
+     "content": "10.00",
+     "polygon": [
+      1134,
+      667,
+      1219,
+      667,
+      1219,
+      697,
+      1134,
+      697
+     ],
+     "spans": [
+      {
+       "offset": 503,
+       "length": 5
+      }
+     ]
+    },
+    {
+     "content": "CY",
+     "polygon": [
+      1375,
+      667,
+      1416,
+      667,
+      1416,
+      697,
+      1375,
+      696
+     ],
+     "spans": [
+      {
+       "offset": 509,
+       "length": 2
+      }
+     ]
+    },
+    {
+     "content": "Received By:",
+     "polygon": [
+      30,
+      831,
+      247,
+      832,
+      247,
+      868,
+      30,
+      867
+     ],
+     "spans": [
+      {
+       "offset": 512,
+       "length": 12
+      }
+     ]
+    },
+    {
+     "content": "Print Name:",
+     "polygon": [
+      879,
+      824,
+      1031,
+      825,
+      1030,
+      851,
+      879,
+      851
+     ],
+     "spans": [
+      {
+       "offset": 525,
+       "length": 11
+      }
+     ]
+    },
+    {
+     "content": "Miguel Torres",
+     "polygon": [
+      1056,
+      814,
+      1246,
+      815,
+      1246,
+      847,
+      1056,
+      847
+     ],
+     "spans": [
+      {
+       "offset": 537,
+       "length": 13
+      }
+     ]
+    },
+    {
+     "content": "M. Torres",
+     "polygon": [
+      259,
+      857,
+      615,
+      855,
+      615,
+      935,
+      260,
+      936
+     ],
+     "spans": [
+      {
+       "offset": 551,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "content": "Date:",
+     "polygon": [
+      880,
+      876,
+      950,
+      876,
+      950,
+      901,
+      880,
+      901
+     ],
+     "spans": [
+      {
+       "offset": 561,
+       "length": 5
+      }
+     ]
+    },
+    {
+     "content": "Jan 28, 2025",
+     "polygon": [
+      1055,
+      869,
+      1234,
+      869,
+      1234,
+      899,
+      1055,
+      899
+     ],
+     "spans": [
+      {
+       "offset": 567,
+       "length": 12
+      }
+     ]
+    },
+    {
+     "content": "Signature",
+     "polygon": [
+      437,
+      943,
+      549,
+      943,
+      549,
+      969,
+      437,
+      969
+     ],
+     "spans": [
+      {
+       "offset": 580,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "content": "Company:",
+     "polygon": [
+      879,
+      926,
+      1013,
+      928,
+      1013,
+      957,
+      879,
+      955
+     ],
+     "spans": [
+      {
+       "offset": 590,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "content": "City of Riverside - Public Works",
+     "polygon": [
+      1054,
+      922,
+      1474,
+      921,
+      1474,
+      954,
+      1054,
+      955
+     ],
+     "spans": [
+      {
+       "offset": 599,
+       "length": 32
+      }
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 0,
+     "length": 631
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "rowCount": 3,
+   "columnCount": 2,
+   "cells": [
+    {
+     "rowIndex": 0,
+     "columnIndex": 0,
+     "content": "Ticket No .:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        900,
+        211,
+        1167,
+        211,
+        1167,
+        271,
+        900,
+        271
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 142,
+       "length": 12
+      }
+     ]
+    },
+    {
+     "rowIndex": 0,
+     "columnIndex": 1,
+     "content": "DT-103487",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1167,
+        211,
+        1505,
+        212,
+        1505,
+        271,
+        1167,
+        271
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 155,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 0,
+     "content": "PO No .:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        900,
+        271,
+        1167,
+        271,
+        1167,
+        331,
+        900,
+        331
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 236,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 1,
+     "content": "PO-009873",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1167,
+        271,
+        1505,
+        271,
+        1506,
+        331,
+        1167,
+        331
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 245,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 0,
+     "content": "Delivery Date:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        900,
+        331,
+        1167,
+        331,
+        1167,
+        393,
+        900,
+        393
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 296,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 1,
+     "content": "Jan 28, 2025",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1167,
+        331,
+        1506,
+        331,
+        1506,
+        394,
+        1167,
+        393
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 311,
+       "length": 12
+      }
+     ]
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      901,
+      210,
+      1511,
+      210,
+      1511,
+      397,
+      901,
+      397
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 142,
+     "length": 22
+    },
+    {
+     "offset": 236,
+     "length": 18
+    },
+    {
+     "offset": 296,
+     "length": 27
+    }
+   ]
+  },
+  {
+   "rowCount": 3,
+   "columnCount": 4,
+   "cells": [
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 0,
+     "content": "Line",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        27,
+        507,
+        158,
+        505,
+        158,
+        569,
+        27,
+        569
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 400,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 1,
+     "content": "Item",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        158,
+        505,
+        1036,
+        505,
+        1036,
+        569,
+        158,
+        569
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 405,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 2,
+     "content": "Qty",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1036,
+        505,
+        1286,
+        507,
+        1286,
+        569,
+        1036,
+        569
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 410,
+       "length": 3
+      }
+     ]
+    },
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 3,
+     "content": "Unit",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1286,
+        507,
+        1509,
+        507,
+        1509,
+        569,
+        1286,
+        569
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 414,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 0,
+     "content": "1",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        27,
+        569,
+        158,
+        569,
+        158,
+        647,
+        27,
+        647
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 419,
+       "length": 1
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 1,
+     "content": "Crushed Aggregate Base (3/4\" Class II)",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        158,
+        569,
+        1036,
+        569,
+        1036,
+        647,
+        158,
+        647
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 421,
+       "length": 38
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 2,
+     "content": "20.00",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1036,
+        569,
+        1286,
+        569,
+        1286,
+        647,
+        1036,
+        647
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 460,
+       "length": 5
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 3,
+     "content": "Ton",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1286,
+        569,
+        1509,
+        569,
+        1509,
+        647,
+        1286,
+        647
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 466,
+       "length": 3
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 0,
+     "content": "2",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        27,
+        647,
+        158,
+        647,
+        158,
+        730,
+        27,
+        730
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 470,
+       "length": 1
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 1,
+     "content": "Ready-Mix Concrete (3,000 psi)",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        158,
+        647,
+        1036,
+        647,
+        1036,
+        728,
+        158,
+        730
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 472,
+       "length": 30
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 2,
+     "content": "10.00",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1036,
+        647,
+        1286,
+        647,
+        1286,
+        728,
+        1036,
+        728
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 503,
+       "length": 5
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 3,
+     "content": "CY",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1286,
+        647,
+        1509,
+        647,
+        1509,
+        728,
+        1286,
+        728
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 509,
+       "length": 2
+      }
+     ]
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      24,
+      506,
+      1511,
+      506,
+      1512,
+      731,
+      24,
+      731
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 400,
+     "length": 111
+    }
+   ]
+  },
+  {
+   "rowCount": 3,
+   "columnCount": 2,
+   "cells": [
+    {
+     "rowIndex": 0,
+     "columnIndex": 0,
+     "content": "Print Name:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        869,
+        808,
+        1042,
+        807,
+        1042,
+        851,
+        868,
+        851
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 525,
+       "length": 11
+      }
+     ]
+    },
+    {
+     "rowIndex": 0,
+     "columnIndex": 1,
+     "content": "Miguel Torres",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1042,
+        807,
+        1498,
+        807,
+        1499,
+        851,
+        1042,
+        851
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 537,
+       "length": 13
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 0,
+     "content": "Date:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        868,
+        851,
+        1042,
+        851,
+        1042,
+        905,
+        868,
+        905
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 561,
+       "length": 5
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 1,
+     "content": "Jan 28, 2025",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1042,
+        851,
+        1499,
+        851,
+        1499,
+        905,
+        1042,
+        905
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 567,
+       "length": 12
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 0,
+     "content": "Company:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        868,
+        905,
+        1042,
+        905,
+        1042,
+        958,
+        867,
+        958
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 590,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 1,
+     "content": "City of Riverside - Public Works",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1042,
+        905,
+        1499,
+        905,
+        1499,
+        959,
+        1042,
+        958
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 599,
+       "length": 32
+      }
+     ]
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      871,
+      814,
+      1512,
+      814,
+      1512,
+      966,
+      871,
+      965
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 525,
+     "length": 25
+    },
+    {
+     "offset": 561,
+     "length": 18
+    },
+    {
+     "offset": 590,
+     "length": 41
+    }
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "confidence": 1,
+   "spans": [
+    {
+     "offset": 551,
+     "length": 9
+    }
+   ],
+   "isHandwritten": true
+  }
+ ],
+ "documents": [
+  {
+   "docType": "invoice",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      0,
+      0,
+      1536,
+      0,
+      1536,
+      1024,
+      0,
+      1024
+     ]
+    }
+   ],
+   "fields": {
+    "CustomerName": {
+     "type": "string",
+     "valueString": "City of Riverside - Public Works",
+     "content": "City of Riverside - Public Works",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1054,
+        922,
+        1474,
+        922,
+        1474,
+        955,
+        1054,
+        955
+       ]
+      }
+     ],
+     "confidence": 0.659,
+     "spans": [
+      {
+       "offset": 599,
+       "length": 32
+      }
+     ]
+    },
+    "InvoiceDate": {
+     "type": "date",
+     "valueDate": "2025-01-28",
+     "content": "Jan 28, 2025",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1055,
+        869,
+        1234,
+        869,
+        1234,
+        899,
+        1055,
+        899
+       ]
+      }
+     ],
+     "confidence": 0.378,
+     "spans": [
+      {
+       "offset": 567,
+       "length": 12
+      }
+     ]
+    },
+    "InvoiceId": {
+     "type": "string",
+     "valueString": "DT-103487",
+     "content": "DT-103487",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1198,
+        223,
+        1369,
+        223,
+        1369,
+        255,
+        1198,
+        255
+       ]
+      }
+     ],
+     "confidence": 0.828,
+     "spans": [
+      {
+       "offset": 155,
+       "length": 9
+      }
+     ]
+    },
+    "PurchaseOrder": {
+     "type": "string",
+     "valueString": "PO-009873",
+     "content": "PO-009873",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1198,
+        283,
+        1374,
+        283,
+        1374,
+        315,
+        1198,
+        315
+       ]
+      }
+     ],
+     "confidence": 0.971,
+     "spans": [
+      {
+       "offset": 245,
+       "length": 9
+      }
+     ]
+    },
+    "ShippingAddress": {
+     "type": "address",
+     "content": "500 Civic Center Dr.\nRiverside, CA 92501",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        42,
+        334,
+        327,
+        334,
+        327,
+        404,
+        42,
+        404
+       ]
+      }
+     ],
+     "confidence": 0.886,
+     "spans": [
+      {
+       "offset": 255,
+       "length": 40
+      }
+     ],
+     "valueAddress": {
+      "houseNumber": "500",
+      "road": "Civic Center Dr.",
+      "postalCode": "92501",
+      "city": "Riverside",
+      "state": "CA",
+      "streetAddress": "500 Civic Center Dr."
+     }
+    },
+    "ShippingAddressRecipient": {
+     "type": "string",
+     "valueString": "City of Riverside - Public Works\nCivic Center Park Improvement Project",
+     "content": "City of Riverside - Public Works\nCivic Center Park Improvement Project",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        42,
+        257,
+        583,
+        257,
+        583,
+        328,
+        42,
+        328
+       ]
+      }
+     ],
+     "confidence": 0.845,
+     "spans": [
+      {
+       "offset": 165,
+       "length": 70
+      }
+     ]
+    },
+    "VendorAddress": {
+     "type": "address",
+     "content": "1250 Industrial Way, Riverside, CA 92507",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        276,
+        91,
+        829,
+        91,
+        829,
+        123,
+        276,
+        123
+       ]
+      }
+     ],
+     "confidence": 0.905,
+     "spans": [
+      {
+       "offset": 29,
+       "length": 40
+      }
+     ],
+     "valueAddress": {
+      "houseNumber": "1250",
+      "road": "Industrial Way",
+      "postalCode": "92507",
+      "city": "Riverside",
+      "state": "CA",
+      "streetAddress": "1250 Industrial Way"
+     }
+    },
+    "VendorAddressRecipient": {
+     "type": "string",
+     "valueString": "Riverbend Building Materials",
+     "content": "Riverbend Building Materials",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        274,
+        30,
+        942,
+        32,
+        942,
+        84,
+        274,
+        82
+       ]
+      }
+     ],
+     "confidence": 0.929,
+     "spans": [
+      {
+       "offset": 0,
+       "length": 28
+      }
+     ]
+    },
+    "VendorName": {
+     "type": "string",
+     "valueString": "Riverbend Building Materials",
+     "content": "Riverbend Building Materials",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        274,
+        30,
+        942,
+        32,
+        942,
+        84,
+        274,
+        82
+       ]
+      }
+     ],
+     "confidence": 0.929,
+     "spans": [
+      {
+       "offset": 0,
+       "length": 28
+      }
+     ]
+    },
+    "VendorPhoneNumber": {
+     "type": "phoneNumber",
+     "valuePhoneNumber": "+19515550199",
+     "content": "(951) 555-0199",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        275,
+        129,
+        471,
+        129,
+        471,
+        161,
+        275,
+        161
+       ]
+      }
+     ],
+     "confidence": 0.938,
+     "spans": [
+      {
+       "offset": 86,
+       "length": 14
+      }
+     ]
+    }
+   },
+   "confidence": 1,
+   "spans": [
+    {
+     "offset": 0,
+     "length": 631
+    }
+   ]
+  }
+ ],
+ "contentFormat": "text"
+}

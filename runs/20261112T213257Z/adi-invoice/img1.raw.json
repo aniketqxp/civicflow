@@ -1,0 +1,2488 @@
+{
+ "apiVersion": "2024-11-30",
+ "modelId": "prebuilt-invoice",
+ "stringIndexType": "textElements",
+ "content": "CONSTRUCTION MATERIAL DELIVERY TICKET\nSupplier Name:\nNorth Ridge Aggregate Supply Ltd.\nMunicipal Project:\nCity of Brookfield - Road Rehabilitation Project\nTicket Number:\nDT-284731\nPO Number:\nPO-561904\nDelivery Date:\nNovember 4, 2026\nDelivery Time:\n8:45 AM\nDelivery Location:\nMunicipal Yard / Zone 3\nItem\nQuantity\nUnit\nGranular A\n18.50\ntonnes\nTruck No .:\nTRK-17\nDriver:\nM. Lawson\nReceived By (Signature)\nMunicipal Representative",
+ "pages": [
+  {
+   "pageNumber": 1,
+   "angle": 0.18857839703559875,
+   "width": 1103,
+   "height": 1426,
+   "unit": "pixel",
+   "words": [
+    {
+     "content": "CONSTRUCTION",
+     "polygon": [
+      91,
+      144,
+      420,
+      145,
+      420,
+      186,
+      91,
+      185
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 0,
+      "length": 12
+     }
+    },
+    {
+     "content": "MATERIAL",
+     "polygon": [
+      436,
+      145,
+      647,
+      145,
+      646,
+      187,
+      436,
+      186
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 13,
+      "length": 8
+     }
+    },
+    {
+     "content": "DELIVERY",
+     "polygon": [
+      660,
+      145,
+      858,
+      146,
+      858,
+      187,
+      660,
+      187
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 22,
+      "length": 8
+     }
+    },
+    {
+     "content": "TICKET",
+     "polygon": [
+      869,
+      146,
+      1014,
+      146,
+      1014,
+      187,
+      869,
+      187
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 31,
+      "length": 6
+     }
+    },
+    {
+     "content": "Supplier",
+     "polygon": [
+      69,
+      285,
+      176,
+      286,
+      176,
+      317,
+      69,
+      317
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 38,
+      "length": 8
+     }
+    },
+    {
+     "content": "Name:",
+     "polygon": [
+      185,
+      286,
+      267,
+      286,
+      267,
+      317,
+      185,
+      317
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 47,
+      "length": 5
+     }
+    },
+    {
+     "content": "North",
+     "polygon": [
+      353,
+      287,
+      421,
+      288,
+      421,
+      319,
+      352,
+      318
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 53,
+      "length": 5
+     }
+    },
+    {
+     "content": "Ridge",
+     "polygon": [
+      431,
+      288,
+      495,
+      288,
+      495,
+      319,
+      430,
+      319
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 59,
+      "length": 5
+     }
+    },
+    {
+     "content": "Aggregate",
+     "polygon": [
+      502,
+      288,
+      625,
+      288,
+      625,
+      320,
+      502,
+      319
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 65,
+      "length": 9
+     }
+    },
+    {
+     "content": "Supply",
+     "polygon": [
+      633,
+      288,
+      713,
+      288,
+      713,
+      320,
+      633,
+      320
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 75,
+      "length": 6
+     }
+    },
+    {
+     "content": "Ltd.",
+     "polygon": [
+      719,
+      288,
+      770,
+      288,
+      770,
+      320,
+      719,
+      320
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 82,
+      "length": 4
+     }
+    },
+    {
+     "content": "Municipal",
+     "polygon": [
+      70,
+      333,
+      192,
+      334,
+      191,
+      364,
+      69,
+      364
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 87,
+      "length": 9
+     }
+    },
+    {
+     "content": "Project:",
+     "polygon": [
+      202,
+      334,
+      296,
+      334,
+      296,
+      365,
+      201,
+      364
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 97,
+      "length": 8
+     }
+    },
+    {
+     "content": "City",
+     "polygon": [
+      353,
+      335,
+      398,
+      334,
+      398,
+      366,
+      353,
+      365
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 106,
+      "length": 4
+     }
+    },
+    {
+     "content": "of",
+     "polygon": [
+      405,
+      335,
+      426,
+      335,
+      426,
+      365,
+      405,
+      365
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 111,
+      "length": 2
+     }
+    },
+    {
+     "content": "Brookfield",
+     "polygon": [
+      432,
+      335,
+      554,
+      335,
+      554,
+      365,
+      432,
+      365
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 114,
+      "length": 10
+     }
+    },
+    {
+     "content": "-",
+     "polygon": [
+      563,
+      335,
+      572,
+      335,
+      572,
+      365,
+      563,
+      365
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 125,
+      "length": 1
+     }
+    },
+    {
+     "content": "Road",
+     "polygon": [
+      581,
+      335,
+      639,
+      335,
+      639,
+      365,
+      581,
+      365
+     ],
+     "confidence": 0.991,
+     "span": {
+      "offset": 127,
+      "length": 4
+     }
+    },
+    {
+     "content": "Rehabilitation",
+     "polygon": [
+      650,
+      335,
+      818,
+      336,
+      818,
+      366,
+      650,
+      365
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 132,
+      "length": 14
+     }
+    },
+    {
+     "content": "Project",
+     "polygon": [
+      829,
+      336,
+      915,
+      336,
+      915,
+      367,
+      828,
+      366
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 147,
+      "length": 7
+     }
+    },
+    {
+     "content": "Ticket",
+     "polygon": [
+      68,
+      385,
+      147,
+      385,
+      147,
+      413,
+      68,
+      413
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 155,
+      "length": 6
+     }
+    },
+    {
+     "content": "Number:",
+     "polygon": [
+      156,
+      386,
+      267,
+      386,
+      267,
+      414,
+      156,
+      413
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 162,
+      "length": 7
+     }
+    },
+    {
+     "content": "DT-284731",
+     "polygon": [
+      355,
+      386,
+      491,
+      387,
+      491,
+      413,
+      355,
+      413
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 170,
+      "length": 9
+     }
+    },
+    {
+     "content": "PO",
+     "polygon": [
+      69,
+      434,
+      106,
+      435,
+      106,
+      463,
+      69,
+      463
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 180,
+      "length": 2
+     }
+    },
+    {
+     "content": "Number:",
+     "polygon": [
+      116,
+      435,
+      228,
+      435,
+      228,
+      463,
+      116,
+      463
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 183,
+      "length": 7
+     }
+    },
+    {
+     "content": "PO-561904",
+     "polygon": [
+      355,
+      436,
+      494,
+      436,
+      494,
+      463,
+      355,
+      463
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 191,
+      "length": 9
+     }
+    },
+    {
+     "content": "Delivery",
+     "polygon": [
+      70,
+      482,
+      177,
+      483,
+      177,
+      513,
+      70,
+      513
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 201,
+      "length": 8
+     }
+    },
+    {
+     "content": "Date:",
+     "polygon": [
+      186,
+      483,
+      255,
+      483,
+      255,
+      513,
+      186,
+      513
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 210,
+      "length": 5
+     }
+    },
+    {
+     "content": "November",
+     "polygon": [
+      354,
+      484,
+      481,
+      484,
+      481,
+      512,
+      354,
+      512
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 216,
+      "length": 8
+     }
+    },
+    {
+     "content": "4,",
+     "polygon": [
+      488,
+      484,
+      514,
+      484,
+      514,
+      513,
+      488,
+      513
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 225,
+      "length": 2
+     }
+    },
+    {
+     "content": "2026",
+     "polygon": [
+      520,
+      484,
+      582,
+      484,
+      582,
+      513,
+      520,
+      513
+     ],
+     "confidence": 0.99,
+     "span": {
+      "offset": 228,
+      "length": 4
+     }
+    },
+    {
+     "content": "Delivery",
+     "polygon": [
+      70,
+      532,
+      175,
+      533,
+      175,
+      562,
+      70,
+      562
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 233,
+      "length": 8
+     }
+    },
+    {
+     "content": "Time:",
+     "polygon": [
+      182,
+      533,
+      255,
+      533,
+      255,
+      562,
+      182,
+      562
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 242,
+      "length": 5
+     }
+    },
+    {
+     "content": "8:45",
+     "polygon": [
+      355,
+      534,
+      410,
+      534,
+      410,
+      560,
+      355,
+      560
+     ],
+     "confidence": 0.988,
+     "span": {
+      "offset": 248,
+      "length": 4
+     }
+    },
+    {
+     "content": "AM",
+     "polygon": [
+      418,
+      534,
+      460,
+      534,
+      460,
+      560,
+      418,
+      560
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 253,
+      "length": 2
+     }
+    },
+    {
+     "content": "Delivery",
+     "polygon": [
+      70,
+      581,
+      175,
+      582,
+      175,
+      612,
+      70,
+      611
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 256,
+      "length": 8
+     }
+    },
+    {
+     "content": "Location:",
+     "polygon": [
+      184,
+      582,
+      301,
+      582,
+      301,
+      611,
+      184,
+      611
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 265,
+      "length": 9
+     }
+    },
+    {
+     "content": "Municipal",
+     "polygon": [
+      353,
+      581,
+      468,
+      581,
+      468,
+      612,
+      353,
+      611
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 275,
+      "length": 9
+     }
+    },
+    {
+     "content": "Yard",
+     "polygon": [
+      476,
+      581,
+      530,
+      581,
+      530,
+      611,
+      476,
+      612
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 285,
+      "length": 4
+     }
+    },
+    {
+     "content": "/",
+     "polygon": [
+      538,
+      581,
+      551,
+      581,
+      551,
+      611,
+      538,
+      611
+     ],
+     "confidence": 0.976,
+     "span": {
+      "offset": 290,
+      "length": 1
+     }
+    },
+    {
+     "content": "Zone",
+     "polygon": [
+      558,
+      581,
+      617,
+      581,
+      617,
+      611,
+      558,
+      611
+     ],
+     "confidence": 0.991,
+     "span": {
+      "offset": 292,
+      "length": 4
+     }
+    },
+    {
+     "content": "3",
+     "polygon": [
+      627,
+      581,
+      642,
+      581,
+      642,
+      611,
+      627,
+      611
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 297,
+      "length": 1
+     }
+    },
+    {
+     "content": "Item",
+     "polygon": [
+      256,
+      703,
+      325,
+      704,
+      325,
+      731,
+      255,
+      730
+     ],
+     "confidence": 0.896,
+     "span": {
+      "offset": 299,
+      "length": 4
+     }
+    },
+    {
+     "content": "Quantity",
+     "polygon": [
+      583,
+      702,
+      713,
+      703,
+      713,
+      738,
+      583,
+      736
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 304,
+      "length": 8
+     }
+    },
+    {
+     "content": "Unit",
+     "polygon": [
+      884,
+      703,
+      947,
+      703,
+      947,
+      733,
+      884,
+      732
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 313,
+      "length": 4
+     }
+    },
+    {
+     "content": "Granular",
+     "polygon": [
+      73,
+      762,
+      188,
+      762,
+      188,
+      790,
+      73,
+      791
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 318,
+      "length": 8
+     }
+    },
+    {
+     "content": "A",
+     "polygon": [
+      194,
+      762,
+      215,
+      762,
+      215,
+      790,
+      194,
+      790
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 327,
+      "length": 1
+     }
+    },
+    {
+     "content": "18.50",
+     "polygon": [
+      609,
+      764,
+      685,
+      764,
+      685,
+      792,
+      609,
+      791
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 329,
+      "length": 5
+     }
+    },
+    {
+     "content": "tonnes",
+     "polygon": [
+      871,
+      766,
+      960,
+      767,
+      960,
+      791,
+      871,
+      791
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 335,
+      "length": 6
+     }
+    },
+    {
+     "content": "Truck",
+     "polygon": [
+      68,
+      904,
+      141,
+      904,
+      141,
+      932,
+      68,
+      932
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 342,
+      "length": 5
+     }
+    },
+    {
+     "content": "No",
+     "polygon": [
+      149,
+      905,
+      178,
+      905,
+      178,
+      932,
+      149,
+      932
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 348,
+      "length": 2
+     }
+    },
+    {
+     "content": ".:",
+     "polygon": [
+      183,
+      905,
+      202,
+      905,
+      202,
+      932,
+      183,
+      932
+     ],
+     "confidence": 0.978,
+     "span": {
+      "offset": 351,
+      "length": 2
+     }
+    },
+    {
+     "content": "TRK-17",
+     "polygon": [
+      358,
+      904,
+      455,
+      905,
+      455,
+      932,
+      358,
+      932
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 354,
+      "length": 6
+     }
+    },
+    {
+     "content": "Driver:",
+     "polygon": [
+      70,
+      955,
+      160,
+      955,
+      160,
+      982,
+      70,
+      982
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 361,
+      "length": 7
+     }
+    },
+    {
+     "content": "M.",
+     "polygon": [
+      358,
+      956,
+      390,
+      956,
+      390,
+      983,
+      358,
+      983
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 369,
+      "length": 2
+     }
+    },
+    {
+     "content": "Lawson",
+     "polygon": [
+      401,
+      956,
+      498,
+      957,
+      498,
+      983,
+      401,
+      983
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 372,
+      "length": 6
+     }
+    },
+    {
+     "content": "Received",
+     "polygon": [
+      62,
+      1234,
+      175,
+      1233,
+      175,
+      1265,
+      62,
+      1263
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 379,
+      "length": 8
+     }
+    },
+    {
+     "content": "By",
+     "polygon": [
+      185,
+      1233,
+      214,
+      1233,
+      214,
+      1265,
+      185,
+      1265
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 388,
+      "length": 2
+     }
+    },
+    {
+     "content": "(Signature)",
+     "polygon": [
+      223,
+      1233,
+      362,
+      1234,
+      362,
+      1265,
+      223,
+      1265
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 391,
+      "length": 11
+     }
+    },
+    {
+     "content": "Municipal",
+     "polygon": [
+      603,
+      1236,
+      727,
+      1236,
+      727,
+      1266,
+      603,
+      1266
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 403,
+      "length": 9
+     }
+    },
+    {
+     "content": "Representative",
+     "polygon": [
+      737,
+      1236,
+      924,
+      1236,
+      924,
+      1265,
+      737,
+      1266
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 413,
+      "length": 14
+     }
+    }
+   ],
+   "lines": [
+    {
+     "content": "CONSTRUCTION MATERIAL DELIVERY TICKET",
+     "polygon": [
+      91,
+      144,
+      1014,
+      146,
+      1014,
+      187,
+      91,
+      185
+     ],
+     "spans": [
+      {
+       "offset": 0,
+       "length": 37
+      }
+     ]
+    },
+    {
+     "content": "Supplier Name:",
+     "polygon": [
+      69,
+      285,
+      266,
+      286,
+      266,
+      317,
+      69,
+      316
+     ],
+     "spans": [
+      {
+       "offset": 38,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "content": "North Ridge Aggregate Supply Ltd.",
+     "polygon": [
+      353,
+      287,
+      769,
+      288,
+      769,
+      320,
+      352,
+      319
+     ],
+     "spans": [
+      {
+       "offset": 53,
+       "length": 33
+      }
+     ]
+    },
+    {
+     "content": "Municipal Project:",
+     "polygon": [
+      70,
+      333,
+      296,
+      334,
+      295,
+      365,
+      69,
+      364
+     ],
+     "spans": [
+      {
+       "offset": 87,
+       "length": 18
+      }
+     ]
+    },
+    {
+     "content": "City of Brookfield - Road Rehabilitation Project",
+     "polygon": [
+      353,
+      334,
+      915,
+      336,
+      915,
+      367,
+      353,
+      365
+     ],
+     "spans": [
+      {
+       "offset": 106,
+       "length": 48
+      }
+     ]
+    },
+    {
+     "content": "Ticket Number:",
+     "polygon": [
+      68,
+      385,
+      266,
+      386,
+      266,
+      413,
+      68,
+      412
+     ],
+     "spans": [
+      {
+       "offset": 155,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "content": "DT-284731",
+     "polygon": [
+      355,
+      386,
+      491,
+      386,
+      491,
+      413,
+      355,
+      413
+     ],
+     "spans": [
+      {
+       "offset": 170,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "content": "PO Number:",
+     "polygon": [
+      69,
+      434,
+      227,
+      435,
+      227,
+      463,
+      69,
+      462
+     ],
+     "spans": [
+      {
+       "offset": 180,
+       "length": 10
+      }
+     ]
+    },
+    {
+     "content": "PO-561904",
+     "polygon": [
+      355,
+      436,
+      494,
+      436,
+      494,
+      463,
+      355,
+      462
+     ],
+     "spans": [
+      {
+       "offset": 191,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "content": "Delivery Date:",
+     "polygon": [
+      70,
+      482,
+      254,
+      483,
+      254,
+      513,
+      70,
+      513
+     ],
+     "spans": [
+      {
+       "offset": 201,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "content": "November 4, 2026",
+     "polygon": [
+      354,
+      484,
+      581,
+      484,
+      581,
+      513,
+      354,
+      512
+     ],
+     "spans": [
+      {
+       "offset": 216,
+       "length": 16
+      }
+     ]
+    },
+    {
+     "content": "Delivery Time:",
+     "polygon": [
+      70,
+      532,
+      254,
+      532,
+      254,
+      563,
+      70,
+      562
+     ],
+     "spans": [
+      {
+       "offset": 233,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "content": "8:45 AM",
+     "polygon": [
+      355,
+      534,
+      459,
+      534,
+      459,
+      560,
+      355,
+      560
+     ],
+     "spans": [
+      {
+       "offset": 248,
+       "length": 7
+      }
+     ]
+    },
+    {
+     "content": "Delivery Location:",
+     "polygon": [
+      70,
+      581,
+      300,
+      582,
+      300,
+      612,
+      70,
+      611
+     ],
+     "spans": [
+      {
+       "offset": 256,
+       "length": 18
+      }
+     ]
+    },
+    {
+     "content": "Municipal Yard / Zone 3",
+     "polygon": [
+      353,
+      581,
+      642,
+      581,
+      642,
+      611,
+      353,
+      611
+     ],
+     "spans": [
+      {
+       "offset": 275,
+       "length": 23
+      }
+     ]
+    },
+    {
+     "content": "Item",
+     "polygon": [
+      256,
+      703,
+      325,
+      704,
+      324,
+      731,
+      255,
+      730
+     ],
+     "spans": [
+      {
+       "offset": 299,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "content": "Quantity",
+     "polygon": [
+      583,
+      701,
+      712,
+      703,
+      712,
+      737,
+      583,
+      736
+     ],
+     "spans": [
+      {
+       "offset": 304,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "content": "Unit",
+     "polygon": [
+      884,
+      703,
+      947,
+      703,
+      946,
+      732,
+      884,
+      732
+     ],
+     "spans": [
+      {
+       "offset": 313,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "content": "Granular A",
+     "polygon": [
+      73,
+      762,
+      215,
+      762,
+      215,
+      790,
+      73,
+      790
+     ],
+     "spans": [
+      {
+       "offset": 318,
+       "length": 10
+      }
+     ]
+    },
+    {
+     "content": "18.50",
+     "polygon": [
+      609,
+      764,
+      685,
+      764,
+      685,
+      791,
+      609,
+      791
+     ],
+     "spans": [
+      {
+       "offset": 329,
+       "length": 5
+      }
+     ]
+    },
+    {
+     "content": "tonnes",
+     "polygon": [
+      871,
+      766,
+      960,
+      766,
+      960,
+      791,
+      871,
+      791
+     ],
+     "spans": [
+      {
+       "offset": 335,
+       "length": 6
+      }
+     ]
+    },
+    {
+     "content": "Truck No .:",
+     "polygon": [
+      68,
+      904,
+      202,
+      905,
+      202,
+      932,
+      68,
+      931
+     ],
+     "spans": [
+      {
+       "offset": 342,
+       "length": 11
+      }
+     ]
+    },
+    {
+     "content": "TRK-17",
+     "polygon": [
+      358,
+      904,
+      455,
+      905,
+      455,
+      932,
+      358,
+      931
+     ],
+     "spans": [
+      {
+       "offset": 354,
+       "length": 6
+      }
+     ]
+    },
+    {
+     "content": "Driver:",
+     "polygon": [
+      70,
+      955,
+      160,
+      955,
+      160,
+      981,
+      70,
+      981
+     ],
+     "spans": [
+      {
+       "offset": 361,
+       "length": 7
+      }
+     ]
+    },
+    {
+     "content": "M. Lawson",
+     "polygon": [
+      358,
+      956,
+      497,
+      957,
+      497,
+      983,
+      358,
+      982
+     ],
+     "spans": [
+      {
+       "offset": 369,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "content": "Received By (Signature)",
+     "polygon": [
+      62,
+      1233,
+      362,
+      1234,
+      362,
+      1265,
+      62,
+      1264
+     ],
+     "spans": [
+      {
+       "offset": 379,
+       "length": 23
+      }
+     ]
+    },
+    {
+     "content": "Municipal Representative",
+     "polygon": [
+      603,
+      1236,
+      924,
+      1235,
+      924,
+      1266,
+      603,
+      1266
+     ],
+     "spans": [
+      {
+       "offset": 403,
+       "length": 24
+      }
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 0,
+     "length": 427
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "rowCount": 7,
+   "columnCount": 2,
+   "cells": [
+    {
+     "rowIndex": 0,
+     "columnIndex": 0,
+     "content": "Supplier Name:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        58,
+        273,
+        339,
+        275,
+        340,
+        327,
+        58,
+        324
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 38,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "rowIndex": 0,
+     "columnIndex": 1,
+     "content": "North Ridge Aggregate Supply Ltd.",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        339,
+        275,
+        1044,
+        279,
+        1044,
+        330,
+        340,
+        327
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 53,
+       "length": 33
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 0,
+     "content": "Municipal Project:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        58,
+        324,
+        340,
+        327,
+        340,
+        375,
+        58,
+        374
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 87,
+       "length": 18
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 1,
+     "content": "City of Brookfield - Road Rehabilitation Project",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        340,
+        327,
+        1044,
+        330,
+        1044,
+        379,
+        340,
+        375
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 106,
+       "length": 48
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 0,
+     "content": "Ticket Number:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        58,
+        374,
+        340,
+        375,
+        340,
+        427,
+        58,
+        425
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 155,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 1,
+     "content": "DT-284731",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        340,
+        375,
+        1044,
+        379,
+        1044,
+        430,
+        340,
+        427
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 170,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "rowIndex": 3,
+     "columnIndex": 0,
+     "content": "PO Number:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        58,
+        425,
+        340,
+        427,
+        340,
+        475,
+        57,
+        473
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 180,
+       "length": 10
+      }
+     ]
+    },
+    {
+     "rowIndex": 3,
+     "columnIndex": 1,
+     "content": "PO-561904",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        340,
+        427,
+        1044,
+        430,
+        1045,
+        478,
+        340,
+        475
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 191,
+       "length": 9
+      }
+     ]
+    },
+    {
+     "rowIndex": 4,
+     "columnIndex": 0,
+     "content": "Delivery Date:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        57,
+        473,
+        340,
+        475,
+        340,
+        523,
+        57,
+        522
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 201,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "rowIndex": 4,
+     "columnIndex": 1,
+     "content": "November 4, 2026",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        340,
+        475,
+        1045,
+        478,
+        1045,
+        526,
+        340,
+        523
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 216,
+       "length": 16
+      }
+     ]
+    },
+    {
+     "rowIndex": 5,
+     "columnIndex": 0,
+     "content": "Delivery Time:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        57,
+        522,
+        340,
+        523,
+        340,
+        572,
+        57,
+        571
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 233,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "rowIndex": 5,
+     "columnIndex": 1,
+     "content": "8:45 AM",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        340,
+        523,
+        1045,
+        526,
+        1045,
+        575,
+        340,
+        572
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 248,
+       "length": 7
+      }
+     ]
+    },
+    {
+     "rowIndex": 6,
+     "columnIndex": 0,
+     "content": "Delivery Location:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        57,
+        571,
+        340,
+        572,
+        340,
+        622,
+        57,
+        621
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 256,
+       "length": 18
+      }
+     ]
+    },
+    {
+     "rowIndex": 6,
+     "columnIndex": 1,
+     "content": "Municipal Yard / Zone 3",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        340,
+        572,
+        1045,
+        575,
+        1045,
+        624,
+        340,
+        622
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 275,
+       "length": 23
+      }
+     ]
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      57,
+      274,
+      1050,
+      275,
+      1048,
+      626,
+      55,
+      625
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 38,
+     "length": 260
+    }
+   ]
+  },
+  {
+   "rowCount": 2,
+   "columnCount": 3,
+   "cells": [
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 0,
+     "content": "Item",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        57,
+        686,
+        512,
+        687,
+        512,
+        749,
+        57,
+        748
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 299,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 1,
+     "content": "Quantity",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        512,
+        687,
+        784,
+        688,
+        784,
+        750,
+        512,
+        749
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 304,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 2,
+     "content": "Unit",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        784,
+        688,
+        1046,
+        689,
+        1046,
+        750,
+        784,
+        750
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 313,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 0,
+     "content": "Granular A",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        57,
+        748,
+        512,
+        749,
+        513,
+        817,
+        56,
+        816
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 318,
+       "length": 10
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 1,
+     "content": "18.50",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        512,
+        749,
+        784,
+        750,
+        784,
+        817,
+        513,
+        817
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 329,
+       "length": 5
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 2,
+     "content": "tonnes",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        784,
+        750,
+        1046,
+        750,
+        1046,
+        818,
+        784,
+        817
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 335,
+       "length": 6
+      }
+     ]
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      56,
+      686,
+      1048,
+      688,
+      1048,
+      822,
+      56,
+      820
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 299,
+     "length": 42
+    }
+   ]
+  },
+  {
+   "rowCount": 2,
+   "columnCount": 2,
+   "cells": [
+    {
+     "rowIndex": 0,
+     "columnIndex": 0,
+     "content": "Truck No .:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        56,
+        893,
+        344,
+        895,
+        344,
+        946,
+        56,
+        944
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 342,
+       "length": 11
+      }
+     ]
+    },
+    {
+     "rowIndex": 0,
+     "columnIndex": 1,
+     "content": "TRK-17",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        344,
+        895,
+        1047,
+        899,
+        1047,
+        949,
+        344,
+        946
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 354,
+       "length": 6
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 0,
+     "content": "Driver:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        56,
+        944,
+        344,
+        946,
+        344,
+        999,
+        56,
+        998
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 361,
+       "length": 7
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 1,
+     "content": "M. Lawson",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        344,
+        946,
+        1047,
+        949,
+        1047,
+        1002,
+        344,
+        999
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 369,
+       "length": 9
+      }
+     ]
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      55,
+      892,
+      1049,
+      895,
+      1049,
+      1004,
+      54,
+      1001
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 342,
+     "length": 36
+    }
+   ]
+  }
+ ],
+ "styles": [],
+ "documents": [
+  {
+   "docType": "invoice",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      0,
+      0,
+      1103,
+      0,
+      1103,
+      1426,
+      0,
+      1426
+     ]
+    }
+   ],
+   "fields": {
+    "InvoiceId": {
+     "type": "string",
+     "valueString": "DT-284731",
+     "content": "DT-284731",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        355,
+        386,
+        491,
+        387,
+        491,
+        413,
+        355,
+        413
+       ]
+      }
+     ],
+     "confidence": 0.503,
+     "spans": [
+      {
+       "offset": 170,
+       "length": 9
+      }
+     ]
+    },
+    "PurchaseOrder": {
+     "type": "string",
+     "valueString": "PO-561904",
+     "content": "PO-561904",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        355,
+        436,
+        494,
+        436,
+        494,
+        463,
+        355,
+        463
+       ]
+      }
+     ],
+     "confidence": 0.986,
+     "spans": [
+      {
+       "offset": 191,
+       "length": 9
+      }
+     ]
+    },
+    "ShippingAddress": {
+     "type": "address",
+     "content": "Municipal Yard / Zone 3",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        353,
+        581,
+        642,
+        581,
+        642,
+        612,
+        353,
+        612
+       ]
+      }
+     ],
+     "confidence": 0.716,
+     "spans": [
+      {
+       "offset": 275,
+       "length": 23
+      }
+     ],
+     "valueAddress": {
+      "streetAddress": "",
+      "house": "Municipal Yard / Zone 3"
+     }
+    },
+    "VendorName": {
+     "type": "string",
+     "valueString": "North Ridge Aggregate Supply Ltd.",
+     "content": "North Ridge Aggregate Supply Ltd.",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        352,
+        287,
+        770,
+        287,
+        770,
+        320,
+        352,
+        320
+       ]
+      }
+     ],
+     "confidence": 0.878,
+     "spans": [
+      {
+       "offset": 53,
+       "length": 33
+      }
+     ]
+    }
+   },
+   "confidence": 1,
+   "spans": [
+    {
+     "offset": 0,
+     "length": 427
+    }
+   ]
+  }
+ ],
+ "contentFormat": "text"
+}

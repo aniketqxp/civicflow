@@ -1,0 +1,109 @@
+{
+ "source_file": "imgs/img1.png",
+ "service": "azure-di/prebuilt-invoice",
+ "model_version": null,
+ "lines": [
+  {
+   "line_no": 1,
+   "po_number": {
+    "raw": "PO-561904",
+    "value": "PO-561904",
+    "confidence": 0.986,
+    "source": "model_field",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       355,
+       436,
+       494,
+       436,
+       494,
+       463,
+       355,
+       463
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "source_ticket_id": {
+    "raw": "DT-284731",
+    "value": "DT-284731",
+    "confidence": 0.503,
+    "source": "model_field",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       355,
+       386,
+       491,
+       387,
+       491,
+       413,
+       355,
+       413
+      ]
+     }
+    ],
+    "needs_review": true,
+    "review_reasons": [
+     "low confidence (0.50)"
+    ]
+   },
+   "date": {
+    "raw": null,
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "bounding_regions": [],
+    "needs_review": true,
+    "review_reasons": [
+     "model did not return field"
+    ]
+   },
+   "item": {
+    "raw": null,
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "bounding_regions": [],
+    "needs_review": true,
+    "review_reasons": [
+     "model did not return field"
+    ]
+   },
+   "quantity": {
+    "raw": null,
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "bounding_regions": [],
+    "needs_review": true,
+    "review_reasons": [
+     "model did not return field"
+    ]
+   },
+   "unit": {
+    "raw": null,
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "bounding_regions": [],
+    "needs_review": true,
+    "review_reasons": [
+     "model did not return field"
+    ]
+   }
+  }
+ ],
+ "raw_response_path": "runs\\20261112T213257Z\\adi-invoice\\img1.raw.json",
+ "extracted_at": "2026-11-12T21:35:46+00:00",
+ "warnings": [
+  "model returned no Items"
+ ],
+ "schema_version": "1.0",
+ "needs_review": true
+}

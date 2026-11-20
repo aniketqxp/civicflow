@@ -1,0 +1,155 @@
+{
+ "source_file": "imgs/img4.png",
+ "service": "azure-di/prebuilt-layout",
+ "model_version": null,
+ "lines": [
+  {
+   "line_no": 1,
+   "po_number": {
+    "raw": "PO-009874",
+    "value": "PO-009874",
+    "confidence": 0.997,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       669,
+       252,
+       870,
+       252,
+       870,
+       287,
+       669,
+       287
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "source_ticket_id": {
+    "raw": "DT-103488",
+    "value": "DT-103488",
+    "confidence": 0.998,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       190,
+       253,
+       398,
+       253,
+       398,
+       289,
+       190,
+       289
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "date": {
+    "raw": "Jan 29, 2025",
+    "value": "2025-01-29",
+    "confidence": 0.997,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1142,
+       253,
+       1361,
+       252,
+       1361,
+       290,
+       1142,
+       290
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "item": {
+    "raw": "Steel Safety Fence Panel (8' x 4')",
+    "value": "Steel Safety Fence Panel (8' x 4')",
+    "confidence": 0.726,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       26,
+       628,
+       889,
+       628,
+       887,
+       724,
+       26,
+       722
+      ]
+     }
+    ],
+    "needs_review": true,
+    "review_reasons": [
+     "low confidence (0.73)"
+    ]
+   },
+   "quantity": {
+    "raw": "50",
+    "value": 50,
+    "confidence": 0.998,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       889,
+       628,
+       1189,
+       628,
+       1189,
+       724,
+       887,
+       724
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "unit": {
+    "raw": "pcs",
+    "value": "pcs",
+    "confidence": 0.996,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1189,
+       628,
+       1507,
+       628,
+       1507,
+       724,
+       1189,
+       724
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   }
+  }
+ ],
+ "raw_response_path": "runs\\20261112T213257Z\\adi-layout\\img4.raw.json",
+ "extracted_at": "2026-11-12T21:35:46+00:00",
+ "warnings": [],
+ "schema_version": "1.0",
+ "needs_review": true
+}

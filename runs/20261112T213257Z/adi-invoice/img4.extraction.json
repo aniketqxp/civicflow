@@ -1,0 +1,123 @@
+{
+ "source_file": "imgs/img4.png",
+ "service": "azure-di/prebuilt-invoice",
+ "model_version": null,
+ "lines": [
+  {
+   "line_no": 1,
+   "po_number": {
+    "raw": "PO-009874",
+    "value": "PO-009874",
+    "confidence": 0.982,
+    "source": "model_field",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       669,
+       252,
+       870,
+       252,
+       870,
+       287,
+       669,
+       287
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "source_ticket_id": {
+    "raw": "DT-103488",
+    "value": "DT-103488",
+    "confidence": 0.976,
+    "source": "model_field",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       190,
+       254,
+       398,
+       253,
+       398,
+       289,
+       190,
+       289
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "date": {
+    "raw": "29,",
+    "value": null,
+    "confidence": 0.367,
+    "source": "model_field",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       1132,
+       890,
+       1171,
+       890,
+       1171,
+       920,
+       1132,
+       920
+      ]
+     }
+    ],
+    "needs_review": true,
+    "review_reasons": [
+     "unparseable date: '29,'",
+     "low confidence (0.37)",
+     "could not normalize"
+    ]
+   },
+   "item": {
+    "raw": null,
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "bounding_regions": [],
+    "needs_review": true,
+    "review_reasons": [
+     "model did not return field"
+    ]
+   },
+   "quantity": {
+    "raw": null,
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "bounding_regions": [],
+    "needs_review": true,
+    "review_reasons": [
+     "model did not return field"
+    ]
+   },
+   "unit": {
+    "raw": null,
+    "value": null,
+    "confidence": null,
+    "source": null,
+    "bounding_regions": [],
+    "needs_review": true,
+    "review_reasons": [
+     "model did not return field"
+    ]
+   }
+  }
+ ],
+ "raw_response_path": "runs\\20261112T213257Z\\adi-invoice\\img4.raw.json",
+ "extracted_at": "2026-11-12T21:35:46+00:00",
+ "warnings": [
+  "model returned no Items"
+ ],
+ "schema_version": "1.0",
+ "needs_review": true
+}

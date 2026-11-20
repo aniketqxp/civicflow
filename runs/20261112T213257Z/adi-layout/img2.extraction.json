@@ -1,0 +1,153 @@
+{
+ "source_file": "imgs/img2.png",
+ "service": "azure-di/prebuilt-layout",
+ "model_version": null,
+ "lines": [
+  {
+   "line_no": 1,
+   "po_number": {
+    "raw": "PO-562447",
+    "value": "PO-562447",
+    "confidence": 0.998,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       821,
+       355,
+       958,
+       355,
+       958,
+       382,
+       821,
+       382
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "source_ticket_id": {
+    "raw": "DT-284918",
+    "value": "DT-284918",
+    "confidence": 0.998,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       821,
+       292,
+       954,
+       292,
+       954,
+       319,
+       821,
+       319
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "date": {
+    "raw": "November 6, 2026",
+    "value": "2026-11-06",
+    "confidence": 0.997,
+    "source": "kv_pair",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       821,
+       418,
+       1042,
+       418,
+       1042,
+       447,
+       821,
+       447
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "item": {
+    "raw": "HL3 Hot Mix Asphalt",
+    "value": "HL3 Hot Mix Asphalt",
+    "confidence": 0.994,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       55,
+       696,
+       598,
+       696,
+       598,
+       769,
+       55,
+       769
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "quantity": {
+    "raw": "24.75",
+    "value": 24.75,
+    "confidence": 0.997,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       598,
+       696,
+       826,
+       696,
+       826,
+       770,
+       598,
+       769
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   },
+   "unit": {
+    "raw": "tonnes",
+    "value": "tonne",
+    "confidence": 0.997,
+    "source": "table_cell",
+    "bounding_regions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       826,
+       696,
+       1050,
+       696,
+       1051,
+       770,
+       826,
+       770
+      ]
+     }
+    ],
+    "needs_review": false,
+    "review_reasons": []
+   }
+  }
+ ],
+ "raw_response_path": "runs\\20261112T213257Z\\adi-layout\\img2.raw.json",
+ "extracted_at": "2026-11-12T21:35:46+00:00",
+ "warnings": [],
+ "schema_version": "1.0",
+ "needs_review": false
+}

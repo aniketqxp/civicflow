@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket extraction · CivicFlow</title>
+<style>
+/* Layout and styling follow the Fluent UI v8 look of Azure Document Intelligence Studio */
+:root{
+  --primary:#0078d4; --primary-hover:#106ebe; --primary-press:#005a9e; --primary-lighter:#deecf9; --primary-lightest:#eff6fc; --primary-tint:#c7e0f4;
+  --text:#323130; --text-2:#605e5c; --text-3:#a19f9d;
+  --line:#edebe9; --line-strong:#e1dfdd; --canvas:#f3f2f1; --hover:#f3f2f1; --pressed:#edebe9; --white:#fff;
+  --warn-bg:#fff4ce; --warn-icon:#797775; --err-bg:#fde7e9; --err:#a4262c; --ok:#107c10;
+  --depth4:0 1.6px 3.6px rgba(0,0,0,.132),0 .3px .9px rgba(0,0,0,.108);
+  --mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--white);color:var(--text);font:14px/20px "Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+
+body{display:grid;grid-template-rows:48px minmax(0,1fr)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:16px;line-height:22px;font-weight:600;white-space:nowrap}
+header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left:10px;border-left:1px solid var(--line-strong)}
+.totals{display:none;gap:20px;font-size:12px;line-height:16px;color:var(--text-2);white-space:nowrap}
+.totals.show{display:flex}
+.totals b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;margin-left:4px}
+
+.app{display:grid;grid-template-columns:232px minmax(0,1fr) minmax(360px,460px);min-height:0}
+
+/* left rail: documents */
+.rail{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.rail-top{padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border:1px dashed var(--text-3);text-align:center;font-size:12px;line-height:16px;color:var(--text-2);cursor:pointer}
+.drop.over{border-color:var(--primary);background:var(--primary-lightest)}
+.drop svg.i{width:32px;height:32px;stroke-width:.9;color:var(--primary)}
+.link{background:none;border:0;padding:0;color:var(--primary);cursor:pointer;font-size:inherit}
+.link:hover{color:var(--primary-press);text-decoration:underline}
+.rail-opts{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.toggle{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;user-select:none}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle i{position:relative;width:40px;height:20px;border:1px solid var(--text-2);border-radius:10px;flex:none;transition:background 120ms}
+.toggle i::after{content:"";position:absolute;top:4px;left:4px;width:10px;height:10px;border-radius:50%;background:var(--text);transition:left 120ms}
+.toggle input:checked+i{background:var(--primary);border-color:var(--primary)}
+.toggle input:checked+i::after{left:24px;background:var(--white)}
+.toggle input:focus-visible+i{outline:1px solid var(--text);outline-offset:2px}
+.note{font-size:12px;line-height:16px;color:var(--text-2);margin:-4px 0 0 48px}
+.docs{flex:1;overflow:auto;padding:8px 8px 16px;display:flex;flex-direction:column;gap:4px}
+.docs:empty::before{content:"No tickets yet";display:block;padding:24px 8px;text-align:center;font-size:12px;color:var(--text-3)}
+.th{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border:1px solid transparent;background:none;text-align:left;cursor:pointer;width:100%}
+.th:hover{background:var(--hover)}
+.th.sel{border-color:var(--primary);background:var(--primary-lightest)}
+.th-img{height:120px;display:flex;align-items:center;justify-content:center;background:var(--canvas);overflow:hidden}
+.th-img img{max-width:100%;max-height:120px;box-shadow:var(--depth4)}
+.th-img svg.i{width:32px;height:32px;color:var(--text-3)}
+.th-name{font-size:12px;line-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th-st{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--text-2)}
+
+/* center: command bar, canvas, pager */
+.center{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cmd{display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px;padding:0 16px;border-bottom:1px solid var(--line);flex:none}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border:1px solid var(--primary);border-radius:2px;background:var(--primary);color:var(--white);font-weight:600;cursor:pointer}
+.btn-primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-press);border-color:var(--primary-press)}
+.btn-primary:disabled{background:var(--canvas);border-color:var(--canvas);color:var(--text-3);cursor:default}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:32px;height:32px;padding:0 6px;border:0;border-radius:2px;background:none;color:var(--primary);cursor:pointer}
+.ibtn:hover{background:var(--hover);color:var(--primary-press)}
+.ibtn:disabled{color:var(--text-3);background:none;cursor:default}
+.ibtn.off{color:var(--text-2)}
+.ibtn svg.c{width:12px;height:12px}
+.canvas{flex:1;min-height:0;overflow:auto;background:var(--canvas);display:flex;padding:20px}
+.page{position:relative;margin:auto;background:var(--white);box-shadow:var(--depth4);transition:transform 160ms}
+.page img{display:block;width:100%;height:auto}
+.page.fit img{width:auto;max-width:100%;max-height:calc(100vh - 48px - 88px - 40px)}
+.page.fit{width:auto}
+.page svg.boxes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.boxes polygon{fill:rgba(255,235,59,.22);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity 200ms,fill 100ms;pointer-events:all;cursor:pointer}
+.boxes polygon.show{opacity:1}
+.boxes polygon.hot{stroke-width:3;fill:rgba(0,120,212,.18)}
+.boxes.hide polygon{opacity:0;pointer-events:none}
+.pdf{width:420px;max-width:100%;aspect-ratio:8.5/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-2);font-size:12px}
+.pdf svg.i{width:40px;height:40px;color:var(--text-3)}
+.empty{margin:auto;text-align:center;color:var(--text-2);max-width:320px}
+.empty b{display:block;font-size:16px;line-height:22px;font-weight:600;color:var(--text);margin-bottom:4px}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:44px;padding:0 16px;border-top:1px solid var(--line);flex:none}
+.pg{grid-column:2;display:flex;align-items:center;gap:4px;color:var(--text)}
+.pg .ibtn{color:var(--text-2)}
+.pg .ibtn:disabled{color:var(--text-3)}
+.pg output{display:inline-flex;align-items:center;justify-content:flex-start;width:56px;height:32px;padding:0 8px;background:var(--canvas);font-variant-numeric:tabular-nums}
+.zoom{grid-column:3;justify-self:end;display:flex;gap:2px}
+.zoom .ibtn{color:var(--text)}
+
+/* right panel */
+.panel{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0;min-height:0}
+.tabs{display:flex;gap:8px;height:44px;padding:0 8px;flex:none}
+.tab{position:relative;border:0;background:none;padding:0 8px;cursor:pointer;color:var(--text)}
+.tab:hover{background:var(--hover)}
+.tab[aria-selected=true]{font-weight:600}
+.tab[aria-selected=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2px;background:var(--primary)}
+.tab::before{content:attr(data-t);display:block;height:0;visibility:hidden;font-weight:600}
+.pane{flex:1;overflow:auto;min-height:0;border-top:1px solid var(--line)}
+
+.mbar{display:flex;gap:8px;padding:8px 12px;font-size:12px;line-height:16px;background:var(--canvas)}
+.mbar svg.i{margin-top:0}
+.mbar.warn{background:var(--warn-bg)} .mbar.warn svg.i{color:var(--warn-icon)}
+.mbar.err{background:var(--err-bg)} .mbar.err svg.i{color:var(--err)}
+.mbar.info svg.i{color:var(--text-2)}
+.pane>.mbar{margin:12px 16px}
+.mbar p{margin:0}
+
+.fld{padding:12px 16px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.fld:hover,.fld.hot{background:var(--hover)}
+.fld.pick{background:var(--pressed)}
+.fld.pre,.sub-f.pre{opacity:0}
+.fld,.sub-f{transition:opacity 200ms}
+.fl-top{display:flex;align-items:center;gap:8px;min-height:24px}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;margin-right:4px}
+.fl-name{min-width:0;overflow-wrap:anywhere}
+.chip{font-size:12px;line-height:16px;padding:2px 6px;background:var(--primary-lighter);color:var(--text);flex:none}
+.conf{margin-left:auto;font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.fl-val{margin:10px 0 0 28px;font-weight:600;overflow-wrap:anywhere}
+.fl-val .none{font-weight:400;font-style:italic;color:var(--err)}
+.raw{margin:2px 0 0 28px;font-size:12px;line-height:16px;color:var(--text-2)}
+.fld .mbar.warn{margin:8px 0 0 28px}
+
+.grp{border-bottom:1px solid var(--line)}
+.grp>.fl-top{padding:12px 16px 4px}
+.grp>.fl-top svg.i{color:var(--text-2)}
+.sub{display:grid;grid-template-columns:20px minmax(0,1fr);margin:0 16px 0 28px;padding:4px 0 8px}
+.sub+.sub{border-top:1px solid var(--line-strong)}
+.sub>span{padding-top:12px;font-size:14px;color:var(--text-2)}
+.sub-f{padding:8px 8px 8px;cursor:pointer}
+.sub-f:hover,.sub-f.hot{background:var(--hover)}
+.sub-f.pick{background:var(--pressed)}
+.sub-f .fl-top{min-height:20px}
+.sub-f .fl-name{color:var(--text-2)}
+.sub-f .fl-val,.sub-f .raw,.sub-f .mbar.warn{margin-left:0}
+.sub-f .fl-val{margin-top:6px}
+
+.meta{padding:12px 16px 20px;font-size:12px;line-height:16px;color:var(--text-2)}
+.rules{margin:4px 16px 0;padding:12px 0 4px;border-top:1px solid var(--border, #edebe9)}
+.rules h3{margin:0 0 4px;font-size:14px;font-weight:600}
+.rules .hint{margin:0 0 10px;font-size:12px;line-height:16px;color:var(--text-2)}
+.rules .mbar{margin-top:8px}
+.rules .mbar b{font-weight:600}
+
+.busy{display:flex;flex-direction:column;align-items:center;gap:12px;padding:64px 16px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.spin{width:16px;height:16px;border:1.5px solid var(--primary-tint);border-top-color:var(--primary);border-radius:50%;animation:spin 1.3s cubic-bezier(.53,.21,.29,.67) infinite;flex:none}
+.spin.lg{width:28px;height:28px;border-width:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.codebar{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 8px 0 16px;border-bottom:1px solid var(--line)}
+.codebar span{display:inline-flex;align-items:center;gap:6px}
+.code{margin:0;padding:8px 0;font:13px/19px var(--mono);counter-reset:ln;white-space:pre}
+.code div{counter-increment:ln;padding-right:16px}
+.code div::before{content:counter(ln);display:inline-block;width:44px;padding-right:16px;text-align:right;color:#237893}
+.k{color:#a31515}.s{color:#0451a5}.n{color:#098658}.b{color:#0000ff}.c{color:#008000}.kw{color:#af00db}
+
+@media (max-width:1100px){
+  body{display:block;height:auto}
+  .app{grid-template-columns:200px minmax(0,1fr);grid-template-rows:minmax(560px,78vh) auto}
+  .panel{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+  .pane{overflow:visible}
+  header{height:48px}
+}
+@media (max-width:720px){
+  header{padding:0 16px}
+  .totals{display:none!important}
+  .app{display:block}
+  .rail{border-right:0;border-bottom:1px solid var(--line)}
+  .docs{flex-direction:row;overflow-x:auto;padding:8px 16px}
+  .th{width:140px;flex:none}
+  .center{height:72vh}
+  .page.fit img{max-height:calc(72vh - 88px - 40px)}
+  .canvas{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:2s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>CivicFlow<span>Ticket extraction</span></h1>
+  <div class="totals" id="totals">
+    <span>Tickets<b id="m-tickets">0</b></span>
+    <span>Fields<b id="m-fields">0</b></span>
+    <span>Flagged<b id="m-review">0</b></span>
+    <span>Avg. time<b id="m-time">–</b></span>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="rail" aria-label="Tickets">
+    <div class="rail-top">
+      <label class="drop" id="drop">
+        <svg class="i" viewBox="0 0 16 16"><path d="M4.5 12.5H4a3 3 0 0 1-.4-6A4.5 4.5 0 0 1 12.3 5a3.75 3.75 0 0 1-.3 7.5h-.5M8 8v6.5M5.8 10.2 8 8l2.2 2.2"/></svg>
+        <span>Drag &amp; drop tickets here or <span class="link">Browse for files</span></span>
+        <input type="file" id="file" hidden multiple accept=".png,.jpg,.jpeg,.tif,.tiff,.bmp,.pdf">
+      </label>
+      <div class="rail-opts">
+        <button class="link" id="samples" style="align-self:flex-start">Load sample tickets</button>
+        <label class="toggle"><input type="checkbox" id="offline"><i></i>Use saved results</label>
+        <p class="note" id="offline-note" hidden>Replays earlier Azure runs. No Azure pages are used.</p>
+      </div>
+    </div>
+    <div class="docs" id="docs"></div>
+  </aside>
+
+  <section class="center" aria-label="Document">
+    <div class="cmd">
+      <button class="btn-primary" id="analyze" disabled>
+        <svg class="i" viewBox="0 0 16 16"><path d="M1.5 5V3A1.5 1.5 0 0 1 3 1.5h2M11 1.5h2A1.5 1.5 0 0 1 14.5 3v2M14.5 11v2a1.5 1.5 0 0 1-1.5 1.5h-2M5 14.5H3A1.5 1.5 0 0 1 1.5 13v-2M4.5 5.5h7M4.5 8h7M4.5 10.5h4"/></svg>
+        Analyze
+      </button>
+      <button class="ibtn" id="layers" title="Hide field boxes" aria-pressed="true">
+        <svg class="i" viewBox="0 0 16 16"><path d="M8 1.5 1.5 5 8 8.5 14.5 5zM1.5 8 8 11.5 14.5 8M1.5 11 8 14.5 14.5 11"/></svg>
+        <svg class="i c" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg>
+      </button>
+    </div>
+    <div class="canvas" id="canvas"></div>
+    <div class="pager">
+      <div class="pg">
+        <button class="ibtn" id="prev" title="Previous ticket" disabled><svg class="i" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+        <output id="pg-n">0</output><span id="pg-of">of 0</span>
+        <button class="ibtn" id="nextdoc" title="Next ticket" disabled><svg class="i" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+      <div class="zoom">
+        <button class="ibtn" id="zin" title="Zoom in"><svg class="i" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.2 10.2 15 15M4.5 6.5h4M6.5 4.5v4"/></svg></button>
+        <button class="ibtn" id="zout" title="Zoom out"><svg class="i" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.2 10.2 15 15M4.5 6.5h4"/></svg></button>
+        <button class="ibtn" id="zfit" title="Fit to window"><svg class="i" viewBox="0 0 16 16"><path d="M1.5 5V1.5H5M11 1.5h3.5V5M14.5 11v3.5H11M5 14.5H1.5V11"/><rect x="5" y="5" width="6" height="6"/></svg></button>
+        <button class="ibtn" id="zrot" title="Rotate"><svg class="i" viewBox="0 0 16 16"><path d="M13.5 8A5.5 5.5 0 1 1 8 2.5h3.5M9.5.5l2 2-2 2"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Results">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="values" data-t="Values" aria-selected="true">Values</button>
+      <button class="tab" role="tab" data-tab="result" data-t="Result" aria-selected="false">Result</button>
+      <button class="tab" role="tab" data-tab="code" data-t="Code" aria-selected="false">Code</button>
+    </div>
+    <div class="pane" id="pane" role="tabpanel"></div>
+  </section>
+</div>
+
+<script>
+const LABELS = {source_ticket_id:"Ticket number", po_number:"PO number", date:"Delivery date", item:"Item", quantity:"Quantity", unit:"Unit"};
+const COLOR = {source_ticket_id:"#d13438", po_number:"#ffaa44", date:"#8cbd18", lines:"#0078d4"};
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const I = {
+  doc:  `<svg class="i" viewBox="0 0 16 16"><path d="M9.5 1.5H4A1.5 1.5 0 0 0 2.5 3v10A1.5 1.5 0 0 0 4 14.5h8a1.5 1.5 0 0 0 1.5-1.5V5.5zM9.5 1.5v4h4"/></svg>`,
+  ok:   `<svg class="i" viewBox="0 0 16 16" style="color:var(--ok)"><circle cx="8" cy="8" r="6.5"/><path d="M5.2 8.2 7 10l3.8-3.8"/></svg>`,
+  warn: `<svg class="i" viewBox="0 0 16 16" style="color:var(--warn-icon)"><path d="M8 1.8 14.8 14H1.2z"/><path d="M8 6.2v4M8 11.9v.2"/></svg>`,
+  err:  `<svg class="i" viewBox="0 0 16 16" style="color:var(--err)"><circle cx="8" cy="8" r="6.5"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4"/></svg>`,
+  info: `<svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4.5M8 4.6v.2"/></svg>`,
+  table:`<svg class="i" viewBox="0 0 16 16"><path d="M1.5 2.5h13v11h-13zM1.5 6h13M1.5 9.7h13M6 2.5v11M10.5 2.5v11"/></svg>`,
+  copy: `<svg class="i" viewBox="0 0 16 16"><path d="M5.5 5.5h8v9h-8zM10.5 5.5v-4h-8v9h3"/></svg>`,
+  down: `<svg class="i" viewBox="0 0 16 16"><path d="M8 1.5v9.5M4.2 7.2 8 11l3.8-3.8M2 14.5h12"/></svg>`,
+  chev: `<svg class="i" viewBox="0 0 16 16" style="width:12px;height:12px"><path d="M3 6l5 5 5-5"/></svg>`,
+};
+
+const docs = []; let sel = -1, running = false, tab = "values", zoom = 1, rot = 0, fitW = 0, boxesOn = true, pick = null;
+const offline = $("#offline");
+
+/* ---------- adding tickets ---------- */
+offline.addEventListener("change", () => { $("#offline-note").hidden = !offline.checked; });
+$("#file").addEventListener("change", e => { addFiles([...e.target.files]); e.target.value = ""; });
+const drop = $("#drop");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); addFiles([...e.dataTransfer.files]); });
+$("#samples").addEventListener("click", async () => {
+  const names = await (await fetch("/api/samples")).json();
+  addFiles(await Promise.all(names.map(async n => new File([await (await fetch("/samples/" + n)).blob()], n, {type:"image/png"}))));
+});
+
+function addFiles(files){
+  if (!files.length) return;
+  const first = docs.length;
+  for (const file of files){
+    const isPdf = /\.pdf$/i.test(file.name);
+    docs.push({file, name:file.name, isPdf, url: isPdf ? null : URL.createObjectURL(file), status:"ready"});
+  }
+  select(first);
+}
+
+/* ---------- analysis queue ---------- */
+$("#analyze").addEventListener("click", analyze);
+async function analyze(){
+  if (running) return;
+  const todo = docs.filter(d => d.status === "ready" || d.status === "error");
+  if (!todo.length) return;
+  running = true;
+  todo.forEach(d => d.status = "queued");
+  if (!todo.includes(docs[sel])) select(docs.indexOf(todo[0])); else refresh();
+  for (const d of todo){
+    d.status = "running"; d.t0 = performance.now(); refresh();
+    try{
+      const fd = new FormData(); fd.append("file", d.file);
+      if (offline.checked) fd.append("offline", "1");
+      const res = await fetch("/api/extract", {method:"POST", body:fd});
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      d.data = data; d.status = "done"; d.fresh = true;
+      d.stats = count(data.result);
+    }catch(e){
+      d.status = "error"; d.error = e.message;
+    }
+    refresh(); totals();
+  }
+  running = false; refresh();
+}
+setInterval(() => { const el = $("#run-t"), d = docs[sel]; if (el && d && d.status === "running") el.textContent = ((performance.now() - d.t0) / 1000).toFixed(1) + "s"; }, 100);
+
+function count(r){
+  const lines = r.lines || []; let fields = 0, review = 0;
+  if (lines.length){
+    for (const n of ["source_ticket_id","po_number","date"]){ fields++; if (lines[0][n].needs_review) review++; }
+    for (const ln of lines) for (const n of ["item","quantity","unit"]){ fields++; if (ln[n].needs_review) review++; }
+  }
+  return {fields, review};
+}
+
+function totals(){
+  const done = docs.filter(d => d.status === "done"), live = done.filter(d => d.data.source === "azure");
+  $("#totals").classList.toggle("show", done.length > 0);
+  $("#m-tickets").textContent = done.length;
+  $("#m-fields").textContent = done.reduce((a, d) => a + d.stats.fields, 0);
+  $("#m-review").textContent = done.reduce((a, d) => a + d.stats.review, 0);
+  $("#m-time").textContent = live.length ? (live.reduce((a, d) => a + d.data.seconds, 0) / live.length).toFixed(1) + "s" : "–";
+}
+
+/* ---------- selection, rail, pager ---------- */
+function select(i){ sel = i; zoom = 1; rot = 0; pick = null; refresh(true); }
+let shown = "";
+function refresh(newDoc){
+  renderRail(); controls();
+  const d = docs[sel], key = d ? `${sel}:${d.status}` : "";
+  if (newDoc || key !== shown){ shown = key; renderCanvas(); renderPane(); }   // only redraw when the selected ticket changed
+}
+
+function status(d){
+  switch (d.status){
+    case "ready":   return `<span class="th-st">Not analyzed</span>`;
+    case "queued":  return `<span class="th-st">Queued</span>`;
+    case "running": return `<span class="th-st"><i class="spin"></i>Running analysis</span>`;
+    case "error":   return `<span class="th-st">${I.err}Failed</span>`;
+    default: return d.stats.fields === 0 ? `<span class="th-st">${I.err}No fields found</span>`
+      : d.stats.review ? `<span class="th-st">${I.warn}${d.stats.review} to review</span>` : `<span class="th-st">${I.ok}Done</span>`;
+  }
+}
+function renderRail(){
+  $("#docs").innerHTML = docs.map((d, i) => `<button class="th${i === sel ? " sel" : ""}" data-i="${i}" title="${esc(d.name)}">
+    <span class="th-img">${d.isPdf ? I.doc : `<img src="${d.url}" alt="">`}</span>
+    <span class="th-name">${esc(d.name)}</span>${status(d)}</button>`).join("");
+}
+$("#docs").addEventListener("click", e => { const b = e.target.closest(".th"); if (b) select(+b.dataset.i); });
+
+function controls(){
+  $("#analyze").disabled = running || !docs.some(d => d.status === "ready" || d.status === "error");
+  $("#pg-n").textContent = docs.length ? sel + 1 : 0;
+  $("#pg-of").textContent = `of ${docs.length}`;
+  $("#prev").disabled = sel <= 0;
+  $("#nextdoc").disabled = sel >= docs.length - 1;
+  for (const id of ["zin","zout","zfit","zrot"]) $("#" + id).disabled = !docs[sel] || docs[sel].isPdf;
+}
+$("#prev").addEventListener("click", () => sel > 0 && select(sel - 1));
+$("#nextdoc").addEventListener("click", () => sel < docs.length - 1 && select(sel + 1));
+
+/* ---------- canvas: page, boxes, zoom ---------- */
+function entries(r){
+  const lines = r.lines || [], out = [];
+  if (!lines.length) return out;
+  for (const n of ["source_ticket_id","po_number","date"]) out.push({id:`h-${n}`, name:n, color:COLOR[n], f:lines[0][n]});
+  lines.forEach((ln, i) => { for (const n of ["item","quantity","unit"]) out.push({id:`l${i}-${n}`, name:n, color:COLOR.lines, f:ln[n], line:i}); });
+  return out;
+}
+
+function renderCanvas(){
+  const cv = $("#canvas"), d = docs[sel];
+  if (!d){ cv.innerHTML = `<div class="empty"><b>Add a ticket to get started</b>Drop delivery ticket images on the left, or load the sample tickets, then select Analyze.</div>`; return; }
+  if (d.isPdf){ cv.innerHTML = `<div class="page"><div class="pdf">${I.doc}PDF preview isn't available in this demo</div></div>`; return; }
+  cv.innerHTML = `<div class="page fit" id="page"><img src="${d.url}" alt="Ticket ${esc(d.name)}"><svg class="boxes${boxesOn ? "" : " hide"}" preserveAspectRatio="none" aria-hidden="true"></svg></div>`;
+  const page = (d.data?.pages || [])[0], svg = $("svg.boxes", cv);
+  if (d.status === "done" && page && page.unit === "pixel"){
+    svg.setAttribute("viewBox", `0 0 ${page.width} ${page.height}`);
+    svg.innerHTML = entries(d.data.result).flatMap(e => (e.f.bounding_regions || []).filter(b => b.pageNumber === 1).map(b =>
+      `<polygon data-id="${e.id}" stroke="${e.color}" class="${d.fresh && tab === "values" ? "" : "show"}" points="${b.polygon.reduce((a, v, i) => a + (i % 2 ? "," + v + " " : v), "")}"><title>${esc(LABELS[e.name])}</title></polygon>`)).join("");
+  }
+  applyZoom();
+}
+
+function applyZoom(){
+  const pg = $("#page"); if (!pg) return;
+  if (zoom === 1){ pg.classList.add("fit"); pg.style.width = ""; }
+  else {
+    if (pg.classList.contains("fit")) fitW = pg.offsetWidth;
+    pg.classList.remove("fit"); pg.style.width = fitW * zoom + "px";
+  }
+  pg.style.transform = rot ? `rotate(${rot}deg)` : "";
+}
+$("#zin").addEventListener("click", () => { zoom = Math.min(4, +(zoom * 1.25).toFixed(3)); applyZoom(); });
+$("#zout").addEventListener("click", () => { zoom = Math.max(.5, +(zoom / 1.25).toFixed(3)); if (Math.abs(zoom - 1) < .01) zoom = 1; applyZoom(); });
+$("#zfit").addEventListener("click", () => { zoom = 1; rot = 0; applyZoom(); });
+$("#zrot").addEventListener("click", () => { rot = (rot + 90) % 360; applyZoom(); });
+$("#layers").addEventListener("click", e => {
+  boxesOn = !boxesOn; const b = e.currentTarget;
+  b.classList.toggle("off", !boxesOn); b.setAttribute("aria-pressed", boxesOn); b.title = boxesOn ? "Hide field boxes" : "Show field boxes";
+  $("svg.boxes")?.classList.toggle("hide", !boxesOn);
+});
+
+/* ---------- right panel ---------- */
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  tab = t.dataset.tab;
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
+  renderPane();
+}));
+
+const pct = c => c == null ? "–" : (c * 100).toFixed(2) + "%";
+function body(f, pct80){
+  const showRaw = f.raw != null && String(f.raw) !== String(f.value);
+  return `<div class="fl-val">${f.value == null ? `<span class="none">No value found</span>` : esc(f.value)}</div>
+    ${showRaw ? `<div class="raw">Read as “${esc(f.raw)}”</div>` : ""}
+    ${f.needs_review ? `<div class="mbar warn">${I.warn}<p><b>Needs review.</b> ${esc((f.review_reasons || []).join("; ") || `Confidence is below ${pct80}%.`)}</p></div>` : ""}`;
+}
+
+function renderPane(){
+  const pane = $("#pane"), d = docs[sel];
+  pane.scrollTop = 0;
+  if (!d){ pane.innerHTML = `<div class="mbar info">${I.info}<p>Results appear here after analysis. Values are drafted by AI, fields below 80% confidence are flagged, and nothing is approved automatically.</p></div>`; return; }
+  if (d.status === "ready") { pane.innerHTML = `<div class="busy">${I.doc}<span>Select <b>Analyze</b> to extract fields from this ticket.</span></div>`; return; }
+  if (d.status === "queued") { pane.innerHTML = `<div class="busy"><span>Queued for analysis</span></div>`; return; }
+  if (d.status === "running"){ pane.innerHTML = `<div class="busy"><i class="spin lg"></i><span>Running analysis… <span id="run-t">0.0s</span></span></div>`; return; }
+  if (d.status === "error"){ pane.innerHTML = `<div class="mbar err">${I.err}<p><b>Analysis failed.</b> ${esc(d.error)}. Select Analyze to try again, or turn on “Use saved results” for a ticket processed before.</p></div>`; return; }
+
+  const data = d.data, r = data.result, t80 = Math.round(data.threshold * 100);
+  if (tab !== "values") d.fresh = false;
+  if (tab === "result"){
+    pane.innerHTML = `<div class="codebar"><span>JSON ${I.chev}</span><span>
+      <button class="ibtn" id="copy" title="Copy">${I.copy}</button><button class="ibtn" id="dl" title="Download">${I.down}</button></span></div>
+      <pre class="code">${jsonLines(data)}</pre>`;
+    $("#copy").onclick = () => navigator.clipboard?.writeText(JSON.stringify(data, null, 2));
+    $("#dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"})); a.download = d.name.replace(/\.\w+$/, "") + ".json"; a.click(); };
+    return;
+  }
+  if (tab === "code"){
+    pane.innerHTML = `<div class="codebar"><span>Python ${I.chev}</span><span><button class="ibtn" id="copy" title="Copy">${I.copy}</button></span></div><pre class="code">${pyLines(d.name)}</pre>`;
+    $("#copy").onclick = () => navigator.clipboard?.writeText($(".code").innerText.replace(/^\d+/gm, ""));
+    return;
+  }
+
+  const es = entries(r);
+  if (!es.length){ pane.innerHTML = `<div class="mbar warn">${I.warn}<p><b>No fields found.</b> The model did not find ticket fields on this document.</p></div>`; return; }
+  const head = es.filter(e => e.line == null), lines = r.lines;
+  let html = head.map(e => `<div class="fld${d.fresh ? " pre" : ""}" data-id="${e.id}">
+      <div class="fl-top"><i class="dot" style="background:${e.color}"></i><span class="fl-name">${LABELS[e.name]}</span><span class="chip">#1</span><span class="conf">${pct(e.f.confidence)}</span></div>
+      ${body(e.f, t80)}</div>`).join("");
+  html += `<div class="grp"><div class="fl-top"><i class="dot" style="background:${COLOR.lines}"></i><span class="fl-name">Line items (${lines.length})</span><span class="chip">#1</span>${I.table}</div>
+    ${lines.map((ln, i) => `<div class="sub"><span>${ln.line_no ?? i + 1}</span><div>${["item","quantity","unit"].map(n => `<div class="sub-f${d.fresh ? " pre" : ""}" data-id="l${i}-${n}">
+      <div class="fl-top"><span class="fl-name">${LABELS[n]}</span><span class="conf">${pct(ln[n].confidence)}</span></div>${body(ln[n], t80)}</div>`).join("")}</div></div>`).join("")}</div>`;
+  html += `<div class="meta">${data.source === "azure" ? `Analyzed live in ${data.seconds}s` : `Loaded from a saved result${data.note ? ` (${esc(data.note)})` : ""}`} · ${esc(r.service)}<br>
+    Values are drafted by AI. Fields below ${t80}% confidence are flagged for a person to check. Nothing is approved automatically.</div>`;
+  html += rulesBlock(d);
+  pane.innerHTML = html;
+
+  if (d.fresh){
+    d.fresh = false;
+    pane.querySelectorAll("[data-id].pre").forEach((el, i) => setTimeout(() => {
+      el.classList.remove("pre");
+      document.querySelectorAll(`polygon[data-id="${el.dataset.id}"]`).forEach(p => p.classList.add("show"));
+    }, 60 * i));
+  }
+  if (pick) mark("pick", pick, true);
+}
+
+/* ---------- hand-off to the rules engine (Vasudev's submit_ticket) ---------- */
+const ROUTE = {"PM review":["info", I.info], "Hold":["warn", I.warn], "Block repeat":["err", I.err]};
+function rulesBlock(d){
+  const n = d.stats.review;
+  if (d.sub?.error) return `<div class="rules"><h3>Rules check</h3><div class="mbar err">${I.err}<p><b>Not sent.</b> ${esc(d.sub.error)}</p></div></div>`;
+  if (d.sub) return `<div class="rules"><h3>Rules check</h3>${d.sub.lines.map(l => {
+      const [cls, ic] = ROUTE[l.route] || ["info", I.info];
+      return `<div class="mbar ${cls}">${ic}<p><b>${esc(l.route)}</b>${l.flag !== "None" ? ` · ${esc(l.flag)}` : ""} · ${esc(l.ticket_id)} line ${l.line_no}<br>${esc(l.detail)}</p></div>`;
+    }).join("")}<p class="hint" style="margin-top:8px">Logged as submission ${d.sub.lines.map(l => "#" + l.submission_id).join(", ")} in ${esc(d.sub.db)}. PM review means a person decides next.</p></div>`;
+  return `<div class="rules"><h3>Rules check</h3>
+    <p class="hint">After you've checked the values against the ticket, send them to the rules engine. It compares them with the invoice and PO and routes the ticket.${n ? ` <b>${n} field${n > 1 ? "s" : ""} still flagged for review.</b>` : ""}</p>
+    <button class="btn-primary" id="submit"${d.submitting ? " disabled" : ""}>${d.submitting ? "Sending…" : "Values checked, send to rules engine"}</button></div>`;
+}
+$("#pane").addEventListener("click", async e => {
+  if (!e.target.closest("#submit")) return;
+  const d = docs[sel];
+  if (d.stats.review && !confirm(`${d.stats.review} field(s) are still flagged. Have you checked them against the ticket?`)) return;
+  d.submitting = true; { const pane = $("#pane"), y = pane.scrollTop; renderPane(); pane.scrollTop = y; }
+  try{
+    const res = await fetch("/api/submit", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({key:d.data.key, filename:d.name})});
+    const j = await res.json();
+    d.sub = res.ok ? j : {error: j.error || res.statusText};
+  }catch(err){ d.sub = {error: err.message}; }
+  d.submitting = false;
+  if (docs[sel] === d){ const pane = $("#pane"), y = pane.scrollTop; renderPane(); pane.scrollTop = pane.scrollHeight; }
+});
+
+/* hover and click link a value to its box on the ticket */
+function mark(cls, id, on){ document.querySelectorAll(`[data-id="${id}"]`).forEach(el => el.classList.toggle(cls, on)); }
+for (const root of [$("#pane"), $("#canvas")]){
+  root.addEventListener("mouseover", e => { const el = e.target.closest("[data-id]"); if (el) mark("hot", el.dataset.id, true); });
+  root.addEventListener("mouseout", e => { const el = e.target.closest("[data-id]"); if (el) mark("hot", el.dataset.id, false); });
+  root.addEventListener("click", e => {
+    const el = e.target.closest("[data-id]"); if (!el) return;
+    if (pick) mark("pick", pick, false);
+    pick = pick === el.dataset.id ? null : el.dataset.id;
+    if (pick){
+      mark("pick", pick, true);
+      if (root.id === "canvas") $(`#pane [data-id="${pick}"]`)?.scrollIntoView({block:"nearest", behavior:"smooth"});
+    }
+  });
+}
+
+/* JSON and code views with line numbers */
+function jsonLines(obj){
+  return JSON.stringify(obj, null, 2).split("\n").map(l => `<div>${esc(l)
+    .replace(/^(\s*)(&quot;[^&]*?(?:&quot;))(?=:)/, '$1<span class="k">$2</span>')
+    .replace(/(: |^\s*)(&quot;.*?&quot;)(,?)$/, '$1<span class="s">$2</span>$3')
+    .replace(/(: |^\s*)(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)(,?)$/, '$1<span class="n">$2</span>$3')
+    .replace(/(: |^\s*)(true|false|null)(,?)$/, '$1<span class="b">$2</span>$3')}</div>`).join("");
+}
+function pyLines(name){
+  const L = [
+    `<span class="c"># Send one ticket to the local CivicFlow extraction service</span>`,
+    `<span class="kw">import</span> requests`, ``,
+    `<span class="kw">with</span> open(<span class="s">"${esc(name)}"</span>, <span class="s">"rb"</span>) <span class="kw">as</span> f:`,
+    `    res = requests.post(<span class="s">"http://127.0.0.1:5000/api/extract"</span>, files={<span class="s">"file"</span>: f})`, ``,
+    `result = res.json()[<span class="s">"result"</span>]`,
+    `<span class="kw">for</span> line <span class="kw">in</span> result[<span class="s">"lines"</span>]:`,
+    `    <span class="kw">for</span> name, field <span class="kw">in</span> line.items():`,
+    `        <span class="kw">if</span> isinstance(field, dict):`,
+    `            flag = <span class="s">"REVIEW"</span> <span class="kw">if</span> field[<span class="s">"needs_review"</span>] <span class="kw">else</span> <span class="s">""</span>`,
+    `            print(name, field[<span class="s">"value"</span>], field[<span class="s">"confidence"</span>], flag)`,
+  ];
+  return L.map(l => `<div>${l}</div>`).join("");
+}
+
+refresh(true);
+</script>
+</body>
+</html>

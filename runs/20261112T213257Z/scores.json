@@ -1,0 +1,1076 @@
+{
+ "run_id": "20261112T213257Z",
+ "n_tickets": 5,
+ "threshold": 0.8,
+ "summaries": {
+  "adi-layout": {
+   "tickets": 5,
+   "valid_output": 5,
+   "fields_total": 36,
+   "fields_correct": 36,
+   "field_accuracy": 1.0,
+   "tickets_all_correct": 5,
+   "by_field": {
+    "po_number": "6/6",
+    "source_ticket_id": "6/6",
+    "date": "6/6",
+    "item": "6/6",
+    "quantity": "6/6",
+    "unit": "6/6"
+   },
+   "silent_errors": 0,
+   "caught_errors": 0,
+   "false_alarms": 3,
+   "mean_conf_correct": 0.97,
+   "mean_conf_wrong": null,
+   "lines_gt": 6,
+   "lines_pred": 6
+  },
+  "adi-invoice": {
+   "tickets": 5,
+   "valid_output": 5,
+   "fields_total": 36,
+   "fields_correct": 12,
+   "field_accuracy": 0.3333,
+   "tickets_all_correct": 0,
+   "by_field": {
+    "po_number": "5/6",
+    "source_ticket_id": "5/6",
+    "date": "2/6",
+    "item": "0/6",
+    "quantity": "0/6",
+    "unit": "0/6"
+   },
+   "silent_errors": 0,
+   "caught_errors": 24,
+   "false_alarms": 4,
+   "mean_conf_correct": 0.809,
+   "mean_conf_wrong": 0.367,
+   "lines_gt": 6,
+   "lines_pred": 5
+  }
+ },
+ "tickets": {
+  "adi-layout": [
+   {
+    "ticket": "img1",
+    "case": "1 clean typed ticket",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 1,
+    "pred_lines": 1,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-561904",
+      "raw": "PO-561904",
+      "pred": "PO-561904",
+      "confidence": 0.997,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-284731",
+      "raw": "DT-284731",
+      "pred": "DT-284731",
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2026-11-04",
+      "raw": "November 4, 2026",
+      "pred": "2026-11-04",
+      "confidence": 0.997,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "Granular A",
+      "raw": "Granular A",
+      "pred": "Granular A",
+      "confidence": 0.994,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 18.5,
+      "raw": "18.50",
+      "pred": 18.5,
+      "confidence": 0.995,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "tonne",
+      "raw": "tonnes",
+      "pred": "tonne",
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "ticket": "img2",
+    "case": "2 different layout (Qty, fields reordered)",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 1,
+    "pred_lines": 1,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-562447",
+      "raw": "PO-562447",
+      "pred": "PO-562447",
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-284918",
+      "raw": "DT-284918",
+      "pred": "DT-284918",
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2026-11-06",
+      "raw": "November 6, 2026",
+      "pred": "2026-11-06",
+      "confidence": 0.997,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "HL3 Hot Mix Asphalt",
+      "raw": "HL3 Hot Mix Asphalt",
+      "pred": "HL3 Hot Mix Asphalt",
+      "confidence": 0.994,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 24.75,
+      "raw": "24.75",
+      "pred": 24.75,
+      "confidence": 0.997,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "tonne",
+      "raw": "tonnes",
+      "pred": "tonne",
+      "confidence": 0.997,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "ticket": "img3",
+    "case": "3 two line items; 'Ton' (short ton) is NOT 'tonne'",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 2,
+    "pred_lines": 2,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-009873",
+      "raw": "PO-009873",
+      "pred": "PO-009873",
+      "confidence": 0.996,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-103487",
+      "raw": "DT-103487",
+      "pred": "DT-103487",
+      "confidence": 0.996,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2025-01-28",
+      "raw": "Jan 28, 2025",
+      "pred": "2025-01-28",
+      "confidence": 0.996,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "Crushed Aggregate Base (3/4\" Class II)",
+      "raw": "Crushed Aggregate Base (3/4\" Class II)",
+      "pred": "Crushed Aggregate Base (3/4\" Class II)",
+      "confidence": 0.704,
+      "flagged": true,
+      "reasons": [
+       "low confidence (0.70)"
+      ],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 20,
+      "raw": "20.00",
+      "pred": 20,
+      "confidence": 0.999,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "ton",
+      "raw": "Ton",
+      "pred": "ton",
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 2,
+      "field": "po_number",
+      "truth": "PO-009873",
+      "raw": "PO-009873",
+      "pred": "PO-009873",
+      "confidence": 0.996,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 2,
+      "field": "source_ticket_id",
+      "truth": "DT-103487",
+      "raw": "DT-103487",
+      "pred": "DT-103487",
+      "confidence": 0.996,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 2,
+      "field": "date",
+      "truth": "2025-01-28",
+      "raw": "Jan 28, 2025",
+      "pred": "2025-01-28",
+      "confidence": 0.996,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 2,
+      "field": "item",
+      "truth": "Ready-Mix Concrete (3,000 psi)",
+      "raw": "Ready-Mix Concrete (3,000 psi)",
+      "pred": "Ready-Mix Concrete (3,000 psi)",
+      "confidence": 0.989,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 2,
+      "field": "quantity",
+      "truth": 10,
+      "raw": "10.00",
+      "pred": 10,
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 2,
+      "field": "unit",
+      "truth": "cy",
+      "raw": "CY",
+      "pred": "cy",
+      "confidence": 0.993,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "ticket": "img4",
+    "case": "4 unit variation (pcs)",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 1,
+    "pred_lines": 1,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-009874",
+      "raw": "PO-009874",
+      "pred": "PO-009874",
+      "confidence": 0.997,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-103488",
+      "raw": "DT-103488",
+      "pred": "DT-103488",
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2025-01-29",
+      "raw": "Jan 29, 2025",
+      "pred": "2025-01-29",
+      "confidence": 0.997,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "Steel Safety Fence Panel (8' x 4')",
+      "raw": "Steel Safety Fence Panel (8' x 4')",
+      "pred": "Steel Safety Fence Panel (8' x 4')",
+      "confidence": 0.726,
+      "flagged": true,
+      "reasons": [
+       "low confidence (0.73)"
+      ],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 50,
+      "raw": "50",
+      "pred": 50,
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "pcs",
+      "raw": "pcs",
+      "pred": "pcs",
+      "confidence": 0.996,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "ticket": "img5",
+    "case": "5 messy phone photo (angled, crumpled)",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 1,
+    "pred_lines": 1,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-009875",
+      "raw": "PO-009875",
+      "pred": "PO-009875",
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-103490",
+      "raw": "DT-103490",
+      "pred": "DT-103490",
+      "confidence": 0.998,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2025-01-30",
+      "raw": "Jan 30, 2025",
+      "pred": "2025-01-30",
+      "confidence": 0.996,
+      "flagged": false,
+      "reasons": [],
+      "source": "kv_pair",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "Aluminum Fence Panel (6' x 8')",
+      "raw": "Aluminum Fence Panel (6' x 8')",
+      "pred": "Aluminum Fence Panel (6' x 8')",
+      "confidence": 0.607,
+      "flagged": true,
+      "reasons": [
+       "low confidence (0.61)"
+      ],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 75,
+      "raw": "75",
+      "pred": 75,
+      "confidence": 0.999,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "pcs",
+      "raw": "pcs",
+      "pred": "pcs",
+      "confidence": 0.996,
+      "flagged": false,
+      "reasons": [],
+      "source": "table_cell",
+      "correct": true
+     }
+    ]
+   }
+  ],
+  "adi-invoice": [
+   {
+    "ticket": "img1",
+    "case": "1 clean typed ticket",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 1,
+    "pred_lines": 1,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-561904",
+      "raw": "PO-561904",
+      "pred": "PO-561904",
+      "confidence": 0.986,
+      "flagged": false,
+      "reasons": [],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-284731",
+      "raw": "DT-284731",
+      "pred": "DT-284731",
+      "confidence": 0.503,
+      "flagged": true,
+      "reasons": [
+       "low confidence (0.50)"
+      ],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2026-11-04",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "Granular A",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 18.5,
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "tonne",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     }
+    ]
+   },
+   {
+    "ticket": "img2",
+    "case": "2 different layout (Qty, fields reordered)",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 1,
+    "pred_lines": 1,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-562447",
+      "raw": "PO-562447",
+      "pred": "PO-562447",
+      "confidence": 0.985,
+      "flagged": false,
+      "reasons": [],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-284918",
+      "raw": "DT-284918",
+      "pred": "DT-284918",
+      "confidence": 0.745,
+      "flagged": true,
+      "reasons": [
+       "low confidence (0.74)"
+      ],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2026-11-06",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "HL3 Hot Mix Asphalt",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 24.75,
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "tonne",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     }
+    ]
+   },
+   {
+    "ticket": "img3",
+    "case": "3 two line items; 'Ton' (short ton) is NOT 'tonne'",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 2,
+    "pred_lines": 1,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-009873",
+      "raw": "PO-009873",
+      "pred": "PO-009873",
+      "confidence": 0.971,
+      "flagged": false,
+      "reasons": [],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-103487",
+      "raw": "DT-103487",
+      "pred": "DT-103487",
+      "confidence": 0.828,
+      "flagged": false,
+      "reasons": [],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2025-01-28",
+      "raw": "Jan 28, 2025",
+      "pred": "2025-01-28",
+      "confidence": 0.378,
+      "flagged": true,
+      "reasons": [
+       "low confidence (0.38)"
+      ],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "Crushed Aggregate Base (3/4\" Class II)",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 20,
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "ton",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 2,
+      "field": "po_number",
+      "truth": "PO-009873",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 2,
+      "field": "source_ticket_id",
+      "truth": "DT-103487",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 2,
+      "field": "date",
+      "truth": "2025-01-28",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 2,
+      "field": "item",
+      "truth": "Ready-Mix Concrete (3,000 psi)",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 2,
+      "field": "quantity",
+      "truth": 10,
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 2,
+      "field": "unit",
+      "truth": "cy",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [],
+      "source": null,
+      "correct": false
+     }
+    ]
+   },
+   {
+    "ticket": "img4",
+    "case": "4 unit variation (pcs)",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 1,
+    "pred_lines": 1,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-009874",
+      "raw": "PO-009874",
+      "pred": "PO-009874",
+      "confidence": 0.982,
+      "flagged": false,
+      "reasons": [],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-103488",
+      "raw": "DT-103488",
+      "pred": "DT-103488",
+      "confidence": 0.976,
+      "flagged": false,
+      "reasons": [],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2025-01-29",
+      "raw": "29,",
+      "pred": null,
+      "confidence": 0.367,
+      "flagged": true,
+      "reasons": [
+       "unparseable date: '29,'",
+       "low confidence (0.37)",
+       "could not normalize"
+      ],
+      "source": "model_field",
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "Steel Safety Fence Panel (8' x 4')",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 50,
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "pcs",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     }
+    ]
+   },
+   {
+    "ticket": "img5",
+    "case": "5 messy phone photo (angled, crumpled)",
+    "valid": true,
+    "problems": [],
+    "gt_lines": 1,
+    "pred_lines": 1,
+    "fields": [
+     {
+      "line": 1,
+      "field": "po_number",
+      "truth": "PO-009875",
+      "raw": "PO-009875",
+      "pred": "PO-009875",
+      "confidence": 0.972,
+      "flagged": false,
+      "reasons": [],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "source_ticket_id",
+      "truth": "DT-103490",
+      "raw": "DT-103490",
+      "pred": "DT-103490",
+      "confidence": 0.961,
+      "flagged": false,
+      "reasons": [],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "date",
+      "truth": "2025-01-30",
+      "raw": "Jan 30, 2025",
+      "pred": "2025-01-30",
+      "confidence": 0.416,
+      "flagged": true,
+      "reasons": [
+       "low confidence (0.42)"
+      ],
+      "source": "model_field",
+      "correct": true
+     },
+     {
+      "line": 1,
+      "field": "item",
+      "truth": "Aluminum Fence Panel (6' x 8')",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "quantity",
+      "truth": 75,
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     },
+     {
+      "line": 1,
+      "field": "unit",
+      "truth": "pcs",
+      "raw": null,
+      "pred": null,
+      "confidence": null,
+      "flagged": true,
+      "reasons": [
+       "model did not return field"
+      ],
+      "source": null,
+      "correct": false
+     }
+    ]
+   }
+  ]
+ },
+ "latency": {}
+}

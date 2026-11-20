@@ -1,0 +1,3 @@
+{"file": "imgs/img1.png", "case": "1 clean typed ticket",
+ "lines": [{"po_number": "PO-561904", "source_ticket_id": "DT-284731", "date": "2026-11-04",
+            "item": "Granular A", "quantity": 18.5, "unit": "tonne"}]}

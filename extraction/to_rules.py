@@ -1,0 +1,101 @@
+"""Hand an ExtractionResult to Vasudev's rules engine (rules_engine/civicflow/engine.py).
+
+One call to engine.submit_ticket() per ticket line. Field names map like this:
+
+    source_ticket_id -> ticket_id      po_number -> po_ref     item -> material
+    quantity         -> quantity       unit      -> unit       date -> delivery_date
+    line_no          -> line_no   (engine v02 keys tickets on ticket_id + line_no)
+
+"AI drafts, rules check, people approve": this module never decides anything. It only
+runs when a person presses Submit after checking the fields, and the engine's best
+outcome is "PM review" (a human decision), never an approval.
+"""
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+from .schema import ExtractionResult, TicketLine
+
+ROOT = Path(__file__).resolve().parents[1]
+ENGINE_DIR = ROOT / "rules_engine" / "civicflow"
+DEMO_DB = ROOT / "runs" / "civicflow_demo.db"   # Vasudev's own civicflow.db is left alone
+
+FIELD_MAP = {"source_ticket_id": "ticket_id", "po_number": "po_ref", "item": "material",
+             "quantity": "quantity", "unit": "unit", "date": "delivery_date"}
+
+
+def _load(name: str):
+    """Import a module from the engine folder by path (its 'engine' name is too generic for sys.path)."""
+    spec = importlib.util.spec_from_file_location(f"civicflow_rules_{name}", ENGINE_DIR / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+engine = _load("engine")
+
+
+def ticket_dict(line: TicketLine, source_file: str) -> dict:
+    """The dict submit_ticket() expects. Raises ValueError if a field is missing."""
+    out, missing = {"source_file": source_file, "line_no": line.line_no}, []
+    for ours, theirs in FIELD_MAP.items():
+        f = getattr(line, ours)
+        v = f.value if f.value is not None else f.raw   # normalized value, else exactly what was read
+        if v is None or str(v).strip() == "":
+            missing.append(ours)
+        out[theirs] = v
+    if missing:
+        raise ValueError(f"line {line.line_no}: missing {', '.join(missing)}")
+    return out
+
+
+def connect(db_path: Path = DEMO_DB):
+    """Open the demo database, loading Arpit's POs and invoices the first time."""
+    if not db_path.exists():
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        loader = _load_test_pack_loader()
+        conn = engine.connect(db_path)
+        loader(conn, ENGINE_DIR / "CivicFlow_Sprint5_Test_Pack.xlsx")
+        return conn
+    return engine.connect(db_path)
+
+
+def _load_test_pack_loader():
+    """Same rows as Vasudev's load_test_pack.load() (v02), but into our DB path instead of his."""
+    from openpyxl import load_workbook
+
+    def rows(sheet, ncols):
+        for r in sheet.iter_rows(min_row=6, max_col=ncols, values_only=True):
+            if not r[0] or not str(r[0]).strip()[:2].isalpha() or " " in str(r[0]).strip():
+                break
+            yield r
+
+    def load(conn, xlsx):
+        wb = load_workbook(xlsx, data_only=True)
+        c = engine
+        for po, issued, mat, qty, unit in rows(wb["Purchase Orders"], 5):
+            conn.execute("INSERT INTO purchase_orders VALUES (?,?,?,?,?)",
+                         (po, c.clean_date(issued), c.clean_text(mat), c.clean_quantity(qty), c.clean_unit(unit)))
+        for inv, idate, tref, po, mat, qty, unit in rows(wb["Invoices"], 7):   # test pack: one line per invoice
+            conn.execute("INSERT INTO invoices (invoice_id, line_no, invoice_date, ticket_ref, po_ref, "
+                         "material, qty_billed, unit) VALUES (?,?,?,?,?,?,?,?)",
+                         (inv, 1, c.clean_date(idate), tref, po, c.clean_text(mat), c.clean_quantity(qty),
+                          c.clean_unit(unit)))
+        conn.commit()
+    return load
+
+
+def submit(conn, result: ExtractionResult, source_file: str | None = None) -> list[dict]:
+    """Submit every line of one ticket. Returns one engine result per line."""
+    src = source_file or result.source_file
+    if not result.lines:
+        raise ValueError("no ticket lines were extracted")
+    tickets = [ticket_dict(line, src) for line in result.lines]   # check every line before sending any
+    out = []
+    for line, t in zip(result.lines, tickets):
+        res = engine.submit_ticket(conn, t)
+        flagged = [n for n, f in line.fields().items() if f.needs_review]
+        out.append({"line_no": line.line_no, "ticket_id": t["ticket_id"], "sent": t,
+                    "flagged_fields": flagged, **res})
+    return out
