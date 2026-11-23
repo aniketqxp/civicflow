@@ -1,4 +1,4 @@
--- CivicFlow prototype database (Sprint 6 demo scope) - v02: line numbers + standard units
+-- CivicFlow prototype database (Sprint 6 demo scope) - v03: match by material, held lines can be resubmitted, t vs ton
 -- Scope: compare verified delivery tickets with invoice records already in the prototype.
 
 -- Purchase orders: what the city planned to buy (preloaded).
@@ -13,18 +13,18 @@ CREATE TABLE IF NOT EXISTS purchase_orders (
 -- Invoice lines from the supplier (preloaded).
 CREATE TABLE IF NOT EXISTS invoices (
     invoice_id    TEXT NOT NULL,
-    line_no       INTEGER NOT NULL DEFAULT 1,  -- which ticket line this invoice line bills
+    line_no       INTEGER NOT NULL DEFAULT 1,  -- line number on the invoice (order can differ from the ticket)
     invoice_date  TEXT NOT NULL,
     ticket_ref    TEXT NOT NULL,          -- which delivery ticket the invoice is for
     po_ref        TEXT NOT NULL,          -- PO number written on the invoice
     material      TEXT NOT NULL,
     qty_billed    REAL NOT NULL,
-    unit          TEXT NOT NULL,          -- standard code: m, ea, t, kg, m3, L
+    unit          TEXT NOT NULL,          -- standard code: m, ea, t (metric tonne), ton (US short ton), kg, m3, L
     PRIMARY KEY (invoice_id, line_no)
 );
 
--- Verified delivery ticket lines (one row per ticket line; a repeat is NOT stored again).
--- A line that came back "No invoice" is NOT stored either, so it can be resubmitted later.
+-- Verified delivery ticket lines: the LATEST version of each line and its result.
+-- An accepted line (PM review) blocks repeats. A held line is replaced when resubmitted.
 CREATE TABLE IF NOT EXISTS tickets (
     ticket_id     TEXT NOT NULL,
     line_no       INTEGER NOT NULL DEFAULT 1,
@@ -34,6 +34,10 @@ CREATE TABLE IF NOT EXISTS tickets (
     unit          TEXT NOT NULL,
     delivery_date TEXT NOT NULL,
     source_file   TEXT,                   -- original ticket image, kept as evidence
+    invoice_id    TEXT,                   -- invoice line it was matched to (by material)
+    invoice_line  INTEGER,
+    flag          TEXT NOT NULL,
+    route         TEXT NOT NULL,          -- PM review or Hold
     submitted_at  TEXT NOT NULL,
     PRIMARY KEY (ticket_id, line_no)
 );

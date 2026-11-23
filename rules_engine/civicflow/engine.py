@@ -6,8 +6,13 @@ Hand-off for the AI extraction step (Aniket): call submit_ticket() once per tick
 Values can be strings as read from the ticket; they are cleaned (normalized) here.
 line_no is optional (defaults to 1). Units like "tonne" or "pcs" are converted to the standard codes.
 
-v02 changes: key is ticket_id + line_no; "No invoice" lines are not stored, so they can be
-resubmitted once the invoice arrives; units are standardized (t, ea, m, ...).
+v02 changes: key is ticket_id + line_no; units are standardized (t, ea, m, ...).
+v03 changes (from Aniket's testing):
+  - "ton" (US short ton, 907 kg) is kept separate from "t" (metric tonne, 1000 kg) -> Wrong unit.
+  - Invoice lines are matched to ticket lines by MATERIAL within the same ticket, so the
+    invoice can list items in any order. No matching material -> Wrong material.
+  - Only accepted lines (PM review) block a repeat. A held line (Wrong PO, Wrong material,
+    Wrong unit, Over-invoiced, No invoice) can be corrected and resubmitted.
 """
 import sqlite3
 from datetime import datetime, date
@@ -48,7 +53,9 @@ def clean_date(value):
 UNIT_ALIASES = {
     "m": "m", "metre": "m", "metres": "m", "meter": "m", "meters": "m", "lm": "m",
     "ea": "ea", "each": "ea", "pc": "ea", "pcs": "ea", "piece": "ea", "pieces": "ea", "unit": "ea", "units": "ea",
-    "t": "t", "tonne": "t", "tonnes": "t", "ton": "t", "tons": "t", "mt": "t",
+    # metric tonne (1000 kg) and US short ton (907 kg) are DIFFERENT units - never merged
+    "t": "t", "tonne": "t", "tonnes": "t", "metric ton": "t", "metric tons": "t", "mt": "t",
+    "ton": "ton", "tons": "ton", "short ton": "ton", "short tons": "ton", "tn": "ton",
     "kg": "kg", "kgs": "kg", "kilogram": "kg", "kilograms": "kg",
     "m3": "m3", "m³": "m3", "cubic metre": "m3", "cubic meter": "m3", "cu m": "m3",
     "l": "L", "litre": "L", "litres": "L", "liter": "L", "liters": "L",
@@ -73,54 +80,72 @@ def clean_text(value):
 
 # ---------- rule checks ----------
 
+def find_invoice_line(conn, t):
+    """Pick the invoice line for this ticket line by material, within the same ticket.
+
+    Returns (line, all_lines). line is None if no invoice line has the same material.
+    If two lines share a material, prefer the one with the same line number,
+    then one that is not already used by another accepted ticket line."""
+    lines = conn.execute("SELECT * FROM invoices WHERE ticket_ref = ? ORDER BY invoice_id, line_no",
+                         (t["ticket_id"],)).fetchall()
+    same = [r for r in lines if clean_text(r["material"]).lower() == t["material"].lower()]
+    if not same:
+        return None, lines
+    used = {(r["invoice_id"], r["invoice_line"]) for r in conn.execute(
+        "SELECT invoice_id, invoice_line FROM tickets WHERE ticket_id = ? AND line_no != ? "
+        "AND route = 'PM review'", (t["ticket_id"], t["line_no"]))}
+    same.sort(key=lambda r: (r["line_no"] != t["line_no"], (r["invoice_id"], r["line_no"]) in used))
+    return same[0], lines
+
+
 def check_ticket(conn, t):
-    """Return (flag, route, detail, invoice_id) for one cleaned ticket."""
-    # Rule 1: duplicate - the same ticket line was already accepted.
-    if conn.execute("SELECT 1 FROM tickets WHERE ticket_id = ? AND line_no = ?",
+    """Return (flag, route, detail, invoice_line_row) for one cleaned ticket line."""
+    # Rule 1: duplicate - this ticket line was already ACCEPTED (sent to PM review).
+    # A held line does not block, so it can be corrected and resubmitted.
+    if conn.execute("SELECT 1 FROM tickets WHERE ticket_id = ? AND line_no = ? AND route = 'PM review'",
                     (t["ticket_id"], t["line_no"])).fetchone():
         return ("Duplicate ticket", "Block repeat",
-                f"{t['ticket_id']} line {t['line_no']} was already submitted. Not counted again.", None)
+                f"{t['ticket_id']} line {t['line_no']} was already accepted. Not counted again.", None)
 
-    # Find the invoice line for this ticket line.
-    inv = conn.execute("SELECT * FROM invoices WHERE ticket_ref = ? AND line_no = ?",
-                       (t["ticket_id"], t["line_no"])).fetchone()
-    if inv is None:
+    # Rule 2: no invoice - nothing on any invoice references this ticket yet.
+    inv, lines = find_invoice_line(conn, t)
+    if not lines:
         return ("No invoice", "Hold",
-                f"No invoice line references {t['ticket_id']} line {t['line_no']} yet. "
-                "Resubmit when the invoice arrives.", None)
+                f"No invoice references {t['ticket_id']} yet. Resubmit when the invoice arrives.", None)
 
-    # Rule 2: wrong PO - ticket and invoice cite different purchase orders.
+    # Rule 3: wrong material - no invoice line for this ticket bills the delivered item.
+    if inv is None:
+        billed = "; ".join(sorted({r["material"] for r in lines}))
+        return ("Wrong material", "Hold",
+                f"Ticket: {t['material']}. Invoice bills: {billed}.", lines[0])
+
+    # Rule 4: wrong PO - ticket and invoice cite different purchase orders.
     if inv["po_ref"] != t["po_ref"]:
         return ("Wrong PO", "Hold",
-                f"Ticket cites {t['po_ref']}. Invoice cites {inv['po_ref']}.", inv["invoice_id"])
+                f"Ticket cites {t['po_ref']}. Invoice cites {inv['po_ref']}.", inv)
 
-    # Rule 3: wrong material - billed item differs from the delivered item.
-    if clean_text(inv["material"]).lower() != t["material"].lower():
-        return ("Wrong material", "Hold",
-                f"Ticket: {t['material']}. Invoice: {inv['material']}.", inv["invoice_id"])
-
-    # Rule 4: wrong unit - never compare 40 m with 40 ea.
+    # Rule 5: wrong unit - never compare 40 m with 40 ea (or tonnes with short tons).
     if clean_unit(inv["unit"]) != t["unit"]:
         return ("Wrong unit", "Hold",
-                f"Ticket: {t['quantity']:g} {t['unit']}. Invoice: {inv['qty_billed']:g} {inv['unit']}.",
-                inv["invoice_id"])
+                f"Ticket: {t['quantity']:g} {t['unit']}. Invoice: {inv['qty_billed']:g} {inv['unit']}.", inv)
 
-    # Rule 5: over-invoiced - billed more than was accepted on the verified ticket.
+    # Rule 6: over-invoiced - billed more than was accepted on the verified ticket.
     if inv["qty_billed"] > t["quantity"]:
         gap = inv["qty_billed"] - t["quantity"]
         return ("Over-invoiced", "Hold",
                 f"Invoice: {inv['qty_billed']:g} {inv['unit']}. Accepted: {t['quantity']:g} {t['unit']}. "
-                f"Flag {gap:g} {t['unit']}.", inv["invoice_id"])
+                f"Flag {gap:g} {t['unit']}.", inv)
 
-    return ("None", "PM review",
-            f"{t['quantity']:g} {t['unit']} accepted and billed.", inv["invoice_id"])
+    return ("None", "PM review", f"{t['quantity']:g} {t['unit']} accepted and billed.", inv)
 
 
 def submit_ticket(conn, raw, case_id=None):
     """Clean one ticket line, run the rules, store it and log the result.
 
-    Not stored: repeats (so the accepted quantity never changes) and "No invoice" lines
-    (so they can be resubmitted when the invoice arrives). Every attempt is still logged."""
+    Every attempt is logged in submissions (audit trail).
+    The tickets table keeps the LATEST version of each line with its route:
+      - a repeat of an accepted line is not stored (the accepted quantity never changes)
+      - a held line is replaced when it is corrected and resubmitted"""
     t = {
         "ticket_id": clean_text(raw["ticket_id"]),
         "line_no": clean_line(raw.get("line_no")),
@@ -132,14 +157,17 @@ def submit_ticket(conn, raw, case_id=None):
         "source_file": raw.get("source_file"),
     }
     now = datetime.now().isoformat(timespec="seconds")
-    flag, route, detail, invoice_id = check_ticket(conn, t)
+    flag, route, detail, inv = check_ticket(conn, t)
+    invoice_id = inv["invoice_id"] if inv is not None else None
+    invoice_line = inv["line_no"] if inv is not None else None
 
-    if flag not in ("Duplicate ticket", "No invoice"):
+    if flag != "Duplicate ticket":
         conn.execute(
-            "INSERT INTO tickets (ticket_id, line_no, po_ref, material, quantity, unit, "
-            "delivery_date, source_file, submitted_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO tickets (ticket_id, line_no, po_ref, material, quantity, unit, "
+            "delivery_date, source_file, invoice_id, invoice_line, flag, route, submitted_at) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (t["ticket_id"], t["line_no"], t["po_ref"], t["material"], t["quantity"], t["unit"],
-             t["delivery_date"], t["source_file"], now))
+             t["delivery_date"], t["source_file"], invoice_id, invoice_line, flag, route, now))
     cur = conn.execute(
         "INSERT INTO submissions (case_id, ticket_id, line_no, invoice_id, flag, route, detail, created_at) "
         "VALUES (?,?,?,?,?,?,?,?)",

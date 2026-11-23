@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivicFlow PM Review</title>
+<style>
+:root{
+  --bg:#f4f5f2; --panel:#ffffff; --ink:#1d2321; --muted:#5f6a66; --line:#dfe3df; --soft:#eef1ed;
+  --brand:#1f5c4a; --brand-ink:#ffffff;
+  --ok:#1e7a4f; --ok-bg:#e3f3ea; --hold:#9a5b00; --hold-bg:#fdf0dc; --block:#a3342b; --block-bg:#fbe5e2;
+  --info:#2d5b8c; --info-bg:#e5eef8; --mark:#fff3c4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141816; --panel:#1c2220; --ink:#e6ebe8; --muted:#9aa6a1; --line:#2e3633; --soft:#232a27;
+    --brand:#5fb592; --brand-ink:#0f1513;
+    --ok:#6fd19e; --ok-bg:#183a2a; --hold:#f0b65a; --hold-bg:#3a2c14; --block:#f08a80; --block-bg:#3d1e1b;
+    --info:#8db8e8; --info-bg:#1b2b3d; --mark:#4a4218;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141816; --panel:#1c2220; --ink:#e6ebe8; --muted:#9aa6a1; --line:#2e3633; --soft:#232a27;
+  --brand:#5fb592; --brand-ink:#0f1513;
+  --ok:#6fd19e; --ok-bg:#183a2a; --hold:#f0b65a; --hold-bg:#3a2c14; --block:#f08a80; --block-bg:#3d1e1b;
+  --info:#8db8e8; --info-bg:#1b2b3d; --mark:#4a4218;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo span.mark{width:30px;height:30px;border-radius:8px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:15px}
+.tag{color:var(--muted);font-size:13px}
+.who{font-size:13px;color:var(--muted);text-align:right}
+.who b{color:var(--ink)}
+main{padding:20px 0 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat .n{font-size:24px;font-weight:700}
+.stat .l{font-size:12.5px;color:var(--muted)}
+.stat.ok .n{color:var(--ok)} .stat.hold .n{color:var(--hold)} .stat.block .n{color:var(--block)} .stat.info .n{color:var(--info)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--soft);font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+tbody tr.sel{background:var(--soft);box-shadow:inset 3px 0 0 var(--brand)}
+tbody tr:last-child td{border-bottom:0}
+.tid{font-weight:600}
+.small{font-size:12.5px;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-hold{background:var(--hold-bg);color:var(--hold)}
+.b-block{background:var(--block-bg);color:var(--block)} .b-info{background:var(--info-bg);color:var(--info)}
+.empty{padding:24px;color:var(--muted);text-align:center}
+.detail{padding:16px 18px}
+.detail h2{font-size:18px;margin:0 0 2px}
+.reason{margin:12px 0;padding:10px 12px;border-radius:8px;font-size:14px}
+.reason.ok{background:var(--ok-bg)} .reason.hold{background:var(--hold-bg)} .reason.block{background:var(--block-bg)}
+.cmp th,.cmp td{padding:7px 10px;font-size:13.5px}
+.cmp td.diff{background:var(--mark);font-weight:600}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:12px 0}
+.meta dt{color:var(--muted)} .meta dd{margin:0}
+.decide{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.decide h3{font-size:14px;margin:0 0 8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.choices button{flex:1;min-width:90px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 10px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.choices button[data-d="Approve"][aria-pressed="true"]{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.choices button[data-d="Return"][aria-pressed="true"]{border-color:var(--hold);background:var(--hold-bg);color:var(--hold)}
+.choices button[data-d="Reject"][aria-pressed="true"]{border-color:var(--block);background:var(--block-bg);color:var(--block)}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit}
+textarea{min-height:64px;resize:vertical}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.err{color:var(--block);font-size:13px;margin-top:6px;min-height:1em}
+.save{margin-top:10px;width:100%;background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+.done{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:13.5px}
+.log{margin-top:18px}
+.log .head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.log .head h2{font-size:15px;margin:0}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted)}
+.hide-sm{}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hide-sm{display:none}
+  .who{text-align:left}
+  th,td{padding:9px 8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <div class="logo"><span class="mark">CF</span>CivicFlow</div>
+      <div class="tag">AI drafts &bull; Rules check &bull; People approve</div>
+    </div>
+    <div class="who">Signed in as <b>Project Manager</b> (demo)<br>Prototype &middot; no payments are made from this screen</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Delivery ticket review</h1>
+  <p class="sub">Each delivery ticket has been read by AI and checked against its purchase order and invoice. Nothing is approved until a project manager decides.</p>
+
+  <section class="stats" id="stats"></section>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Filter"></div>
+
+  <div class="grid">
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Ticket</th><th class="hide-sm">Material</th><th>Delivered / Billed</th><th>Check result</th><th>PM decision</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <aside class="card" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <section class="card log">
+    <div class="head">
+      <h2>Audit trail: PM decisions</h2>
+      <div><button class="btn" id="csv">Download CSV</button> <button class="btn" id="reset">Reset demo</button></div>
+    </div>
+    <table>
+      <thead><tr><th>Time</th><th>Ticket</th><th>Decision</th><th class="hide-sm">Reviewer</th><th>Reason</th></tr></thead>
+      <tbody id="log"></tbody>
+    </table>
+  </section>
+
+  <p class="foot">Data: CivicFlow rules engine v03 (SQLite) &middot; Sprint 5 test pack, cases CF-01 to CF-10 &middot; Built __BUILT__</p>
+</main>
+
+<script>
+const DATA = __DATA__;
+const KEY = "civicflow-pm-decisions-v1";
+let decisions = {};
+try { decisions = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { decisions = {}; }
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify(decisions)); } catch (e) {} }
+
+const KIND = r => r.route === "PM review" ? "ok" : r.route === "Hold" ? "hold" : "block";
+const LABEL = r => r.route === "PM review" ? "Ready for review" : r.route === "Hold" ? "On hold" : "Blocked repeat";
+const fmt = (q, u) => q == null ? "—" : `${Number(q).toLocaleString("en-CA")} ${u}`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dateTxt = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-CA", {day:"numeric", month:"short", year:"numeric"}) : "—";
+
+let filter = "all";
+let selected = DATA[0].submission_id;
+let choice = null;
+
+const FILTERS = [
+  ["all", "All", () => true],
+  ["ok", "Ready for review", r => KIND(r) === "ok" && !decisions[r.submission_id]],
+  ["hold", "On hold", r => KIND(r) === "hold" && !decisions[r.submission_id]],
+  ["block", "Blocked", r => KIND(r) === "block"],
+  ["done", "Decided", r => !!decisions[r.submission_id]],
+];
+
+function renderStats(){
+  const c = k => DATA.filter(r => KIND(r) === k).length;
+  const d = Object.keys(decisions).length;
+  const items = [
+    ["", DATA.length, "Tickets submitted"],
+    ["ok", c("ok"), "Passed all checks"],
+    ["hold", c("hold"), "Held: needs a closer look"],
+    ["block", c("block"), "Repeat blocked"],
+    ["info", d, "Decided by PM"],
+  ];
+  document.getElementById("stats").innerHTML = items.map(([k, n, l]) =>
+    `<div class="stat ${k}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = FILTERS.map(([k, l, f]) =>
+    `<button data-f="${k}" aria-pressed="${filter === k}">${l} (${DATA.filter(f).length})</button>`).join("");
+}
+
+function decisionBadge(r){
+  const d = decisions[r.submission_id];
+  if (KIND(r) === "block") return `<span class="small">Not needed</span>`;
+  if (!d) return `<span class="small">Waiting</span>`;
+  const k = d.decision === "Approve" ? "b-ok" : d.decision === "Return" ? "b-hold" : "b-block";
+  return `<span class="badge ${k}">${d.decision === "Approve" ? "Approved" : d.decision === "Return" ? "Returned" : "Rejected"}</span>`;
+}
+
+function renderRows(){
+  const f = FILTERS.find(x => x[0] === filter)[2];
+  const list = DATA.filter(f);
+  const tb = document.getElementById("rows");
+  if (!list.length){ tb.innerHTML = `<tr><td colspan="5" class="empty">Nothing here.</td></tr>`; return; }
+  tb.innerHTML = list.map(r => `
+    <tr data-id="${r.submission_id}" class="${r.submission_id === selected ? "sel" : ""}" tabindex="0">
+      <td><div class="tid">${esc(r.ticket_id)}</div><div class="small" style="white-space:nowrap">${esc(r.case_id)}</div><div class="small" style="white-space:nowrap">${esc(r.po_ref)}</div></td>
+      <td class="hide-sm">${esc(r.material)}</td>
+      <td class="num">${fmt(r.quantity, r.unit)}<div class="small">${fmt(r.qty_billed, r.inv_unit)}</div></td>
+      <td><span class="badge b-${KIND(r)}">${r.flag === "None" ? "No issues" : esc(r.flag)}</span><div class="small">${LABEL(r)}</div></td>
+      <td>${decisionBadge(r)}</td>
+    </tr>`).join("");
+}
+
+function diffField(r){
+  return {"Wrong PO":"po","Wrong material":"material","Wrong unit":"unit","Over-invoiced":"qty"}[r.flag] || "";
+}
+
+function renderDetail(){
+  const r = DATA.find(x => x.submission_id === selected);
+  const el = document.getElementById("detail");
+  if (!r){ el.innerHTML = `<div class="empty">Select a ticket.</div>`; return; }
+  const k = KIND(r), df = diffField(r);
+  const cell = (f, v) => `<td class="${df === f ? "diff" : ""}">${v}</td>`;
+  const explain = {
+    ok: "All checks passed: same PO, same material, same unit, and the invoice does not bill more than was delivered.",
+    hold: "The rules engine found a mismatch. Look at the highlighted field before deciding.",
+    block: `This ticket number was already submitted (${esc(r.duplicate_of)}). The repeat is logged but not counted again, so the supplier cannot be paid twice.`,
+  }[k];
+  const d = decisions[r.submission_id];
+
+  let decideHtml = "";
+  if (k === "block"){
+    decideHtml = `<div class="done">No decision needed. The original ticket (${esc(r.duplicate_of)}) is the one the PM reviews.</div>`;
+  } else if (d){
+    decideHtml = `<div class="done"><b>${d.decision === "Approve" ? "Approved" : d.decision === "Return" ? "Returned to site staff" : "Rejected"}</b> by ${esc(d.reviewer)} on ${esc(d.at)}${d.reason ? `<br>Reason: ${esc(d.reason)}` : ""}<br><button class="btn" id="undo" style="margin-top:8px">Change decision</button></div>`;
+  } else {
+    decideHtml = `
+      <div class="decide">
+        <h3>Your decision</h3>
+        <div class="choices">
+          ${["Approve","Return","Reject"].map(x => `<button data-d="${x}" aria-pressed="${choice === x}">${x}</button>`).join("")}
+        </div>
+        <label for="why">Reason ${k === "hold" ? "(required for every decision on a held ticket)" : "(required to return or reject)"}</label>
+        <textarea id="why" placeholder="${k === "hold" ? "e.g. Supplier confirmed credit note for 10 m" : "e.g. Matches site record"}"></textarea>
+        <label for="rev">Reviewer</label>
+        <input type="text" id="rev" value="Project Manager">
+        <div class="hint">Return sends it back to site staff to fix and resubmit. Reject closes it.</div>
+        <div class="err" id="err"></div>
+        <button class="save" id="save">Save decision</button>
+      </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="detail">
+      <div class="small">${esc(r.case_id)} &middot; submission #${r.submission_id}</div>
+      <h2>${esc(r.ticket_id)} <span class="badge b-${k}">${r.flag === "None" ? "No issues" : esc(r.flag)}</span></h2>
+      <div class="reason ${k}"><b>${esc(r.detail)}</b><br>${explain}</div>
+      <table class="cmp">
+        <thead><tr><th></th><th>Delivery ticket</th><th>Invoice ${esc(r.invoice_id || "")}</th></tr></thead>
+        <tbody>
+          <tr><th>PO</th>${cell("po", esc(r.po_ref))}${cell("po", esc(r.inv_po || "—"))}</tr>
+          <tr><th>Material</th>${cell("material", esc(r.material))}${cell("material", esc(r.inv_material || "—"))}</tr>
+          <tr><th>Quantity</th>${cell("qty", Number(r.quantity).toLocaleString("en-CA"))}${cell("qty", r.qty_billed == null ? "—" : Number(r.qty_billed).toLocaleString("en-CA"))}</tr>
+          <tr><th>Unit</th>${cell("unit", esc(r.unit))}${cell("unit", esc(r.inv_unit || "—"))}</tr>
+          <tr><th>Date</th><td>${dateTxt(r.delivery_date)}</td><td>${dateTxt(r.invoice_date)}</td></tr>
+        </tbody>
+      </table>
+      <dl class="meta">
+        <dt>PO plan</dt><dd>${r.planned_qty != null ? fmt(r.planned_qty, r.po_unit) + " on " + esc(r.po_ref) : "—"}</dd>
+        <dt>Evidence</dt><dd>${esc(r.source_file)}</dd>
+      </dl>
+      ${decideHtml}
+    </div>`;
+}
+
+function renderLog(){
+  const items = Object.entries(decisions).map(([id, d]) => ({...d, r: DATA.find(x => x.submission_id == id)}))
+    .sort((a, b) => a.ts - b.ts);
+  document.getElementById("log").innerHTML = items.length ? items.map(d => `
+    <tr><td class="num">${esc(d.at)}</td><td>${esc(d.r.ticket_id)} <span class="small">${esc(d.r.case_id)}</span></td>
+    <td>${esc(d.decision)}</td><td class="hide-sm">${esc(d.reviewer)}</td><td>${esc(d.reason || "—")}</td></tr>`).join("")
+    : `<tr><td colspan="5" class="empty">No decisions yet. Pick a ticket above and decide.</td></tr>`;
+}
+
+function render(){ renderStats(); renderTabs(); renderRows(); renderDetail(); renderLog(); }
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest("[data-f]");
+  if (tab){ filter = tab.dataset.f; render(); return; }
+  const row = e.target.closest("tr[data-id]");
+  if (row){ selected = Number(row.dataset.id); choice = null; render(); return; }
+  const ch = e.target.closest("[data-d]");
+  if (ch){
+    choice = ch.dataset.d;
+    document.querySelectorAll("[data-d]").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === choice));
+    return;
+  }
+  if (e.target.id === "save"){
+    const r = DATA.find(x => x.submission_id === selected);
+    const why = document.getElementById("why").value.trim();
+    const rev = document.getElementById("rev").value.trim() || "Project Manager";
+    const err = document.getElementById("err");
+    if (!choice){ err.textContent = "Choose Approve, Return or Reject."; return; }
+    if (!why && (KIND(r) === "hold" || choice !== "Approve")){ err.textContent = "Please add a reason. It is saved in the audit trail."; return; }
+    const now = new Date();
+    decisions[r.submission_id] = { decision: choice, reason: why, reviewer: rev, ts: now.getTime(),
+      at: now.toLocaleString("en-CA", {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"}) };
+    choice = null; persist(); render(); return;
+  }
+  if (e.target.id === "undo"){ delete decisions[selected]; persist(); render(); return; }
+  if (e.target.id === "reset"){ decisions = {}; choice = null; persist(); render(); return; }
+  if (e.target.id === "csv"){
+    const head = ["submission_id","case_id","ticket_id","flag","route","decision","reason","reviewer","decided_at"];
+    const lines = [head.join(",")].concat(Object.entries(decisions).map(([id, d]) => {
+      const r = DATA.find(x => x.submission_id == id);
+      return [id, r.case_id, r.ticket_id, r.flag, r.route, d.decision, d.reason, d.reviewer, new Date(d.ts).toISOString()]
+        .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
+    }));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"}));
+    a.download = "civicflow_review_decisions.csv"; a.click();
+  }
+});
+document.addEventListener("keydown", e => {
+  const row = e.target.closest && e.target.closest("tr[data-id]");
+  if (row && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); row.click(); }
+});
+render();
+</script>
+</body>
+</html>
