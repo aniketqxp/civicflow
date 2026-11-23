@@ -116,16 +116,21 @@ def api_submit():
     """A person checked the fields and pressed Submit: send each line to the rules engine.
 
     Values come from the saved extraction for this file (by hash), not from the browser.
+    The browser only sends the person's review: which flagged fields they confirmed, and
+    any values they corrected (re-checked and normalized here).
     """
     body = request.get_json(silent=True) or {}
     key, name = str(body.get("key", "")), str(body.get("filename", ""))
+    review = body.get("review") or {}
+    if not isinstance(review, dict) or not all(isinstance(v, dict) for v in review.values()):
+        return jsonify(error="bad review payload"), 400
     cache_path = CACHE / f"{key}.raw.json"
     if not key.isalnum() or not cache_path.exists():
         return jsonify(error="analyze this ticket first"), 404
     result = extractor.parse(json.loads(cache_path.read_text(encoding="utf-8")), name)
     conn = to_rules.connect()
     try:
-        return jsonify(lines=to_rules.submit(conn, result, source_file=name),
+        return jsonify(lines=to_rules.submit(conn, result, source_file=name, review=review),
                        db=str(to_rules.DEMO_DB.relative_to(ROOT)))
     except ValueError as e:
         return jsonify(error=str(e)), 422

@@ -80,3 +80,70 @@ def test_resubmit_after_invoice_arrives(tmp_path: Path):
     assert to_rules.submit(conn, r)[0]["flag"] == "No invoice"
     _invoice(conn, "INV-9002", 1, "DT-702", "PO-5005", "Granular base", 12.5, "t")
     assert to_rules.submit(conn, r)[0]["route"] == "PM review"
+
+
+# ---------- a person's review before the rules check (extraction/review.py) ----------
+
+def _flag(field):
+    field.needs_review, field.confidence = True, 0.42
+    return field
+
+
+def test_unresolved_flag_sends_nothing(tmp_path: Path):
+    conn = to_rules.connect(tmp_path / "t.db")
+    r = fake_result("DT-501", "PO-5001", "PVC pipe 150 mm", "60", "m", "2026-11-04", "x.png")
+    _flag(r.lines[0].quantity)
+    try:
+        to_rules.submit(conn, r, review={})
+        raise AssertionError("expected ValueError")
+    except ValueError as e:
+        assert "l0-quantity" in str(e)
+    assert conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0] == 0
+
+
+def test_corrected_value_reaches_engine_and_is_logged(tmp_path: Path):
+    """AI misread 60 as 90 (CF-01 invoice says 60): the person's correction is what gets checked."""
+    conn = to_rules.connect(tmp_path / "t.db")
+    r = fake_result("DT-501", "PO-5001", "PVC pipe 150 mm", "90", "m", "2026-11-04", "x.png")
+    _flag(r.lines[0].quantity)
+    [res] = to_rules.submit(conn, r, review={"l0-quantity": {"action": "edited", "value": "60"}})
+    assert (res["flag"], res["route"]) == ("None", "PM review")
+    assert res["edited_fields"] == ["quantity"]
+    row = conn.execute("SELECT ai_raw, ai_confidence, action, final_value FROM field_reviews "
+                       "WHERE submission_id=? AND field_name='quantity'", (res["submission_id"],)).fetchone()
+    assert tuple(row) == ("90", 0.42, "edited", "60")
+    assert conn.execute("SELECT COUNT(*) FROM field_reviews").fetchone()[0] == 6   # every field, flagged or not
+
+
+def test_confirmed_value_is_sent_as_read(tmp_path: Path):
+    conn = to_rules.connect(tmp_path / "t.db")
+    r = fake_result("DT-503", "PO-5003", "Ductile iron pipe 200 mm", "90", "m", "2026-11-06", "x.png")
+    _flag(r.lines[0].quantity)
+    [res] = to_rules.submit(conn, r, review={"l0-quantity": {"action": "confirmed"}})
+    assert res["flag"] == "Over-invoiced"      # CF-03 answer: confirming doesn't change what the rules see
+
+
+def test_header_edit_applies_to_every_line(tmp_path: Path):
+    conn = to_rules.connect(tmp_path / "t.db")
+    _invoice(conn, "INV-9003", 1, "DT-703", "PO-5001", "PVC pipe 150 mm", 20, "m")
+    _invoice(conn, "INV-9003", 2, "DT-703", "PO-5001", "Steel anchor bolt", 30, "ea")
+    r = ExtractionResult("DT-703.png", "test", None, [
+        _line(1, "DT-7O3", "PO-5001", "PVC pipe 150 mm", "20", "m"),        # letter O misread
+        _line(2, "DT-7O3", "PO-5001", "Steel anchor bolt", "30", "ea")])
+    out = to_rules.submit(conn, r, review={"h-source_ticket_id": {"action": "edited", "value": "DT-703"}})
+    assert [(x["ticket_id"], x["route"]) for x in out] == [("DT-703", "PM review")] * 2
+
+
+def test_unreadable_edit_is_rejected(tmp_path: Path):
+    conn = to_rules.connect(tmp_path / "t.db")
+    r = fake_result("DT-501", "PO-5001", "PVC pipe 150 mm", "60", "m", "2026-11-04", "x.png")
+    for bad in ({"l0-quantity": {"action": "edited", "value": "sixty"}},
+                {"h-date": {"action": "edited", "value": "04/11/2026"}},
+                {"l3-quantity": {"action": "confirmed"}},
+                {"l0-unit": {"action": "approve"}}):
+        try:
+            to_rules.submit(conn, r, review=bad)
+            raise AssertionError(f"accepted {bad}")
+        except ValueError:
+            pass
+    assert conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0] == 0
