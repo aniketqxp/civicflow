@@ -10,17 +10,19 @@ from __future__ import annotations
 import re
 from datetime import date, datetime
 
-# canonical -> spellings. Only true synonyms. Deliberately separate:
-#   "ton" (US short ton, 907 kg) vs "tonne" (metric, 1000 kg)
-#   "pcs" vs "units" / "ea"  -> team decision, see report
+# canonical -> spellings. Codes match the team standard in Vasudev's engine (UNIT_ALIASES,
+# v02/v03): "ea" for countable items, "t" for metric tonne. Deliberately separate:
+#   "ton" (US short ton, 907 kg) vs "t" (metric tonne, 1000 kg)
+# tests/test_offline.py checks this table never disagrees with the engine's.
 UNIT_SYNONYMS = {
-    "pcs": ["pc", "pcs", "piece", "pieces"],
-    "tonne": ["tonne", "tonnes", "metric ton", "metric tons", "metric tonne", "metric tonnes"],
-    "ton": ["ton", "tons"],
+    "ea": ["ea", "each", "pc", "pcs", "piece", "pieces", "unit", "units"],
+    "t": ["t", "tonne", "tonnes", "metric ton", "metric tons", "metric tonne", "metric tonnes", "mt"],
+    "ton": ["ton", "tons", "short ton", "short tons", "tn"],
     "cy": ["cy", "cu yd", "cu yds", "cubic yard", "cubic yards", "yd3"],
     "m3": ["m3", "m³", "cubic metre", "cubic metres", "cubic meter", "cubic meters", "cu m"],
     "kg": ["kg", "kgs", "kilogram", "kilograms"],
-    "m": ["m", "metre", "metres", "meter", "meters"],
+    "m": ["m", "metre", "metres", "meter", "meters", "lm"],
+    "L": ["l", "litre", "litres", "liter", "liters"],
     "lf": ["lf", "lin ft", "linear ft", "linear foot", "linear feet"],
 }
 _UNIT_LOOKUP = {s: canon for canon, spellings in UNIT_SYNONYMS.items() for s in spellings}

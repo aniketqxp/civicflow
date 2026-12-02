@@ -1,0 +1,14 @@
+{
+ "file": "imgs/CF-02_DT-502.png",
+ "case": "CF-02 (Arpit's Sprint 5 test pack, Ticket Data sheet)",
+ "lines": [
+  {
+   "po_number": "PO-5002",
+   "source_ticket_id": "DT-502",
+   "date": "2026-11-05",
+   "item": "Steel anchor bolt",
+   "quantity": 90,
+   "unit": "ea"
+  }
+ ]
+}

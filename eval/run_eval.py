@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from extraction.adi import EXTRACTORS  # noqa: E402
+from extraction import normalize  # noqa: E402
 from extraction.schema import ALL_FIELDS, validate  # noqa: E402
 
 
@@ -39,6 +40,8 @@ def same(name: str, pred, truth) -> bool:
         return isinstance(pred, (int, float)) and abs(float(pred) - float(truth)) < 1e-9
     if name == "item":
         return " ".join(str(pred).lower().split()) == " ".join(str(truth).lower().split())
+    if name == "unit":   # truth may be written "tonnes"/"pcs"; compare the standard codes
+        return str(pred) == str(normalize.unit(str(truth))[0])
     return str(pred) == str(truth)
 
 

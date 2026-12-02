@@ -1,0 +1,14 @@
+{
+ "file": "imgs/CF-03_DT-503.png",
+ "case": "CF-03 (Arpit's Sprint 5 test pack, Ticket Data sheet)",
+ "lines": [
+  {
+   "po_number": "PO-5003",
+   "source_ticket_id": "DT-503",
+   "date": "2026-11-06",
+   "item": "Ductile iron pipe 200 mm",
+   "quantity": 90,
+   "unit": "m"
+  }
+ ]
+}

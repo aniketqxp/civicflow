@@ -1,0 +1,14 @@
+{
+ "file": "imgs/CF-10_DT-509.png",
+ "case": "CF-10 (Arpit's Sprint 5 test pack, Ticket Data sheet)",
+ "lines": [
+  {
+   "po_number": "PO-5009",
+   "source_ticket_id": "DT-509",
+   "date": "2026-11-11",
+   "item": "Concrete spacer",
+   "quantity": 1200,
+   "unit": "ea"
+  }
+ ]
+}

@@ -6,12 +6,21 @@ from eval.run_eval import score_ticket, summarize
 
 
 def test_units_keep_physical_differences():
-    assert N.unit("tonnes")[0] == "tonne"
+    assert N.unit("tonnes") == ("t", None)
+    assert N.unit("t") == ("t", None)         # metric tonne, not flagged
     assert N.unit("Ton")[0] == "ton"          # short ton != tonne
-    assert N.unit(" PCS. ")[0] == "pcs"
-    assert N.unit("pieces")[0] == "pcs"
-    assert N.unit("units") == ("units", "unrecognized unit (kept as read)")  # not merged with pcs
+    assert N.unit("ea") == ("ea", None)       # countable items, not flagged
+    assert N.unit(" PCS. ")[0] == "ea"
+    assert N.unit("pieces")[0] == "ea"
     assert N.unit("CY")[0] == "cy"
+    assert N.unit("bags") == ("bags", "unrecognized unit (kept as read)")
+
+
+def test_units_match_rules_engine_codes():
+    """Every spelling the engine knows must get the same code here, or a unit check could flip."""
+    from extraction.to_rules import engine
+    for spelling, code in engine.UNIT_ALIASES.items():
+        assert N.unit(spelling)[0] == code, spelling
 
 
 def test_quantity_and_dates():
@@ -67,7 +76,7 @@ def test_layout_label_value_table_and_kv():  # img1-style
     assert (ln.source_ticket_id.value, ln.source_ticket_id.source) == ("DT-284731", "table_cell")
     assert ln.date.value == "2026-11-04"
     assert ln.quantity.value == 18.5 and ln.quantity.needs_review  # low word confidence -> flagged
-    assert ln.unit.value == "tonne" and not ln.unit.needs_review
+    assert ln.unit.value == "t" and not ln.unit.needs_review
 
 
 def test_layout_column_header_table_two_lines():  # img3/img4-style

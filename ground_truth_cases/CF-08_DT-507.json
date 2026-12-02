@@ -1,0 +1,14 @@
+{
+ "file": "imgs/CF-08_DT-507.png",
+ "case": "CF-08 (Arpit's Sprint 5 test pack, Ticket Data sheet)",
+ "lines": [
+  {
+   "po_number": "PO-5007",
+   "source_ticket_id": "DT-507",
+   "date": "2026-11-04",
+   "item": "PVC pipe 150 mm",
+   "quantity": 60,
+   "unit": "m"
+  }
+ ]
+}

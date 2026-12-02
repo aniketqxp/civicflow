@@ -1,0 +1,14 @@
+{
+ "file": "imgs/CF-04_DT-504.png",
+ "case": "CF-04 (Arpit's Sprint 5 test pack, Ticket Data sheet)",
+ "lines": [
+  {
+   "po_number": "PO-5004",
+   "source_ticket_id": "DT-504",
+   "date": "2026-11-09",
+   "item": "HDPE conduit 50 mm",
+   "quantity": 40,
+   "unit": "m"
+  }
+ ]
+}

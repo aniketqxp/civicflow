@@ -1,0 +1,14 @@
+{
+ "file": "imgs/CF-07_DT-506.png",
+ "case": "CF-07 (Arpit's Sprint 5 test pack, Ticket Data sheet)",
+ "lines": [
+  {
+   "po_number": "PO-5006",
+   "source_ticket_id": "DT-506",
+   "date": "2026-11-10",
+   "item": "Gate valve 150 mm",
+   "quantity": 8,
+   "unit": "ea"
+  }
+ ]
+}
