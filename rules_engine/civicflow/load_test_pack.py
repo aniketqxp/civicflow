@@ -18,7 +18,8 @@ def load(xlsx_path, fresh=True):
     conn = connect()
     wb = load_workbook(xlsx_path, data_only=True)
     for po, issued, mat, qty, unit in rows(wb["Purchase Orders"], 5):
-        conn.execute("INSERT INTO purchase_orders VALUES (?,?,?,?,?)",
+        conn.execute("INSERT INTO purchase_orders (po_ref, issue_date, material, planned_qty, unit) "
+                     "VALUES (?,?,?,?,?)",
                      (po, clean_date(issued), clean_text(mat), clean_quantity(qty), clean_unit(unit)))
     for inv, idate, tref, po, mat, qty, unit in rows(wb["Invoices"], 7):
         conn.execute("INSERT INTO invoices (invoice_id, line_no, invoice_date, ticket_ref, po_ref, "

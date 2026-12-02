@@ -1,4 +1,4 @@
--- CivicFlow prototype database (Sprint 6 demo scope) - v03: match by material, held lines can be resubmitted, t vs ton
+-- CivicFlow prototype database - v04: all failures shown, Awaiting invoice, PO status, cumulative PO quantity
 -- Scope: compare verified delivery tickets with invoice records already in the prototype.
 
 -- Purchase orders: what the city planned to buy (preloaded).
@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS purchase_orders (
     issue_date    TEXT NOT NULL,          -- ISO date, e.g. 2026-11-02
     material      TEXT NOT NULL,
     planned_qty   REAL NOT NULL,
-    unit          TEXT NOT NULL
+    unit          TEXT NOT NULL,
+    status        TEXT NOT NULL DEFAULT 'Open'  -- Open (approved), Pending approval, Closed, Cancelled
 );
 
 -- Invoice lines from the supplier (preloaded).
@@ -37,7 +38,7 @@ CREATE TABLE IF NOT EXISTS tickets (
     invoice_id    TEXT,                   -- invoice line it was matched to (by material)
     invoice_line  INTEGER,
     flag          TEXT NOT NULL,
-    route         TEXT NOT NULL,          -- PM review or Hold
+    route         TEXT NOT NULL,          -- PM review, Hold or Awaiting invoice
     submitted_at  TEXT NOT NULL,
     PRIMARY KEY (ticket_id, line_no)
 );
@@ -49,9 +50,10 @@ CREATE TABLE IF NOT EXISTS submissions (
     ticket_id     TEXT NOT NULL,
     line_no       INTEGER NOT NULL DEFAULT 1,
     invoice_id    TEXT,
-    flag          TEXT NOT NULL,          -- None, Duplicate ticket, Wrong PO, Wrong material, Wrong unit, Over-invoiced, No invoice
-    route         TEXT NOT NULL,          -- PM review, Hold, Block repeat
-    detail        TEXT,
+    flag          TEXT NOT NULL,          -- the FIRST failure (sets the status), or None
+    all_flags     TEXT,                   -- EVERY failed check, separated by '; '
+    route         TEXT NOT NULL,          -- PM review, Hold, Block repeat, Awaiting invoice
+    detail        TEXT,                   -- one reason per failed check, separated by ' | '
     created_at    TEXT NOT NULL
 );
 

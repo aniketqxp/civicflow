@@ -139,7 +139,7 @@ textarea{min-height:64px;resize:vertical}
     </table>
   </section>
 
-  <p class="foot">Data: CivicFlow rules engine v03 (SQLite) &middot; Sprint 5 test pack, cases CF-01 to CF-10 &middot; Built __BUILT__</p>
+  <p class="foot">Data: CivicFlow rules engine v04 (SQLite) &middot; Sprint 5 test pack, cases CF-01 to CF-10 &middot; Built __BUILT__</p>
 </main>
 
 <script>
@@ -150,6 +150,8 @@ try { decisions = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { d
 function persist(){ try { localStorage.setItem(KEY, JSON.stringify(decisions)); } catch (e) {} }
 
 const KIND = r => r.route === "PM review" ? "ok" : r.route === "Hold" ? "hold" : "block";
+const FLAGS = r => (r.all_flags || r.flag).split("; ").filter(f => f !== "None");
+const REASONS = r => String(r.detail || "").split(" | ");
 const LABEL = r => r.route === "PM review" ? "Ready for review" : r.route === "Hold" ? "On hold" : "Blocked repeat";
 const fmt = (q, u) => q == null ? "—" : `${Number(q).toLocaleString("en-CA")} ${u}`;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -204,24 +206,25 @@ function renderRows(){
       <td><div class="tid">${esc(r.ticket_id)}</div><div class="small" style="white-space:nowrap">${esc(r.case_id)}</div><div class="small" style="white-space:nowrap">${esc(r.po_ref)}</div></td>
       <td class="hide-sm">${esc(r.material)}</td>
       <td class="num">${fmt(r.quantity, r.unit)}<div class="small">${fmt(r.qty_billed, r.inv_unit)}</div></td>
-      <td><span class="badge b-${KIND(r)}">${r.flag === "None" ? "No issues" : esc(r.flag)}</span><div class="small">${LABEL(r)}</div></td>
+      <td><span class="badge b-${KIND(r)}">${r.flag === "None" ? "No issues" : esc(r.flag)}</span>${FLAGS(r).length > 1 ? ` <span class="small">+${FLAGS(r).length - 1} more</span>` : ""}<div class="small">${LABEL(r)}</div></td>
       <td>${decisionBadge(r)}</td>
     </tr>`).join("");
 }
 
-function diffField(r){
-  return {"Wrong PO":"po","Wrong material":"material","Wrong unit":"unit","Over-invoiced":"qty"}[r.flag] || "";
+function diffFields(r){
+  const map = {"Wrong PO":"po","Wrong material":"material","Wrong unit":"unit","Over-invoiced":"qty"};
+  return FLAGS(r).map(f => map[f]).filter(Boolean);
 }
 
 function renderDetail(){
   const r = DATA.find(x => x.submission_id === selected);
   const el = document.getElementById("detail");
   if (!r){ el.innerHTML = `<div class="empty">Select a ticket.</div>`; return; }
-  const k = KIND(r), df = diffField(r);
-  const cell = (f, v) => `<td class="${df === f ? "diff" : ""}">${v}</td>`;
+  const k = KIND(r), df = diffFields(r);
+  const cell = (f, v) => `<td class="${df.includes(f) ? "diff" : ""}">${v}</td>`;
   const explain = {
     ok: "All checks passed: same PO, same material, same unit, and the invoice does not bill more than was delivered.",
-    hold: "The rules engine found a mismatch. Look at the highlighted field before deciding.",
+    hold: "The rules engine found a problem. Every failed check is listed, and mismatched fields are highlighted.",
     block: `This ticket number was already submitted (${esc(r.duplicate_of)}). The repeat is logged but not counted again, so the supplier cannot be paid twice.`,
   }[k];
   const d = decisions[r.submission_id];
@@ -252,7 +255,9 @@ function renderDetail(){
     <div class="detail">
       <div class="small">${esc(r.case_id)} &middot; submission #${r.submission_id}</div>
       <h2>${esc(r.ticket_id)} <span class="badge b-${k}">${r.flag === "None" ? "No issues" : esc(r.flag)}</span></h2>
-      <div class="reason ${k}"><b>${esc(r.detail)}</b><br>${explain}</div>
+      <div class="reason ${k}">${FLAGS(r).length > 1
+        ? `<b>${FLAGS(r).length} checks failed. Fix them all in one go:</b><ol style="margin:6px 0 6px 18px;padding:0">${FLAGS(r).map((f, i) => `<li><b>${esc(f)}:</b> ${esc(REASONS(r)[i] || "")}</li>`).join("")}</ol>`
+        : `<b>${esc(r.detail)}</b><br>`}${explain}</div>
       <table class="cmp">
         <thead><tr><th></th><th>Delivery ticket</th><th>Invoice ${esc(r.invoice_id || "")}</th></tr></thead>
         <tbody>

@@ -25,7 +25,7 @@ for case, tid, po, mat, qty, unit, ddate, img in rows(wb["Ticket Data"], 8):
 
 # One row per submission, joined with the ticket line, its invoice line and the PO plan.
 query = """
-SELECT s.submission_id, s.case_id, s.ticket_id, s.line_no, s.flag, s.route, s.detail, s.created_at,
+SELECT s.submission_id, s.case_id, s.ticket_id, s.line_no, s.flag, s.all_flags, s.route, s.detail, s.created_at,
        t.po_ref, t.material, t.quantity, t.unit, t.delivery_date, t.source_file,
        i.invoice_id, i.invoice_date, i.po_ref AS inv_po, i.material AS inv_material,
        i.qty_billed, i.unit AS inv_unit,
@@ -37,7 +37,7 @@ LEFT JOIN invoices i ON i.invoice_id = COALESCE(s.invoice_id, t.invoice_id)
 LEFT JOIN purchase_orders p ON p.po_ref = t.po_ref
 ORDER BY s.submission_id
 """
-data = [dict(r) for r in conn.execute(query)]
+data = [dict(r) for r in conn.execute(query) if r["route"] != "Awaiting invoice"]   # not in the PM's queue
 
 # A blocked repeat is not stored again, so point it at the original accepted line for display.
 for d in data:

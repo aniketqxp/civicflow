@@ -1,8 +1,18 @@
-# CivicFlow: SQLite database and rules engine (Sprint 6)
+# CivicFlow: SQLite database and rules engine (v04)
 
 Stores verified delivery tickets in SQLite and checks each one against the supplier invoice.
 Built and tested against Arpit's Sprint 5 test pack: 10/10 cases match the answer key,
-plus 12 extra checks for multi-line tickets, late invoices, invoice line order, units and resubmissions.
+plus 20 extra checks for multi-line tickets, late invoices, invoice line order, units, resubmissions, PO status, running totals and showing all failures.
+
+## What changed in v04 (Professor Taran and Kevin's feedback, Nov 27)
+- **All failures shown.** If a line has the wrong PO *and* is over-invoiced, the PM sees both at once,
+  so the supplier fixes everything in one go. `submissions.all_flags` lists them; `flag` is the first.
+- **Awaiting invoice** replaces "No invoice". Tickets usually arrive before invoices, so this is normal:
+  these lines stay out of the PM queue and are rechecked when the invoice arrives.
+- **PO before material,** and the PO must be open and approved (not closed, cancelled or pending).
+- **Running total per PO.** Three invoices that each look fine can together bill more than the PO
+  quantity; this is now flagged as "PO quantity exceeded".
+- Tests: 10/10 answer-key cases + 20/20 extra checks (8 new for v04).
 
 ## What changed in v02 (from Aniket's testing)
 - **Key is now ticket_id + line_no.** A ticket with two lines no longer gets line 2 blocked as a duplicate.
@@ -46,14 +56,27 @@ To rebuild it from the database after changing the engine: `python build_review_
   Wrong PO, Wrong material, Wrong unit, Over-invoiced or No invoice can be corrected and sent again.
   The tickets table keeps the latest version; every attempt stays in submissions (audit trail).
 
-## Rule order
-1. Duplicate ticket line (already accepted) -> Block repeat
-2. No invoice -> Hold
-3. Wrong material (no invoice line for this ticket bills that material) -> Hold
-4. Wrong PO -> Hold
-5. Wrong unit -> Hold (40 m is never compared with 40 ea)
-6. Over-invoiced -> Hold (billed more than accepted)
-7. Otherwise -> PM review
+## Check order (v04)
+Every check runs and **every failure is reported**; the first failure sets the status.
+
+1. Duplicate ticket line (already accepted) -> Block repeat (nothing else checked)
+2. Invoice received? If not -> **Awaiting invoice**: normal, kept out of the PM queue, rechecked
+   automatically by `recheck_awaiting(conn)` once the invoice is loaded
+3. PO valid: the PO exists (Unknown PO), is Open (PO not open), and the invoice cites the same PO (Wrong PO)
+4. Material: an invoice line for this ticket bills the delivered material (Wrong material)
+5. Units: 40 m is never compared with 40 ea (Wrong unit)
+6. Over-invoiced: this invoice line bills more than was delivered
+7. PO quantity exceeded: accepted lines on the PO plus this one bill more than the PO allows
+8. No failures -> PM review
+
+Coming in v04b (due Thursday): unit price vs PO, HST, remaining PO value, 1-2% tolerance for
+weigh-ticket materials, check 7 (inspector's daily log).
+
+## Assumptions (prototype)
+- PO status values: Open (approved), Pending approval, Closed, Cancelled. The Sprint 5 test pack has
+  no status column, so its POs load as Open.
+- The running total counts only lines a PM can act on (PM review). Held lines are not counted until fixed.
+- Credit notes are a future feature (separate flow, per Taran's feedback).
 
 ## Hand-off from AI extraction (Aniket)
 Call `submit_ticket(conn, ticket)` once per ticket line with the extracted fields:
