@@ -3,7 +3,9 @@
     .venv/Scripts/python.exe -m app.server      ->  http://127.0.0.1:5000
 
 Each upload is sent to Azure Document Intelligence (prebuilt-layout) and the parsed fields
-come back with confidence and on-page location. Raw responses are cached by file hash, so:
+come back with confidence and on-page location. Two document types, picked at the top of the UI:
+  - delivery tickets  -> extraction.adi.AdiLayoutExtractor, can be sent to the rules engine
+  - inspector logs    -> extraction.logs.AdiLogExtractor, extraction only (no rules table for logs yet) Raw responses are cached by file hash, so:
   - 'offline mode' in the UI replays saved results (no free-tier pages)
   - if Azure is unreachable during a demo, a saved result is used (and labelled as such)
 """
@@ -22,6 +24,7 @@ sys.path.insert(0, str(ROOT))
 
 from extraction.adi import AdiLayoutExtractor  # noqa: E402
 from extraction.base import threshold  # noqa: E402
+from extraction.logs import AdiLogExtractor  # noqa: E402
 from extraction import to_rules  # noqa: E402
 
 UPLOADS = ROOT / "runs" / "uploads"
@@ -31,6 +34,16 @@ ALLOWED = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".pdf"}
 app = Flask(__name__, static_folder=str(Path(__file__).parent / "static"), static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 extractor = AdiLayoutExtractor()
+EXTRACTORS = {"ticket": extractor, "log": AdiLogExtractor()}
+
+
+def is_log(name: str) -> bool:
+    return Path(name).name.upper().startswith("LOG_")
+
+
+def cache_file(key: str, doc: str) -> Path:
+    """Logs are cached apart from tickets: the log call also asks Azure for key-value pairs."""
+    return CACHE / (f"{key}.log.raw.json" if doc == "log" else f"{key}.raw.json")
 
 
 def sha(data: bytes) -> str:
@@ -41,10 +54,11 @@ def seed_cache_from_eval_runs() -> int:
     """Make responses saved by eval runs reusable here (keyed by image hash)."""
     CACHE.mkdir(parents=True, exist_ok=True)
     n = 0
-    for raw_path in sorted((ROOT / "runs").glob("*/adi-layout/*.raw.json")):
+    saved = [(p, "ticket") for p in sorted((ROOT / "runs").glob("*/adi-layout/*.raw.json"))] +             [(p, "log") for p in sorted((ROOT / "runs" / "logs_raw").glob("*.raw.json"))]
+    for raw_path, doc in saved:
         img = ROOT / "imgs" / f"{raw_path.name.split('.')[0]}.png"
         if img.exists():
-            target = CACHE / f"{sha(img.read_bytes())}.raw.json"
+            target = cache_file(sha(img.read_bytes()), doc)
             if not target.exists():
                 target.write_bytes(raw_path.read_bytes())
                 n += 1
@@ -58,7 +72,10 @@ def index():
 
 @app.get("/api/samples")
 def samples():
-    return jsonify(sorted(p.name for p in (ROOT / "imgs").iterdir() if p.suffix.lower() in ALLOWED))
+    """Sample files for one document type: ?doc=ticket (default) or ?doc=log."""
+    want_log = request.args.get("doc") == "log"
+    return jsonify(sorted(p.name for p in (ROOT / "imgs").iterdir()
+                          if p.suffix.lower() in ALLOWED and is_log(p.name) == want_log))
 
 
 @app.get("/samples/<path:name>")
@@ -84,7 +101,9 @@ def api_extract():
     UPLOADS.mkdir(parents=True, exist_ok=True)
     stored = UPLOADS / f"{key}{ext}"
     stored.write_bytes(data)
-    cache_path = CACHE / f"{key}.raw.json"
+    doc = "log" if request.form.get("doc") == "log" else "ticket"
+    ex = EXTRACTORS[doc]
+    cache_path = cache_file(key, doc)
     offline = request.form.get("offline") == "1"
 
     source, note, t0 = "azure", None, time.perf_counter()
@@ -94,7 +113,7 @@ def api_extract():
         raw, source = json.loads(cache_path.read_text(encoding="utf-8")), "saved"
     else:
         try:
-            raw = extractor.analyze(stored)
+            raw = ex.analyze(stored)
             CACHE.mkdir(parents=True, exist_ok=True)
             cache_path.write_text(json.dumps(raw), encoding="utf-8")
         except Exception as e:  # network / quota problems during a demo
@@ -103,10 +122,11 @@ def api_extract():
             raw, source, note = json.loads(cache_path.read_text(encoding="utf-8")), "saved", f"Azure unavailable ({type(e).__name__})"
     elapsed = time.perf_counter() - t0
 
-    result = extractor.parse(raw, f.filename)
-    result.raw_response_path = str(cache_path.relative_to(ROOT))
+    result = ex.parse(raw, f.filename)
+    if doc == "ticket":
+        result.raw_response_path = str(cache_path.relative_to(ROOT))
     pages = [{"width": p.get("width"), "height": p.get("height"), "unit": p.get("unit")} for p in raw.get("pages", [])]
-    return jsonify(result=result.to_dict(), pages=pages, image_url=f"/uploads/{stored.name}", key=key,
+    return jsonify(result=result.to_dict(), doc=doc, pages=pages, image_url=f"/uploads/{stored.name}", key=key,
                    is_pdf=ext == ".pdf", source=source, note=note, seconds=round(elapsed, 1),
                    threshold=threshold())
 

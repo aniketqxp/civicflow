@@ -1,0 +1,30 @@
+{
+  "file": "imgs/LOG_2026-11-10.png",
+  "note": "synthetic inspector daily log; values from the image prompts, checked against the image",
+  "project": "CF-DEMO-01",
+  "date": "2026-11-10",
+  "inspector": "M. Chen",
+  "deliveries": [
+    {
+      "supplier": "CivicFlow Demo Supply",
+      "ticket_id": "DT-506",
+      "material": "Gate valve 150 mm",
+      "qty_verified": 8,
+      "unit": "ea"
+    },
+    {
+      "supplier": "CivicFlow Demo Supply",
+      "ticket_id": "DT-508",
+      "material": "PVC pipe 150 mm",
+      "qty_verified": 30,
+      "unit": "m"
+    }
+  ],
+  "labour": [
+    {
+      "trade": "Pipe crew",
+      "workers": 4,
+      "hours": 8
+    }
+  ]
+}

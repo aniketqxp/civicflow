@@ -23,11 +23,13 @@ def threshold() -> float:
 
 
 def make_field(name: str, raw: str | None, confidence: float | None, source: str,
-               bounding_regions: list[dict] | None = None, extra_reasons: list[str] | None = None) -> Field:
-    """Normalize a raw read and decide whether a person must look at it."""
+               bounding_regions: list[dict] | None = None, extra_reasons: list[str] | None = None,
+               normalizer=None) -> Field:
+    """Normalize a raw read and decide whether a person must look at it.
+    `normalizer` overrides the ticket normalizer looked up by field name (used by inspector logs)."""
     if raw is None or not str(raw).strip():
         return Field.missing("not found")
-    value, problem = normalize.NORMALIZERS[name](raw)
+    value, problem = (normalizer or normalize.NORMALIZERS[name])(raw)
     reasons = list(extra_reasons or [])
     if problem:
         reasons.append(problem)

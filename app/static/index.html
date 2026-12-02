@@ -23,6 +23,9 @@ body{display:grid;grid-template-rows:48px minmax(0,1fr)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;border-bottom:1px solid var(--line)}
 header h1{margin:0;font-size:16px;line-height:22px;font-weight:600;white-space:nowrap}
 header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left:10px;border-left:1px solid var(--line-strong)}
+.hl{display:flex;align-items:center;gap:24px;min-width:0;height:100%}
+.pivot{display:flex;gap:8px;height:100%}
+.pivot .tab{height:100%;white-space:nowrap}
 .totals{display:none;gap:20px;font-size:12px;line-height:16px;color:var(--text-2);white-space:nowrap}
 .totals.show{display:flex}
 .totals b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;margin-left:4px}
@@ -47,7 +50,7 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
 .toggle input:focus-visible+i{outline:1px solid var(--text);outline-offset:2px}
 .note{font-size:12px;line-height:16px;color:var(--text-2);margin:-4px 0 0 48px}
 .docs{flex:1;overflow:auto;padding:8px 8px 16px;display:flex;flex-direction:column;gap:4px}
-.docs:empty::before{content:"No tickets yet";display:block;padding:24px 8px;text-align:center;font-size:12px;color:var(--text-3)}
+.docs:empty::before{content:attr(data-empty);display:block;padding:24px 8px;text-align:center;font-size:12px;color:var(--text-3)}
 .th{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border:1px solid transparent;background:none;text-align:left;cursor:pointer;width:100%}
 .th:hover{background:var(--hover)}
 .th.sel{border-color:var(--primary);background:var(--primary-lightest)}
@@ -185,6 +188,7 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
 @media (max-width:720px){
   header{padding:0 16px}
   .totals{display:none!important}
+  header h1 span{display:none}
   .app{display:block}
   .rail{border-right:0;border-bottom:1px solid var(--line)}
   .docs{flex-direction:row;overflow-x:auto;padding:8px 16px}
@@ -198,9 +202,15 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
 </head>
 <body>
 <header>
-  <h1>CivicFlow<span>Ticket extraction</span></h1>
+  <div class="hl">
+    <h1>CivicFlow<span>Document extraction</span></h1>
+    <nav class="pivot" role="tablist" aria-label="Document type">
+      <button class="tab" role="tab" data-mode="ticket" data-t="Delivery tickets" aria-selected="true">Delivery tickets</button>
+      <button class="tab" role="tab" data-mode="log" data-t="Inspector logs" aria-selected="false">Inspector logs</button>
+    </nav>
+  </div>
   <div class="totals" id="totals">
-    <span>Tickets<b id="m-tickets">0</b></span>
+    <span><span id="m-label">Tickets</span><b id="m-tickets">0</b></span>
     <span>Fields<b id="m-fields">0</b></span>
     <span>Flagged<b id="m-review">0</b></span>
     <span>Avg. time<b id="m-time">–</b></span>
@@ -212,7 +222,7 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
     <div class="rail-top">
       <label class="drop" id="drop">
         <svg class="i" viewBox="0 0 16 16"><path d="M4.5 12.5H4a3 3 0 0 1-.4-6A4.5 4.5 0 0 1 12.3 5a3.75 3.75 0 0 1-.3 7.5h-.5M8 8v6.5M5.8 10.2 8 8l2.2 2.2"/></svg>
-        <span>Drag &amp; drop tickets here or <span class="link">Browse for files</span></span>
+        <span>Drag &amp; drop <span id="t-drop">tickets</span> here or <span class="link">Browse for files</span></span>
         <input type="file" id="file" hidden multiple accept=".png,.jpg,.jpeg,.tif,.tiff,.bmp,.pdf">
       </label>
       <div class="rail-opts">
@@ -221,7 +231,7 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
         <p class="note" id="offline-note" hidden>Replays earlier Azure runs. No Azure pages are used.</p>
       </div>
     </div>
-    <div class="docs" id="docs"></div>
+    <div class="docs" id="docs" data-empty="No tickets yet"></div>
   </aside>
 
   <section class="center" aria-label="Document">
@@ -262,8 +272,18 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
 </div>
 
 <script>
-const LABELS = {source_ticket_id:"Ticket number", po_number:"PO number", date:"Delivery date", item:"Item", quantity:"Quantity", unit:"Unit"};
-const COLOR = {source_ticket_id:"#d13438", po_number:"#ffaa44", date:"#8cbd18", lines:"#0078d4"};
+const LABELS = {source_ticket_id:"Ticket number", po_number:"PO number", date:"Delivery date", item:"Item", quantity:"Quantity", unit:"Unit",
+  project:"Project", inspector:"Inspector", supplier:"Supplier", ticket_id:"Ticket number", material:"Material", qty_verified:"Qty verified",
+  trade:"Trade", workers:"Workers", hours:"Hours"};
+const COLOR = {source_ticket_id:"#d13438", po_number:"#ffaa44", date:"#8cbd18", lines:"#0078d4",
+  project:"#d13438", inspector:"#ffaa44", deliveries:"#0078d4", labour:"#8764b8"};
+/* the two document types: tickets go on to the rules check, logs are extraction only for now */
+const MODES = {
+  ticket:{one:"ticket", many:"tickets", Many:"Tickets", what:"delivery ticket images"},
+  log:   {one:"log", many:"logs", Many:"Logs", what:"inspector daily log images"},
+};
+const LOG_HEAD = ["project","date","inspector"], DELIV = ["supplier","ticket_id","material","qty_verified","unit"], LABOUR = ["trade","workers","hours"];
+const isLog = r => !!r && r.doc_type === "inspector_log";
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -279,7 +299,8 @@ const I = {
   chev: `<svg class="i" viewBox="0 0 16 16" style="width:12px;height:12px"><path d="M3 6l5 5 5-5"/></svg>`,
 };
 
-const docs = []; let sel = -1, running = false, tab = "values", zoom = 1, rot = 0, fitW = 0, boxesOn = true, pick = null;
+const lists = {ticket:[], log:[]}, selBy = {ticket:-1, log:-1};
+let mode = "ticket", docs = lists.ticket, sel = -1, running = false, tab = "values", zoom = 1, rot = 0, fitW = 0, boxesOn = true, pick = null;
 const offline = $("#offline");
 
 /* ---------- adding tickets ---------- */
@@ -290,7 +311,7 @@ drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add(
 drop.addEventListener("dragleave", () => drop.classList.remove("over"));
 drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); addFiles([...e.dataTransfer.files]); });
 $("#samples").addEventListener("click", async () => {
-  const names = await (await fetch("/api/samples")).json();
+  const names = await (await fetch("/api/samples?doc=" + mode)).json();
   addFiles(await Promise.all(names.map(async n => new File([await (await fetch("/samples/" + n)).blob()], n, {type:"image/png"}))));
 });
 
@@ -299,9 +320,25 @@ function addFiles(files){
   const first = docs.length;
   for (const file of files){
     const isPdf = /\.pdf$/i.test(file.name);
-    docs.push({file, name:file.name, isPdf, url: isPdf ? null : URL.createObjectURL(file), status:"ready"});
+    docs.push({file, name:file.name, kind:mode, isPdf, url: isPdf ? null : URL.createObjectURL(file), status:"ready"});
   }
   select(first);
+}
+
+/* ---------- document type: tickets / inspector logs ---------- */
+document.querySelectorAll(".pivot .tab").forEach(t => t.addEventListener("click", () => setMode(t.dataset.mode)));
+function setMode(m){
+  if (m === mode) return;
+  selBy[mode] = sel; mode = m; docs = lists[m]; sel = selBy[m]; pick = null;
+  const M = MODES[m];
+  document.querySelectorAll(".pivot .tab").forEach(x => x.setAttribute("aria-selected", x.dataset.mode === m));
+  document.title = `${m === "log" ? "Inspector log" : "Ticket"} extraction · CivicFlow`;
+  $("#t-drop").textContent = M.many;
+  $("#samples").textContent = `Load sample ${M.many}`;
+  $("#docs").dataset.empty = `No ${M.many} yet`;
+  $(".rail").setAttribute("aria-label", M.Many);
+  $("#prev").title = `Previous ${M.one}`; $("#nextdoc").title = `Next ${M.one}`;
+  refresh(true); totals();
 }
 
 /* ---------- analysis queue ---------- */
@@ -316,7 +353,7 @@ async function analyze(){
   for (const d of todo){
     d.status = "running"; d.t0 = performance.now(); refresh();
     try{
-      const fd = new FormData(); fd.append("file", d.file);
+      const fd = new FormData(); fd.append("file", d.file); fd.append("doc", d.kind);
       if (offline.checked) fd.append("offline", "1");
       const res = await fetch("/api/extract", {method:"POST", body:fd});
       const data = await res.json();
@@ -333,17 +370,14 @@ async function analyze(){
 setInterval(() => { const el = $("#run-t"), d = docs[sel]; if (el && d && d.status === "running") el.textContent = ((performance.now() - d.t0) / 1000).toFixed(1) + "s"; }, 100);
 
 function count(r){
-  const lines = r.lines || []; let fields = 0, review = 0;
-  if (lines.length){
-    for (const n of ["source_ticket_id","po_number","date"]){ fields++; if (lines[0][n].needs_review) review++; }
-    for (const ln of lines) for (const n of ["item","quantity","unit"]){ fields++; if (ln[n].needs_review) review++; }
-  }
-  return {fields, review};
+  const es = entries(r);
+  return {fields: es.length, review: es.filter(e => e.f.needs_review).length};
 }
 
 function totals(){
   const done = docs.filter(d => d.status === "done"), live = done.filter(d => d.data.source === "azure");
   $("#totals").classList.toggle("show", done.length > 0);
+  $("#m-label").textContent = MODES[mode].Many;
   $("#m-tickets").textContent = done.length;
   $("#m-fields").textContent = done.reduce((a, d) => a + d.stats.fields, 0);
   $("#m-review").textContent = done.reduce((a, d) => a + d.stats.review, 0);
@@ -369,6 +403,7 @@ function status(d){
       const n = unresolved(d);
       return d.stats.fields === 0 ? `<span class="th-st">${I.err}No fields found</span>`
         : locked(d) ? `<span class="th-st">${I.ok}Sent to rules</span>`
+        : isLog(d.data.result) && !d.data.result.deliveries.length ? `<span class="th-st">${I.warn}No deliveries found</span>`
         : n ? `<span class="th-st">${I.warn}${n} to review</span>`
         : `<span class="th-st">${I.ok}${d.stats.review ? "Reviewed" : "Done"}</span>`;
     }
@@ -394,6 +429,12 @@ $("#nextdoc").addEventListener("click", () => sel < docs.length - 1 && select(se
 
 /* ---------- canvas: page, boxes, zoom ---------- */
 function entries(r){
+  if (isLog(r)){
+    const out = LOG_HEAD.map(n => ({id:`h-${n}`, name:n, label:n === "date" ? "Log date" : LABELS[n], color:COLOR[n], f:r[n]}));
+    r.deliveries.forEach((row, i) => DELIV.forEach(n => out.push({id:`d${i}-${n}`, name:n, color:COLOR.deliveries, f:row[n], line:i})));
+    r.labour.forEach((row, i) => LABOUR.forEach(n => out.push({id:`b${i}-${n}`, name:n, color:COLOR.labour, f:row[n], line:i})));
+    return out;
+  }
   const lines = r.lines || [], out = [];
   if (!lines.length) return out;
   for (const n of ["source_ticket_id","po_number","date"]) out.push({id:`h-${n}`, name:n, color:COLOR[n], f:lines[0][n]});
@@ -403,14 +444,15 @@ function entries(r){
 
 function renderCanvas(){
   const cv = $("#canvas"), d = docs[sel];
-  if (!d){ cv.innerHTML = `<div class="empty"><b>Add a ticket to get started</b>Drop delivery ticket images on the left, or load the sample tickets, then select Analyze.</div>`; return; }
+  const M = MODES[mode];
+  if (!d){ cv.innerHTML = `<div class="empty"><b>Add a ${M.one} to get started</b>Drop ${M.what} on the left, or load the sample ${M.many}, then select Analyze.</div>`; return; }
   if (d.isPdf){ cv.innerHTML = `<div class="page"><div class="pdf">${I.doc}PDF preview isn't available in this demo</div></div>`; return; }
-  cv.innerHTML = `<div class="page fit" id="page"><img src="${d.url}" alt="Ticket ${esc(d.name)}"><svg class="boxes${boxesOn ? "" : " hide"}" preserveAspectRatio="none" aria-hidden="true"></svg></div>`;
+  cv.innerHTML = `<div class="page fit" id="page"><img src="${d.url}" alt="${MODES[d.kind].one} ${esc(d.name)}"><svg class="boxes${boxesOn ? "" : " hide"}" preserveAspectRatio="none" aria-hidden="true"></svg></div>`;
   const page = (d.data?.pages || [])[0], svg = $("svg.boxes", cv);
   if (d.status === "done" && page && page.unit === "pixel"){
     svg.setAttribute("viewBox", `0 0 ${page.width} ${page.height}`);
     svg.innerHTML = entries(d.data.result).flatMap(e => (e.f.bounding_regions || []).filter(b => b.pageNumber === 1).map(b =>
-      `<polygon data-id="${e.id}" stroke="${e.color}" class="${d.fresh && tab === "values" ? "" : "show"}" points="${b.polygon.reduce((a, v, i) => a + (i % 2 ? "," + v + " " : v), "")}"><title>${esc(LABELS[e.name])}</title></polygon>`)).join("");
+      `<polygon data-id="${e.id}" stroke="${e.color}" class="${d.fresh && tab === "values" ? "" : "show"}" points="${b.polygon.reduce((a, v, i) => a + (i % 2 ? "," + v + " " : v), "")}"><title>${esc(e.label || LABELS[e.name])}</title></polygon>`)).join("");
   }
   applyZoom();
 }
@@ -467,10 +509,10 @@ function renderPane(){
   const pane = $("#pane"), d = docs[sel];
   pane.scrollTop = 0;
   if (!d){ pane.innerHTML = `<div class="mbar info">${I.info}<p>Results appear here after analysis. Values are drafted by AI, fields below 80% confidence are flagged, and nothing is approved automatically.</p></div>`; return; }
-  if (d.status === "ready") { pane.innerHTML = `<div class="busy">${I.doc}<span>Select <b>Analyze</b> to extract fields from this ticket.</span></div>`; return; }
+  if (d.status === "ready") { pane.innerHTML = `<div class="busy">${I.doc}<span>Select <b>Analyze</b> to extract fields from this ${MODES[d.kind].one}.</span></div>`; return; }
   if (d.status === "queued") { pane.innerHTML = `<div class="busy"><span>Queued for analysis</span></div>`; return; }
   if (d.status === "running"){ pane.innerHTML = `<div class="busy"><i class="spin lg"></i><span>Running analysis… <span id="run-t">0.0s</span></span></div>`; return; }
-  if (d.status === "error"){ pane.innerHTML = `<div class="mbar err">${I.err}<p><b>Analysis failed.</b> ${esc(d.error)}. Select Analyze to try again, or turn on “Use saved results” for a ticket processed before.</p></div>`; return; }
+  if (d.status === "error"){ pane.innerHTML = `<div class="mbar err">${I.err}<p><b>Analysis failed.</b> ${esc(d.error)}. Select Analyze to try again, or turn on “Use saved results” for a ${MODES[d.kind].one} processed before.</p></div>`; return; }
 
   const data = d.data, r = data.result, t80 = Math.round(data.threshold * 100);
   if (tab !== "values") d.fresh = false;
@@ -483,11 +525,12 @@ function renderPane(){
     return;
   }
   if (tab === "code"){
-    pane.innerHTML = `<div class="codebar"><span>Python ${I.chev}</span><span><button class="ibtn" id="copy" title="Copy">${I.copy}</button></span></div><pre class="code">${pyLines(d.name)}</pre>`;
+    pane.innerHTML = `<div class="codebar"><span>Python ${I.chev}</span><span><button class="ibtn" id="copy" title="Copy">${I.copy}</button></span></div><pre class="code">${pyLines(d.name, d.kind)}</pre>`;
     $("#copy").onclick = () => navigator.clipboard?.writeText($(".code").innerText.replace(/^\d+/gm, ""));
     return;
   }
 
+  if (isLog(r)) return renderLog(d, pane);
   const es = entries(r);
   if (!es.length){ pane.innerHTML = `<div class="mbar warn">${I.warn}<p><b>No fields found.</b> The model did not find ticket fields on this document.</p></div>`; return; }
   const head = es.filter(e => e.line == null), lines = r.lines;
@@ -497,11 +540,42 @@ function renderPane(){
   html += `<div class="grp"><div class="fl-top"><i class="dot" style="background:${COLOR.lines}"></i><span class="fl-name">Line items (${lines.length})</span><span class="chip">#1</span>${I.table}</div>
     ${lines.map((ln, i) => `<div class="sub"><span>${ln.line_no ?? i + 1}</span><div>${["item","quantity","unit"].map(n => `<div class="sub-f${d.fresh ? " pre" : ""}" data-id="l${i}-${n}">
       <div class="fl-top"><span class="fl-name">${LABELS[n]}</span><span class="conf">${pct(ln[n].confidence)}</span></div>${body(ln[n], t80, `l${i}-${n}`, d)}</div>`).join("")}</div></div>`).join("")}</div>`;
-  html += `<div class="meta">${data.source === "azure" ? `Analyzed live in ${data.seconds}s` : `Loaded from a saved result${data.note ? ` (${esc(data.note)})` : ""}`} · ${esc(r.service)}<br>
-    Values are drafted by AI. Fields below ${t80}% confidence are flagged for a person to check. Nothing is approved automatically.</div>`;
+  html += metaBlock(data, t80);
   html += rulesBlock(d);
   pane.innerHTML = html;
+  reveal(d, pane);
+}
 
+function metaBlock(data, t80){
+  return `<div class="meta">${data.source === "azure" ? `Analyzed live in ${data.seconds}s` : `Loaded from a saved result${data.note ? ` (${esc(data.note)})` : ""}`} · ${esc(data.result.service)}<br>
+    Values are drafted by AI. Fields below ${t80}% confidence are flagged for a person to check. Nothing is approved automatically.</div>`;
+}
+function headField(e, d, t80){
+  return `<div class="fld${d.fresh ? " pre" : ""}" data-id="${e.id}">
+      <div class="fl-top"><i class="dot" style="background:${e.color}"></i><span class="fl-name">${e.label || LABELS[e.name]}</span><span class="chip">#1</span><span class="conf">${pct(e.f.confidence)}</span></div>
+      ${body(e.f, t80, e.id, d)}</div>`;
+}
+/* one table on the log (deliveries or labour): a group with a numbered block per row */
+function tableGroup(title, color, rows, fields, prefix, d, t80){
+  const top = `<div class="fl-top"><i class="dot" style="background:${color}"></i><span class="fl-name">${title} (${rows.length})</span><span class="chip">#1</span>${I.table}</div>`;
+  if (!rows.length) return `<div class="grp">${top}<div class="mbar warn" style="margin:4px 16px 12px 28px">${I.warn}<p><b>No rows found.</b> Check this table on the log by hand.</p></div></div>`;
+  return `<div class="grp">${top}
+    ${rows.map((row, i) => `<div class="sub"><span>${i + 1}</span><div>${fields.map(n => `<div class="sub-f${d.fresh ? " pre" : ""}" data-id="${prefix}${i}-${n}">
+      <div class="fl-top"><span class="fl-name">${LABELS[n]}</span><span class="conf">${pct(row[n].confidence)}</span></div>${body(row[n], t80, `${prefix}${i}-${n}`, d)}</div>`).join("")}</div></div>`).join("")}</div>`;
+}
+function renderLog(d, pane){
+  const data = d.data, r = data.result, t80 = Math.round(data.threshold * 100);
+  let html = (r.warnings || []).map(w => `<div class="mbar warn">${I.warn}<p>${esc(w[0].toUpperCase() + w.slice(1))}.</p></div>`).join("");
+  html += entries(r).filter(e => e.line == null).map(e => headField(e, d, t80)).join("");
+  html += tableGroup("Deliveries received", COLOR.deliveries, r.deliveries, DELIV, "d", d, t80);
+  html += tableGroup("Labour on site", COLOR.labour, r.labour, LABOUR, "b", d, t80);
+  html += metaBlock(data, t80);
+  html += `<div class="rules"><h3>Rules check</h3><div class="mbar info" style="margin-bottom:16px">${I.info}<p><b>Not connected yet.</b> Checking a log against the delivery tickets it lists (rule 7) is part of the rules engine, which has no table for inspector logs yet. The Result tab has the JSON to hand over.</p></div></div>`;
+  pane.innerHTML = html;
+  reveal(d, pane);
+}
+
+function reveal(d, pane){
   if (d.fresh){
     d.fresh = false;
     pane.querySelectorAll("[data-id].pre").forEach((el, i) => setTimeout(() => {
@@ -597,9 +671,9 @@ function jsonLines(obj){
     .replace(/(: |^\s*)(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)(,?)$/, '$1<span class="n">$2</span>$3')
     .replace(/(: |^\s*)(true|false|null)(,?)$/, '$1<span class="b">$2</span>$3')}</div>`).join("");
 }
-function pyLines(name){
+function pyLines(name, kind){
   const L = [
-    `<span class="c"># Send one ticket to the local CivicFlow extraction service</span>`,
+    `<span class="c"># Send one ${kind === "log" ? "inspector log" : "ticket"} to the local CivicFlow extraction service</span>`,
     `<span class="kw">import</span> requests`, ``,
     `<span class="kw">with</span> open(<span class="s">"${esc(name)}"</span>, <span class="s">"rb"</span>) <span class="kw">as</span> f:`,
     `    res = requests.post(<span class="s">"http://127.0.0.1:5000/api/extract"</span>, files={<span class="s">"file"</span>: f})`, ``,
@@ -610,6 +684,14 @@ function pyLines(name){
     `            flag = <span class="s">"REVIEW"</span> <span class="kw">if</span> field[<span class="s">"needs_review"</span>] <span class="kw">else</span> <span class="s">""</span>`,
     `            print(name, field[<span class="s">"value"</span>], field[<span class="s">"confidence"</span>], flag)`,
   ];
+  if (kind === "log") L.splice(4, 8,
+    `    res = requests.post(<span class="s">"http://127.0.0.1:5000/api/extract"</span>, files={<span class="s">"file"</span>: f}, data={<span class="s">"doc"</span>: <span class="s">"log"</span>})`, ``,
+    `log = res.json()[<span class="s">"result"</span>]`,
+    `print(log[<span class="s">"project"</span>][<span class="s">"value"</span>], log[<span class="s">"date"</span>][<span class="s">"value"</span>], log[<span class="s">"inspector"</span>][<span class="s">"value"</span>])`,
+    `<span class="kw">for</span> row <span class="kw">in</span> log[<span class="s">"deliveries"</span>] + log[<span class="s">"labour"</span>]:`,
+    `    <span class="kw">for</span> name, field <span class="kw">in</span> row.items():`,
+    `        flag = <span class="s">"REVIEW"</span> <span class="kw">if</span> field[<span class="s">"needs_review"</span>] <span class="kw">else</span> <span class="s">""</span>`,
+    `        print(name, field[<span class="s">"value"</span>], field[<span class="s">"confidence"</span>], flag)`);
   return L.map(l => `<div>${l}</div>`).join("");
 }
 

@@ -1,0 +1,23 @@
+{
+  "file": "imgs/LOG_2026-11-11.png",
+  "note": "synthetic inspector daily log; values from the image prompts, checked against the image",
+  "project": "CF-DEMO-01",
+  "date": "2026-11-11",
+  "inspector": "M. Chen",
+  "deliveries": [
+    {
+      "supplier": "CivicFlow Demo Supply",
+      "ticket_id": "DT-509",
+      "material": "Concrete spacer",
+      "qty_verified": 1200,
+      "unit": "ea"
+    }
+  ],
+  "labour": [
+    {
+      "trade": "Labourer",
+      "workers": 3,
+      "hours": 7
+    }
+  ]
+}
