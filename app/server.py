@@ -5,7 +5,7 @@
 Each upload is sent to Azure Document Intelligence (prebuilt-layout) and the parsed fields
 come back with confidence and on-page location. Two document types, picked at the top of the UI:
   - delivery tickets  -> extraction.adi.AdiLayoutExtractor, can be sent to the rules engine
-  - inspector logs    -> extraction.logs.AdiLogExtractor, extraction only (no rules table for logs yet) Raw responses are cached by file hash, so:
+  - inspector logs    -> extraction.logs.AdiLogExtractor, extraction only here; rows go to the engine via eval/export_logs_csv.py. Raw responses are cached by file hash, so:
   - 'offline mode' in the UI replays saved results (no free-tier pages)
   - if Azure is unreachable during a demo, a saved result is used (and labelled as such)
 """
@@ -38,7 +38,7 @@ EXTRACTORS = {"ticket": extractor, "log": AdiLogExtractor()}
 
 
 def is_log(name: str) -> bool:
-    return Path(name).name.upper().startswith("LOG_")
+    return Path(name).name.upper().startswith("IDL-")
 
 
 def cache_file(key: str, doc: str) -> Path:

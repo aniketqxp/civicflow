@@ -1,0 +1,11 @@
+ticket_id,line_no,po_ref,material,quantity,unit,delivery_date,source_file
+DT-501,1,PO-5001,PVC pipe 150 mm,60,m,2026-11-04,CF-01_DT-501.png
+DT-502,1,PO-5002,Steel anchor bolt,90,ea,2026-11-05,CF-02_DT-502.png
+DT-503,1,PO-5003,Ductile iron pipe 200 mm,90,m,2026-11-06,CF-03_DT-503.png
+DT-504,1,PO-5004,HDPE conduit 50 mm,40,m,2026-11-09,CF-04_DT-504.png
+DT-505,1,PO-5005,Granular base,12.5,t,2026-11-09,CF-05_DT-505.png
+DT-501,1,PO-5001,PVC pipe 150 mm,60,m,2026-11-04,CF-06_DT-501.png
+DT-506,1,PO-5006,Gate valve 150 mm,8,ea,2026-11-10,CF-07_DT-506.png
+DT-507,1,PO-5007,PVC pipe 150 mm,60,m,2026-11-04,CF-08_DT-507.png
+DT-508,1,PO-5008,PVC pipe 150 mm,30,m,2026-11-10,CF-09_DT-508.png
+DT-509,1,PO-5009,Concrete spacer,1200,ea,2026-11-11,CF-10_DT-509.png

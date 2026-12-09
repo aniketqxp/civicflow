@@ -76,7 +76,8 @@ def _load_test_pack_loader():
         wb = load_workbook(xlsx, data_only=True)
         c = engine
         for po, issued, mat, qty, unit in rows(wb["Purchase Orders"], 5):
-            conn.execute("INSERT INTO purchase_orders VALUES (?,?,?,?,?)",
+            conn.execute("INSERT INTO purchase_orders (po_ref, issue_date, material, planned_qty, unit) "
+                         "VALUES (?,?,?,?,?)",
                          (po, c.clean_date(issued), c.clean_text(mat), c.clean_quantity(qty), c.clean_unit(unit)))
         for inv, idate, tref, po, mat, qty, unit in rows(wb["Invoices"], 7):   # test pack: one line per invoice
             conn.execute("INSERT INTO invoices (invoice_id, line_no, invoice_date, ticket_ref, po_ref, "

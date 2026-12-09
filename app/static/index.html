@@ -273,16 +273,19 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
 
 <script>
 const LABELS = {source_ticket_id:"Ticket number", po_number:"PO number", date:"Delivery date", item:"Item", quantity:"Quantity", unit:"Unit",
-  project:"Project", inspector:"Inspector", supplier:"Supplier", ticket_id:"Ticket number", material:"Material", qty_verified:"Qty verified",
-  trade:"Trade", workers:"Workers", hours:"Hours"};
+  report_no:"Report no.", log_date:"Log date", project_no:"Project no.", inspector:"Inspector",
+  type:"Type", name:"Trade / equipment", count:"Count", status:"Status",
+  log_time:"Time", entry_type:"Entry type", ticket_nos:"Ticket numbers", supplier:"Supplier", material:"Material",
+  po_line:"PO line", qty:"Qty", inspected:"Inspected", remarks:"Remarks"};
 const COLOR = {source_ticket_id:"#d13438", po_number:"#ffaa44", date:"#8cbd18", lines:"#0078d4",
-  project:"#d13438", inspector:"#ffaa44", deliveries:"#0078d4", labour:"#8764b8"};
+  report_no:"#d13438", log_date:"#8cbd18", project_no:"#ffaa44", inspector:"#00b7c3", materials:"#0078d4", resources:"#8764b8"};
 /* the two document types: tickets go on to the rules check, logs are extraction only for now */
 const MODES = {
   ticket:{one:"ticket", many:"tickets", Many:"Tickets", what:"delivery ticket images"},
   log:   {one:"log", many:"logs", Many:"Logs", what:"inspector daily log images"},
 };
-const LOG_HEAD = ["project","date","inspector"], DELIV = ["supplier","ticket_id","material","qty_verified","unit"], LABOUR = ["trade","workers","hours"];
+const LOG_HEAD = ["report_no","log_date","project_no","inspector"], RES = ["type","name","count","status"],
+  MATS = ["log_time","entry_type","ticket_nos","supplier","material","po_line","qty","unit","inspected","remarks"];
 const isLog = r => !!r && r.doc_type === "inspector_log";
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -403,7 +406,7 @@ function status(d){
       const n = unresolved(d);
       return d.stats.fields === 0 ? `<span class="th-st">${I.err}No fields found</span>`
         : locked(d) ? `<span class="th-st">${I.ok}Sent to rules</span>`
-        : isLog(d.data.result) && !d.data.result.deliveries.length ? `<span class="th-st">${I.warn}No deliveries found</span>`
+        : isLog(d.data.result) && !d.data.result.materials.length ? `<span class="th-st">${I.warn}No materials found</span>`
         : n ? `<span class="th-st">${I.warn}${n} to review</span>`
         : `<span class="th-st">${I.ok}${d.stats.review ? "Reviewed" : "Done"}</span>`;
     }
@@ -430,9 +433,9 @@ $("#nextdoc").addEventListener("click", () => sel < docs.length - 1 && select(se
 /* ---------- canvas: page, boxes, zoom ---------- */
 function entries(r){
   if (isLog(r)){
-    const out = LOG_HEAD.map(n => ({id:`h-${n}`, name:n, label:n === "date" ? "Log date" : LABELS[n], color:COLOR[n], f:r[n]}));
-    r.deliveries.forEach((row, i) => DELIV.forEach(n => out.push({id:`d${i}-${n}`, name:n, color:COLOR.deliveries, f:row[n], line:i})));
-    r.labour.forEach((row, i) => LABOUR.forEach(n => out.push({id:`b${i}-${n}`, name:n, color:COLOR.labour, f:row[n], line:i})));
+    const out = LOG_HEAD.map(n => ({id:`h-${n}`, name:n, color:COLOR[n], f:r[n]}));
+    r.materials.forEach((row, i) => MATS.forEach(n => out.push({id:`m${i}-${n}`, name:n, color:COLOR.materials, f:row[n], line:i})));
+    r.resources.forEach((row, i) => RES.forEach(n => out.push({id:`c${i}-${n}`, name:n, color:COLOR.resources, f:row[n], line:i})));
     return out;
   }
   const lines = r.lines || [], out = [];
@@ -496,7 +499,7 @@ function body(f, pct80, id, d){
   if (rv?.action === "edited") return `<div class="fl-val">${esc(rv.value)}</div>
     <div class="rv">${I.ok}<span>Corrected by you · AI read “${esc(f.raw ?? "nothing")}”</span>${lock ? "" : `<button class="lnk" data-act="undo">Undo</button>`}</div>`;
   const showRaw = f.raw != null && String(f.raw) !== String(f.value);
-  const val = `<div class="fl-val">${f.value == null ? `<span class="none">No value found</span>` : esc(f.value)}${lock || f.needs_review ? "" : `<button class="lnk edit-lnk" data-act="edit">Edit</button>`}</div>
+  const val = `<div class="fl-val">${f.value == null ? `<span class="none">${f.needs_review ? "No value found" : "Blank"}</span>` : esc(f.value)}${lock || f.needs_review ? "" : `<button class="lnk edit-lnk" data-act="edit">Edit</button>`}</div>
     ${showRaw ? `<div class="raw">Read as “${esc(f.raw)}”</div>` : ""}`;
   if (rv?.action === "confirmed") return val + `<div class="rv">${I.ok}<span>Checked by you</span>${lock ? "" : `<button class="lnk" data-act="undo">Undo</button>`}</div>`;
   if (!f.needs_review) return val;
@@ -555,7 +558,7 @@ function headField(e, d, t80){
       <div class="fl-top"><i class="dot" style="background:${e.color}"></i><span class="fl-name">${e.label || LABELS[e.name]}</span><span class="chip">#1</span><span class="conf">${pct(e.f.confidence)}</span></div>
       ${body(e.f, t80, e.id, d)}</div>`;
 }
-/* one table on the log (deliveries or labour): a group with a numbered block per row */
+/* one table on the log (materials or resources): a group with a numbered block per row */
 function tableGroup(title, color, rows, fields, prefix, d, t80){
   const top = `<div class="fl-top"><i class="dot" style="background:${color}"></i><span class="fl-name">${title} (${rows.length})</span><span class="chip">#1</span>${I.table}</div>`;
   if (!rows.length) return `<div class="grp">${top}<div class="mbar warn" style="margin:4px 16px 12px 28px">${I.warn}<p><b>No rows found.</b> Check this table on the log by hand.</p></div></div>`;
@@ -567,10 +570,10 @@ function renderLog(d, pane){
   const data = d.data, r = data.result, t80 = Math.round(data.threshold * 100);
   let html = (r.warnings || []).map(w => `<div class="mbar warn">${I.warn}<p>${esc(w[0].toUpperCase() + w.slice(1))}.</p></div>`).join("");
   html += entries(r).filter(e => e.line == null).map(e => headField(e, d, t80)).join("");
-  html += tableGroup("Deliveries received", COLOR.deliveries, r.deliveries, DELIV, "d", d, t80);
-  html += tableGroup("Labour on site", COLOR.labour, r.labour, LABOUR, "b", d, t80);
+  html += tableGroup("Materials received", COLOR.materials, r.materials, MATS, "m", d, t80);
+  html += tableGroup("Contractor resources", COLOR.resources, r.resources, RES, "c", d, t80);
   html += metaBlock(data, t80);
-  html += `<div class="rules"><h3>Rules check</h3><div class="mbar info" style="margin-bottom:16px">${I.info}<p><b>Not connected yet.</b> Checking a log against the delivery tickets it lists (rule 7) is part of the rules engine, which has no table for inspector logs yet. The Result tab has the JSON to hand over.</p></div></div>`;
+  html += `<div class="rules"><h3>Rules check</h3><div class="mbar info" style="margin-bottom:16px">${I.info}<p><b>Not sent from this page yet.</b> The rules engine checks each Materials received row against the tickets it lists (rule 7). For now the rows go to it as a file (<code>python -m eval.export_logs_csv</code>). The Result tab has the JSON.</p></div></div>`;
   pane.innerHTML = html;
   reveal(d, pane);
 }
@@ -687,8 +690,8 @@ function pyLines(name, kind){
   if (kind === "log") L.splice(4, 8,
     `    res = requests.post(<span class="s">"http://127.0.0.1:5000/api/extract"</span>, files={<span class="s">"file"</span>: f}, data={<span class="s">"doc"</span>: <span class="s">"log"</span>})`, ``,
     `log = res.json()[<span class="s">"result"</span>]`,
-    `print(log[<span class="s">"project"</span>][<span class="s">"value"</span>], log[<span class="s">"date"</span>][<span class="s">"value"</span>], log[<span class="s">"inspector"</span>][<span class="s">"value"</span>])`,
-    `<span class="kw">for</span> row <span class="kw">in</span> log[<span class="s">"deliveries"</span>] + log[<span class="s">"labour"</span>]:`,
+    `print(log[<span class="s">"report_no"</span>][<span class="s">"value"</span>], log[<span class="s">"log_date"</span>][<span class="s">"value"</span>], log[<span class="s">"inspector"</span>][<span class="s">"value"</span>])`,
+    `<span class="kw">for</span> row <span class="kw">in</span> log[<span class="s">"materials"</span>] + log[<span class="s">"resources"</span>]:`,
     `    <span class="kw">for</span> name, field <span class="kw">in</span> row.items():`,
     `        flag = <span class="s">"REVIEW"</span> <span class="kw">if</span> field[<span class="s">"needs_review"</span>] <span class="kw">else</span> <span class="s">""</span>`,
     `        print(name, field[<span class="s">"value"</span>], field[<span class="s">"confidence"</span>], flag)`);

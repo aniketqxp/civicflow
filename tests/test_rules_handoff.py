@@ -77,7 +77,7 @@ def test_two_line_ticket_checks_both_lines(tmp_path: Path):
 def test_resubmit_after_invoice_arrives(tmp_path: Path):
     conn = to_rules.connect(tmp_path / "t.db")
     r = ExtractionResult("DT-702.png", "test", None, [_line(1, "DT-702", "PO-5005", "Granular base", "12.5", "tonne")])
-    assert to_rules.submit(conn, r)[0]["flag"] == "No invoice"
+    assert to_rules.submit(conn, r)[0]["flag"] == "Awaiting invoice"
     _invoice(conn, "INV-9002", 1, "DT-702", "PO-5005", "Granular base", 12.5, "t")
     assert to_rules.submit(conn, r)[0]["route"] == "PM review"
 
