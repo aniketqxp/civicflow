@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivicFlow: demo overview</title>
+<style>
+  body { margin:0; font:14px/1.55 "Segoe UI", system-ui, sans-serif; color:#323130; background:#faf9f8; }
+  header { background:#fff; border-bottom:1px solid #edebe9; padding:12px 24px; font-size:16px; }
+  header b { margin-right:14px; }
+  main { max-width:920px; margin:0 auto; padding:8px 24px 48px; }
+  h2 { font-size:16px; margin:28px 0 8px; }
+  a { color:#0067b8; }
+  .note { background:#fff4ce; padding:10px 14px; }
+  .btn { display:inline-block; background:#0078d4; color:#fff; padding:7px 16px; text-decoration:none; border-radius:2px; margin-right:12px; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; }
+  .box { flex:1 1 150px; background:#fff; border:1px solid #c8c6c4; border-top:4px solid #0078d4; padding:8px 10px; }
+  .box.team { border-top-color:#8a8886; border-style:dashed; border-top-style:solid; }
+  .box b { display:block; }
+  .box small { color:#605e5c; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { text-align:left; vertical-align:top; padding:7px 10px; border-bottom:1px solid #edebe9; }
+  td.n { white-space:nowrap; font-weight:600; }
+  code { background:#f3f2f1; padding:0 4px; }
+</style>
+</head>
+<body>
+<header><b>CivicFlow</b> Delivery tickets read by AI, checked by rules, approved by people</header>
+<main>
+  <p class="note"><strong>Offline replay, synthetic data.</strong> Sheridan WIL prototype (Fall 2026). The app re-reads saved Azure Document Intelligence responses for made-up sample images. No Azure call is made, and no client data is used.</p>
+
+  <h2>Try the workflow</h2>
+  <p><a class="btn" href="/">Open the workflow</a> <a href="/pm-review">PM review page (static snapshot)</a></p>
+  <p>These links work when the page is served by <code>python civicflow-demo/run.py</code>.</p>
+  <ol>
+    <li><b>Load sample tickets</b>, then <b>Analyze</b>. Every result is labelled as a replay.</li>
+    <li>Open <b>img3</b>. Sending is blocked until you confirm or correct the flagged field.</li>
+    <li>Edit any value. A quantity such as <code>60abc</code> is refused and nothing is saved.</li>
+    <li>Send <b>CF-01</b> (goes to PM review), then <b>CF-06</b>, the same ticket number (blocked as a repeat).</li>
+    <li>Send <b>CF-03</b>: the invoice bills more than was delivered, so it is held.</li>
+    <li>Switch to <b>Inspector logs</b>. These are extracted here but not sent to the rules engine from the screen.</li>
+  </ol>
+
+  <h2>Architecture</h2>
+  <div class="flow">
+    <div class="box"><b>1. Read</b>Azure DI <code>prebuilt-layout</code> with key-value pairs<br><small>replayed from saved JSON here</small></div>
+    <div class="box"><b>2. Map and flag</b>six ticket fields; low confidence or unclear values are flagged<br><small><code>extraction/</code></small></div>
+    <div class="box"><b>3. Person reviews</b>confirm or edit, then state the values were checked<br><small><code>app/</code></small></div>
+    <div class="box"><b>4. Hand off</b>server re-parses, validates edits, saves all lines or none<br><small><code>extraction/to_rules.py</code></small></div>
+    <div class="box team"><b>5. Rules check</b>compare with PO and invoice; route to PM review, hold or block<br><small>teammate Vasudev: <code>rules_engine/</code>, SQLite</small></div>
+  </div>
+
+  <h2>My contribution and what is not mine</h2>
+  <ul>
+    <li><b>Mine (Aniket), extraction side:</b> the Azure mapping, normalization and review flags, reviewer-edit validation, the hand-off adapter, offline replay, the demo screen and the evaluations.</li>
+    <li><b>Vasudev:</b> the database, rules engine and PM review page. The PM page is a <b>static snapshot</b>: tickets sent in this demo do not appear on it.</li>
+    <li><b>Arpit:</b> the Sprint 5 test pack and answer key used for the CF cases.</li>
+    <li>AI assistance: Claude helped with code, ground-truth transcription and documentation.</li>
+  </ul>
+
+  <h2>Tested evidence</h2>
+  <table>
+    <tr><th>What was measured</th><th>Result</th><th>What it means</th></tr>
+    <tr><td>Samples in the workflow</td><td class="n"><span data-ev="tickets">15</span> tickets, <span data-ev="logs">5</span> logs</td><td>Everything that can be replayed offline</td></tr>
+    <tr><td>Layout model, unique ticket fields (img1 to img5)</td><td class="n" data-ev="layout_unique">33/33</td><td>Header fields counted once per ticket</td></tr>
+    <tr><td>Invoice model, same fields</td><td class="n" data-ev="invoice_unique">12/33</td><td>Why the layout model was chosen</td></tr>
+    <tr><td>Tickets still needing a person (layout)</td><td class="n" data-ev="review">3/5</td><td>Correct values can still be flagged for checking</td></tr>
+    <tr><td>Synthetic inspector-log fields</td><td class="n" data-ev="log_fields">152/152</td><td>Five generated logs</td></tr>
+    <tr><td>CF-01 to CF-10 routing against the answer key</td><td class="n" data-ev="routing">10/10</td><td>Consistency of flag and route. <b>Not</b> extraction accuracy: there is no field-level ground truth for these</td></tr>
+  </table>
+  <p>Recompute with <code>python civicflow-demo/evidence.py</code>; check the screens with <code>node civicflow-demo/verify.mjs</code>.</p>
+
+  <h2>What this does not show</h2>
+  <ul>
+    <li>Live Azure behaviour: these are replays of saved responses through the current parser.</li>
+    <li>General accuracy: the set is small, synthetic, and the label mapping was written after seeing these layouts.</li>
+    <li>Held-out tickets, handwriting or real carbon copies: none were tested.</li>
+    <li>Production use: no login, roles or payments.</li>
+  </ul>
+</main>
+</body>
+</html>
