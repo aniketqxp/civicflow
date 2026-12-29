@@ -58,6 +58,8 @@ class ExtractionResult:
     extracted_at: str | None = None
     warnings: list[str] = field(default_factory=list)
     schema_version: str = SCHEMA_VERSION
+    model_id: str | None = None      # e.g. "prebuilt-layout", as reported by the service
+    api_version: str | None = None   # REST API version; not the same thing as a model version
 
     @property
     def needs_review(self) -> bool:

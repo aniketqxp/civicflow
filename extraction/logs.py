@@ -126,6 +126,8 @@ class InspectorLog:
     warnings: list[str] = field(default_factory=list)
     doc_type: str = "inspector_log"
     schema_version: str = LOG_SCHEMA_VERSION
+    model_id: str | None = None
+    api_version: str | None = None
 
     def all_fields(self) -> list[Field]:
         return [getattr(self, n) for n in LOG_HEADER_FIELDS] + \
@@ -237,4 +239,5 @@ class AdiLogExtractor(Extractor):
         return InspectorLog(source_file=str(log_path), service=self.name, model_version=raw.get("modelVersion"),
                             **{n: _header(raw, n, words) for n in LOG_HEADER_FIELDS},
                             resources=resources or [], materials=materials or [],
-                            extracted_at=now_iso(), warnings=warnings)
+                            extracted_at=now_iso(), warnings=warnings,
+                            model_id=raw.get("modelId"), api_version=raw.get("apiVersion"))

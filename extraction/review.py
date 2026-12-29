@@ -10,6 +10,7 @@ Values: {"action": "confirmed"} or {"action": "edited", "value": "<text the pers
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime
 
 from . import normalize
@@ -37,13 +38,29 @@ def _key(name: str, i: int) -> str:
     return f"h-{name}" if name in HEADER_FIELDS else f"l{i}-{name}"
 
 
+MAX_TEXT = 200
+_QUANTITY = re.compile(r"(\d{1,3}(,\d{3})+|\d+)(\.\d+)?")
+_REFERENCE = re.compile(r"(?=.*\d)[A-Z0-9]+(-[A-Z0-9]+)*")   # PO-5001, DT-501
+
+
 def _normalize_edit(name: str, text) -> object:
-    text = "" if text is None else str(text)
+    """A value typed by a person. Stricter than reading the AI: nothing is guessed or trimmed away."""
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError(f"{name}: a corrected value must be non-empty text")
+    text = text.strip()
+    if len(text) > MAX_TEXT:
+        raise ValueError(f"{name}: longer than {MAX_TEXT} characters")
+    if name == "quantity" and not _QUANTITY.fullmatch(text):
+        raise ValueError(f"quantity: '{text}' must be a plain positive number, without a unit")
     value, problem = normalize.NORMALIZERS[name](text)
     if value is None:
-        raise ValueError(f"{name}: '{text}' is empty or can't be read")
-    if name in ("quantity", "date") and problem:   # a typed number or date must be unambiguous
+        raise ValueError(f"{name}: '{text}' can't be read")
+    if problem:   # includes unrecognized units and ambiguous dates
         raise ValueError(f"{name}: {problem}" + (" (use YYYY-MM-DD)" if name == "date" else ""))
+    if name == "quantity" and value <= 0:
+        raise ValueError("quantity: must be greater than zero")
+    if name in ("po_number", "source_ticket_id") and not _REFERENCE.fullmatch(value):
+        raise ValueError(f"{name}: '{text}' is not a reference number")
     return value
 
 
@@ -61,12 +78,18 @@ def apply_review(result: ExtractionResult, review: dict) -> list[dict]:
         raise ValueError(f"{len(unresolved)} flagged field(s) not yet confirmed or corrected: "
                          + ", ".join(unresolved))
 
+    fields = {_key(n, i): f for i, ln in enumerate(result.lines) for n, f in ln.fields().items()}
     edits = {}
     for k, r in review.items():
-        if r.get("action") == "edited":
-            edits[k] = _normalize_edit(k.split("-", 1)[1], r.get("value"))
-        elif r.get("action") != "confirmed":
+        action = r.get("action") if isinstance(r, dict) else None
+        if action not in ("confirmed", "edited"):
             raise ValueError(f"{k}: action must be 'confirmed' or 'edited'")
+        if set(r) - ({"action", "value"} if action == "edited" else {"action"}):
+            raise ValueError(f"{k}: unexpected data in review entry")
+        if action == "edited":
+            edits[k] = _normalize_edit(k.split("-", 1)[1], r.get("value"))
+        elif fields[k].value is None and (fields[k].raw is None or "could not normalize" in fields[k].review_reasons):
+            raise ValueError(f"{k}: there is no usable value to confirm; type the value")
 
     now = datetime.now().isoformat(timespec="seconds")
     records = []
@@ -77,8 +100,14 @@ def apply_review(result: ExtractionResult, review: dict) -> list[dict]:
             rec = {"line_index": i, "line_no": ln.line_no, "field_name": name, "ai_raw": f.raw,
                    "ai_value": None if f.value is None else str(f.value), "ai_confidence": f.confidence,
                    "ai_flagged": int(f.needs_review), "action": action, "reviewed_at": now}
-            if k in edits:
-                f.value = edits[k]           # the person's value is what the rules engine checks
-            rec["final_value"] = None if f.value is None else str(f.value)
+            final = edits.get(k, f.value)
+            rec["final_value"] = None if final is None else str(final)
             records.append(rec)
+    # Apply edits only after every AI value is recorded: header Field objects are shared by
+    # all lines, so editing inside the loop above would log the correction as the AI's reading.
+    for k, value in edits.items():
+        fields[k].value = value              # the person's value is what the rules engine checks
+        if k.startswith("h-"):
+            for ln in result.lines:
+                getattr(ln, k[2:]).value = value
     return records

@@ -88,6 +88,20 @@ def _load_test_pack_loader():
     return load
 
 
+class _DeferredCommit:
+    """engine.submit_ticket() commits after every line. This holds those commits back so a
+    whole ticket, with its review records, is saved or not saved as one unit."""
+
+    def __init__(self, conn):
+        self._conn = conn
+
+    def __getattr__(self, name):
+        return getattr(self._conn, name)
+
+    def commit(self):
+        pass
+
+
 def submit(conn, result: ExtractionResult, source_file: str | None = None,
            review: dict | None = None) -> list[dict]:
     """Submit every line of one ticket. Returns one engine result per line.
@@ -102,21 +116,28 @@ def submit(conn, result: ExtractionResult, source_file: str | None = None,
     flagged = [[n for n, f in ln.fields().items() if f.needs_review] for ln in result.lines]
     edited = {(r["line_index"], r["field_name"]) for r in records or [] if r["action"] == "edited"}
     tickets = [ticket_dict(line, src) for line in result.lines]   # check every line before sending any
+    for t in tickets:   # the engine raises on these; find out before any line is written
+        engine.clean_quantity(t["quantity"])
+        engine.clean_date(t["delivery_date"])
     if records is not None:
         conn.executescript(FIELD_REVIEWS_SQL)
     out = []
-    for i, (line, t) in enumerate(zip(result.lines, tickets)):
-        res = engine.submit_ticket(conn, t)
-        for r in (records or []):
-            if r["line_index"] == i:
-                conn.execute("INSERT INTO field_reviews (submission_id, ticket_id, line_no, field_name, ai_raw, "
-                             "ai_value, ai_confidence, ai_flagged, action, final_value, reviewed_at) "
-                             "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                             (res["submission_id"], str(t["ticket_id"]), line.line_no, r["field_name"], r["ai_raw"],
-                              r["ai_value"], r["ai_confidence"], r["ai_flagged"], r["action"],
-                              r["final_value"], r["reviewed_at"]))
-        out.append({"line_no": line.line_no, "ticket_id": t["ticket_id"], "sent": t,
-                    "flagged_fields": flagged[i],
-                    "edited_fields": [n for (j, n) in sorted(edited) if j == i], **res})
-    conn.commit()
+    try:
+        for i, (line, t) in enumerate(zip(result.lines, tickets)):
+            res = engine.submit_ticket(_DeferredCommit(conn), t)
+            for r in (records or []):
+                if r["line_index"] == i:
+                    conn.execute("INSERT INTO field_reviews (submission_id, ticket_id, line_no, field_name, ai_raw, "
+                                 "ai_value, ai_confidence, ai_flagged, action, final_value, reviewed_at) "
+                                 "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                                 (res["submission_id"], str(t["ticket_id"]), line.line_no, r["field_name"],
+                                  r["ai_raw"], r["ai_value"], r["ai_confidence"], r["ai_flagged"], r["action"],
+                                  r["final_value"], r["reviewed_at"]))
+            out.append({"line_no": line.line_no, "ticket_id": t["ticket_id"], "sent": t,
+                        "flagged_fields": flagged[i],
+                        "edited_fields": [n for (j, n) in sorted(edited) if j == i], **res})
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
     return out

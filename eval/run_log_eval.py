@@ -1,7 +1,7 @@
 """Score inspector log extraction against the one log source file (ground_truth_logs/inspector_logs.xlsx).
 
-    python -m eval.run_log_eval                       # re-parse saved responses (runs/logs_raw), no API calls
-    python -m eval.run_log_eval --live                # call Azure once per log and save the responses first
+    python -m eval.run_log_eval                       # replay saved responses (fixtures/azure/logs), no API calls
+    python -m eval.run_log_eval --live                # call Azure once per log, saving to runs/logs_raw
 
 Same measures as the ticket eval: accuracy, silent errors (wrong and not flagged - the
 dangerous kind), caught errors (wrong but flagged), false alarms (right but flagged).
@@ -95,12 +95,13 @@ def summarize(scored):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--truth", type=Path, default=TRUTH_XLSX, help="the log source workbook")
-    ap.add_argument("--raw", type=Path, default=ROOT / "runs" / "logs_raw", help="saved Azure responses")
+    ap.add_argument("--raw", type=Path, help="saved Azure responses (default depends on --live)")
     ap.add_argument("--live", action="store_true", help="call Azure for each log first (uses free-tier pages)")
     ap.add_argument("--delay", type=float, default=3.5)
     args = ap.parse_args()
 
     ex, scored = AdiLogExtractor(), []
+    args.raw = (args.raw or ROOT / ("runs/logs_raw" if args.live else "fixtures/azure/logs")).resolve()
     args.raw.mkdir(parents=True, exist_ok=True)
     for gt in load_logs(args.truth):
         img = ROOT / gt["image"]
@@ -109,17 +110,18 @@ def main():
             raw_path.write_text(json.dumps(ex.analyze(img), indent=1), encoding="utf-8")
             time.sleep(args.delay)
         if not raw_path.exists():
-            sys.exit(f"no saved response for {img.name}; run with --live")
+            sys.exit(f"no saved response for {img.name} in {args.raw}; see fixtures/azure/README.md")
         log = ex.parse(json.loads(raw_path.read_text(encoding="utf-8")), gt["image"])
         scored.append(score_log(gt, log))
 
     s = summarize(scored)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    run_dir = ROOT / "runs" / f"{stamp}_logs"
+    run_dir = ROOT / "runs" / f"{stamp}_logs_{'live' if args.live else 'replay'}"
+    mode = "LIVE: new Azure calls" if args.live else "REPLAY of saved responses: the current parser, no new Azure calls"
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "scores.json").write_text(json.dumps({"summary": s, "logs": scored}, indent=1, default=str),
                                          encoding="utf-8")
-    md = [f"# Inspector log eval - {stamp}", "",
+    md = [f"# Inspector log eval - {stamp}", "", f"**{mode}**", "",
           f"{s['logs']} synthetic logs, {s['fields_total']} fields. Truth: `{args.truth.relative_to(ROOT)}`. "
           f"Responses: `{args.raw.relative_to(ROOT)}`.", "",
           "| Fields correct | Accuracy | Logs 100% | Silent errors | Caught errors | False alarms | Extra rows |",

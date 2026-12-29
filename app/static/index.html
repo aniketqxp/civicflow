@@ -227,8 +227,9 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
       </label>
       <div class="rail-opts">
         <button class="link" id="samples" style="align-self:flex-start">Load sample tickets</button>
-        <label class="toggle"><input type="checkbox" id="offline"><i></i>Use saved results</label>
-        <p class="note" id="offline-note" hidden>Replays earlier Azure runs. No Azure pages are used.</p>
+        <label class="toggle"><input type="checkbox" id="offline" checked disabled><i></i>Use saved results</label>
+        <p class="note" id="offline-note">Replays saved Azure results for the sample images. No Azure pages are used.</p>
+        <a class="link" href="/pm-review" target="_blank" rel="noopener">PM review page (static snapshot)</a>
       </div>
     </div>
     <div class="docs" id="docs" data-empty="No tickets yet"></div>
@@ -308,6 +309,8 @@ const offline = $("#offline");
 
 /* ---------- adding tickets ---------- */
 offline.addEventListener("change", () => { $("#offline-note").hidden = !offline.checked; });
+/* live Azure calls stay off unless the server was started with them enabled */
+fetch("/api/config").then(r => r.json()).then(c => { offline.disabled = !c.live_enabled; });
 $("#file").addEventListener("change", e => { addFiles([...e.target.files]); e.target.value = ""; });
 const drop = $("#drop");
 drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
@@ -357,7 +360,7 @@ async function analyze(){
     d.status = "running"; d.t0 = performance.now(); refresh();
     try{
       const fd = new FormData(); fd.append("file", d.file); fd.append("doc", d.kind);
-      if (offline.checked) fd.append("offline", "1");
+      fd.append("offline", offline.checked ? "1" : "0");
       const res = await fetch("/api/extract", {method:"POST", body:fd});
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || res.statusText);
@@ -378,7 +381,7 @@ function count(r){
 }
 
 function totals(){
-  const done = docs.filter(d => d.status === "done"), live = done.filter(d => d.data.source === "azure");
+  const done = docs.filter(d => d.status === "done"), live = done.filter(d => d.data.source === "live");
   $("#totals").classList.toggle("show", done.length > 0);
   $("#m-label").textContent = MODES[mode].Many;
   $("#m-tickets").textContent = done.length;
@@ -505,7 +508,7 @@ function body(f, pct80, id, d){
   if (!f.needs_review) return val;
   const why = esc((f.review_reasons || []).join("; ") || `Confidence is below ${pct80}%.`);
   return val + `<div class="mbar warn">${I.warn}<div><p><b>Needs review.</b> ${why}</p>${lock ? "" : `<div class="acts">
-      ${f.value == null && f.raw == null ? "" : `<button class="btn" data-act="confirm">Confirm</button>`}<button class="btn" data-act="edit">Edit</button></div>`}</div></div>`;
+      ${f.value == null && (f.raw == null || (f.review_reasons || []).includes("could not normalize")) ? "" : `<button class="btn" data-act="confirm">Confirm</button>`}<button class="btn" data-act="edit">Edit</button></div>`}</div></div>`;
 }
 
 function renderPane(){
@@ -550,7 +553,8 @@ function renderPane(){
 }
 
 function metaBlock(data, t80){
-  return `<div class="meta">${data.source === "azure" ? `Analyzed live in ${data.seconds}s` : `Loaded from a saved result${data.note ? ` (${esc(data.note)})` : ""}`} · ${esc(data.result.service)}<br>
+  const r = data.result;
+  return `<div class="meta">${data.source === "live" ? `<b>Live</b> Azure call, ${data.seconds}s` : `<b>Replay</b> of a saved Azure result${data.note ? ` (${esc(data.note)})` : ""}`} · model ${esc(r.model_id ?? "not recorded")} · API ${esc(r.api_version ?? "not recorded")}<br>
     Values are drafted by AI. Fields below ${t80}% confidence are flagged for a person to check. Nothing is approved automatically.</div>`;
 }
 function headField(e, d, t80){
@@ -594,13 +598,16 @@ const ROUTE = {"PM review":["info", I.info], "Hold":["warn", I.warn], "Block rep
 function rulesBlock(d){
   const n = unresolved(d), nr = Object.keys(d.rev || {}).length;
   const err = d.sub?.error ? `<div class="mbar err" style="margin-bottom:10px">${I.err}<p><b>Not sent.</b> ${esc(d.sub.error)}</p></div>` : "";
-  if (d.sub && !d.sub.error) return `<div class="rules"><h3>Rules check</h3>${d.sub.lines.map(l => {
+  if (d.sub && !d.sub.error) return `<div class="rules"><h3>Rules check</h3><div class="mbar info">${I.ok}<p><b>Saved.</b> ${d.sub.lines.length} line${d.sub.lines.length > 1 ? "s" : ""} written to the demo database and read back.</p></div>${d.sub.lines.map(l => {
       const [cls, ic] = ROUTE[l.route] || ["info", I.info];
       return `<div class="mbar ${cls}">${ic}<p><b>${esc(l.route)}</b>${l.flag !== "None" ? ` · ${esc(l.flag)}` : ""} · ${esc(l.ticket_id)} line ${l.line_no}<br>${esc(l.detail)}</p></div>`;
     }).join("")}<p class="hint" style="margin-top:8px">Logged as submission ${d.sub.lines.map(l => "#" + l.submission_id).join(", ")} in ${esc(d.sub.db)}${nr ? `, with your ${nr} review${nr > 1 ? "s" : ""} next to the AI values` : ""}. PM review means a person decides next.</p></div>`;
-  return `<div class="rules"><h3>Rules check</h3>${err}
+  const past = d.data.history || [];
+  const prior = past.length ? `<div class="mbar warn" style="margin-bottom:10px">${I.warn}<p><b>Already saved for this ticket number:</b> ${past.map(h => `#${h.submission_id} line ${h.line_no}, ${esc(h.route)}`).join("; ")}. Sending again adds a repeat submission.</p></div>` : "";
+  return `<div class="rules"><h3>Rules check</h3>${prior}${err}
     <p class="hint">${n ? `<b>Confirm or correct ${n} flagged field${n > 1 ? "s" : ""} first.</b> ` : ""}After you've checked the values against the ticket, send them to the rules engine. It compares them with the invoice and PO and routes the ticket.</p>
-    <button class="btn-primary" id="submit"${d.submitting || n || d.editing ? " disabled" : ""}>${d.submitting ? "Sending…" : "Values checked, send to rules engine"}</button></div>`;
+    <label class="hint" style="display:flex;gap:8px;margin-bottom:10px"><input type="checkbox" id="ack"${d.ack ? " checked" : ""}${n || d.editing ? " disabled" : ""}> I checked these values against the ticket</label>
+    <button class="btn-primary" id="submit"${d.submitting || n || d.editing || !d.ack ? " disabled" : ""}>${d.submitting ? "Sending…" : "Send to rules engine"}</button></div>`;
 }
 function rerender(){ const pane = $("#pane"), y = pane.scrollTop; renderPane(); pane.scrollTop = y; renderRail(); }
 
@@ -611,8 +618,12 @@ function saveEdit(d){
   d.rev = d.rev || {};
   if (v === String(aiText(f))) { if (f.needs_review) d.rev[id] = {action:"confirmed"}; else delete d.rev[id]; }
   else d.rev[id] = {action:"edited", value:v};
-  d.editing = null; d.editErr = null; rerender();
+  d.editing = null; d.editErr = null; d.ack = false; rerender();
 }
+$("#pane").addEventListener("change", e => {
+  if (e.target.id !== "ack") return;
+  docs[sel].ack = e.target.checked; rerender();
+});
 $("#pane").addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const d = docs[sel], id = b.closest("[data-id]")?.dataset.id; if (!d || locked(d)) return;
@@ -625,6 +636,7 @@ $("#pane").addEventListener("click", e => {
     case "save":    return saveEdit(d);
   }
   if (d.sub?.error) d.sub = null;
+  d.ack = false;                 // any change to the review needs a fresh confirmation
   rerender();
   if (d.editing){ const inp = $("#fx-in"); inp?.focus(); inp?.select(); }
 });
@@ -638,10 +650,10 @@ $("#pane").addEventListener("keydown", e => {
 $("#pane").addEventListener("click", async e => {
   if (!e.target.closest("#submit")) return;
   const d = docs[sel];
-  if (unresolved(d) || d.editing) return;
+  if (unresolved(d) || d.editing || !d.ack) return;
   d.submitting = true; rerender();
   try{
-    const res = await fetch("/api/submit", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({key:d.data.key, filename:d.name, review:d.rev || {}})});
+    const res = await fetch("/api/submit", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({key:d.data.key, filename:d.name, review:d.rev || {}, confirmed:true, source:d.data.source})});
     const j = await res.json();
     d.sub = res.ok ? j : {error: j.error || res.statusText};
   }catch(err){ d.sub = {error: err.message}; }

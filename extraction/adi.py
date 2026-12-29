@@ -188,6 +188,7 @@ class AdiLayoutExtractor(Extractor):
                                            f["quantity"].bounding_regions, ["unit split from quantity cell"])
             lines.append(TicketLine(line_no=i, **header, **f))
         return ExtractionResult(source_file=str(ticket_path), service=self.name, model_version=raw.get("modelVersion"),
+                                model_id=raw.get("modelId"), api_version=raw.get("apiVersion"),
                                 lines=lines, extracted_at=now_iso(), warnings=warnings)
 
 
@@ -222,6 +223,7 @@ class AdiInvoiceExtractor(Extractor):
                                     quantity=self._f("quantity", obj.get("Quantity")),
                                     unit=self._f("unit", obj.get("Unit"))))
         return ExtractionResult(source_file=str(ticket_path), service=self.name, model_version=raw.get("modelVersion"),
+                                model_id=raw.get("modelId"), api_version=raw.get("apiVersion"),
                                 lines=lines, extracted_at=now_iso(), warnings=warnings)
 
 

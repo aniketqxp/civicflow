@@ -15,10 +15,19 @@ All data is synthetic.
 ```
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-copy .env.example .env            # add AZURE_DI_ENDPOINT and AZURE_DI_KEY. Never commit .env
 .venv\Scripts\python -m app.server   # http://127.0.0.1:5000
 ```
-Without Azure keys, turn on "Use saved results" in the UI to replay the sample tickets.
+**Offline is the default.** No `.env` or Azure key is needed: the app replays saved Azure responses for
+the synthetic sample images (img1 to img5, CF-01 to CF-10, IDL-001 to IDL-005) and refuses anything
+else. See `fixtures/azure/README.md`.
+
+For live calls, copy `.env.example` to `.env` (never commit it), start with `CIVICFLOW_LIVE=1` set, and
+switch off "Use saved results". `CIVICFLOW_STATE_DIR` moves uploads and the demo database elsewhere.
+
+The "PM review page" link shows `rules_engine/civicflow/review_page.html`. It is a **static snapshot**:
+it does not receive tickets submitted in this app.
+
+Eval figures: see `docs/eval_recount_2026-12-29.md`.
 
 ## Tests
 ```

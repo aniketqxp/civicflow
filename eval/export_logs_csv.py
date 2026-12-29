@@ -1,6 +1,6 @@
 """Export extracted inspector logs as a CSV in Dev's inspector_log columns (engine.load_inspector_log).
 
-    python -m eval.export_logs_csv                         # runs/logs_raw -> handoff/inspector_logs_extracted.csv
+    python -m eval.export_logs_csv                         # fixtures/azure/logs -> handoff/inspector_logs_extracted.csv
     python -m eval.export_logs_csv <raw_dir> <out.csv>
 
 Reads the saved Azure responses for imgs/IDL-*.png and parses them: this is what the AI
@@ -37,9 +37,11 @@ def rows(raw_dir: Path) -> list[dict]:
 
 def main(argv=None) -> None:
     args = argv or sys.argv[1:]
-    raw_dir = Path(args[0]) if args else ROOT / "runs" / "logs_raw"
+    raw_dir = Path(args[0]) if args else ROOT / "fixtures" / "azure" / "logs"
     out_path = Path(args[1]) if len(args) > 1 else ROOT / "handoff" / "inspector_logs_extracted.csv"
     data = rows(raw_dir)
+    if not data:   # never replace the handoff file with an empty one
+        sys.exit(f"no saved log responses in {raw_dir}; nothing written")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=INSPECTOR_LOG_COLUMNS)

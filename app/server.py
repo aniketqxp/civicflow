@@ -2,17 +2,21 @@
 
     .venv/Scripts/python.exe -m app.server      ->  http://127.0.0.1:5000
 
-Each upload is sent to Azure Document Intelligence (prebuilt-layout) and the parsed fields
-come back with confidence and on-page location. Two document types, picked at the top of the UI:
+Offline by default: the sample images are answered from saved Azure responses
+(extraction/replay.py) and nothing is sent anywhere. Live Azure calls need CIVICFLOW_LIVE=1
+in the environment AND "Use saved results" switched off in the UI.
+
+Two document types, picked at the top of the UI:
   - delivery tickets  -> extraction.adi.AdiLayoutExtractor, can be sent to the rules engine
-  - inspector logs    -> extraction.logs.AdiLogExtractor, extraction only here; rows go to the engine via eval/export_logs_csv.py. Raw responses are cached by file hash, so:
-  - 'offline mode' in the UI replays saved results (no free-tier pages)
-  - if Azure is unreachable during a demo, a saved result is used (and labelled as such)
+  - inspector logs    -> extraction.logs.AdiLogExtractor, extraction only here; rows go to the
+                         engine via eval/export_logs_csv.py
+
+Uploads, live responses and the demo database go under runs/, or CIVICFLOW_STATE_DIR.
 """
 from __future__ import annotations
 
-import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -25,10 +29,13 @@ sys.path.insert(0, str(ROOT))
 from extraction.adi import AdiLayoutExtractor  # noqa: E402
 from extraction.base import threshold  # noqa: E402
 from extraction.logs import AdiLogExtractor  # noqa: E402
-from extraction import to_rules  # noqa: E402
+from extraction import replay, to_rules  # noqa: E402
 
-UPLOADS = ROOT / "runs" / "uploads"
-CACHE = ROOT / "runs" / "ui_cache"
+STATE = Path(os.getenv("CIVICFLOW_STATE_DIR") or ROOT / "runs").resolve()
+UPLOADS = STATE / "uploads"
+CACHE = STATE / "ui_cache"       # responses from live calls only; replay never reads it
+DB = STATE / "civicflow_demo.db"
+SNAPSHOT = ROOT / "rules_engine" / "civicflow" / "review_page.html"
 ALLOWED = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".pdf"}
 
 app = Flask(__name__, static_folder=str(Path(__file__).parent / "static"), static_url_path="/static")
@@ -42,27 +49,41 @@ def is_log(name: str) -> bool:
 
 
 def cache_file(key: str, doc: str) -> Path:
-    """Logs are cached apart from tickets: the log call also asks Azure for key-value pairs."""
+    """Logs are cached apart from tickets."""
     return CACHE / (f"{key}.log.raw.json" if doc == "log" else f"{key}.raw.json")
 
 
-def sha(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()[:16]
+def live_enabled() -> bool:
+    return os.getenv("CIVICFLOW_LIVE") == "1"
 
 
-def seed_cache_from_eval_runs() -> int:
-    """Make responses saved by eval runs reusable here (keyed by image hash)."""
-    CACHE.mkdir(parents=True, exist_ok=True)
-    n = 0
-    saved = [(p, "ticket") for p in sorted((ROOT / "runs").glob("*/adi-layout/*.raw.json"))] +             [(p, "log") for p in sorted((ROOT / "runs" / "logs_raw").glob("*.raw.json"))]
-    for raw_path, doc in saved:
-        img = ROOT / "imgs" / f"{raw_path.name.split('.')[0]}.png"
-        if img.exists():
-            target = cache_file(sha(img.read_bytes()), doc)
-            if not target.exists():
-                target.write_bytes(raw_path.read_bytes())
-                n += 1
-    return n
+def history(ticket_id) -> list[dict]:
+    """What has already been saved for this ticket number (survives a page reload)."""
+    if not ticket_id or not DB.exists():
+        return []
+    conn = to_rules.connect(DB)
+    try:
+        rows = conn.execute("SELECT submission_id, line_no, flag, route, created_at FROM submissions "
+                            "WHERE ticket_id = ? ORDER BY submission_id", (str(ticket_id),)).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        conn.close()
+
+
+@app.get("/api/config")
+def api_config():
+    return jsonify(live_enabled=live_enabled())
+
+
+@app.get("/pm-review")
+def pm_review():
+    """Vasudev's PM review page, shown as built, with a label saying what it is."""
+    banner = ('<div role="note" style="background:#fff4ce;color:#323130;padding:10px 16px;text-align:center;'
+              'font:600 14px sans-serif">Static snapshot of the rules engine\'s PM review page (synthetic '
+              'CF-01 to CF-10). Not connected to this app: tickets you submit here do not appear, and '
+              'decisions stay in this browser only.</div>')
+    html = SNAPSHOT.read_text(encoding="utf-8")
+    return html.replace("<body>", "<body>" + banner, 1)
 
 
 @app.get("/")
@@ -72,10 +93,12 @@ def index():
 
 @app.get("/api/samples")
 def samples():
-    """Sample files for one document type: ?doc=ticket (default) or ?doc=log."""
-    want_log = request.args.get("doc") == "log"
+    """Sample files for one document type: ?doc=ticket (default) or ?doc=log.
+    Offline, only samples that have a saved result are offered."""
+    doc = "log" if request.args.get("doc") == "log" else "ticket"
     return jsonify(sorted(p.name for p in (ROOT / "imgs").iterdir()
-                          if p.suffix.lower() in ALLOWED and is_log(p.name) == want_log))
+                          if p.suffix.lower() in ALLOWED and is_log(p.name) == (doc == "log")
+                          and (live_enabled() or replay.fixture_for(p.name, doc))))
 
 
 @app.get("/samples/<path:name>")
@@ -97,38 +120,42 @@ def api_extract():
     if ext not in ALLOWED:
         return jsonify(error=f"unsupported file type {ext}"), 400
     data = f.read()
-    key = sha(data)
+    key = replay.key_for(data)
     UPLOADS.mkdir(parents=True, exist_ok=True)
     stored = UPLOADS / f"{key}{ext}"
     stored.write_bytes(data)
     doc = "log" if request.form.get("doc") == "log" else "ticket"
     ex = EXTRACTORS[doc]
-    cache_path = cache_file(key, doc)
-    offline = request.form.get("offline") == "1"
+    live = request.form.get("offline") == "0"
+    if live and not live_enabled():
+        return jsonify(error="live Azure calls are off; start the server with CIVICFLOW_LIVE=1"), 403
 
-    source, note, t0 = "azure", None, time.perf_counter()
-    if offline:
-        if not cache_path.exists():
-            return jsonify(error="offline mode: no saved result for this file"), 404
-        raw, source = json.loads(cache_path.read_text(encoding="utf-8")), "saved"
-    else:
+    raw, source, note, raw_path, t0 = None, "replay", None, None, time.perf_counter()
+    if live:
         try:
             raw = ex.analyze(stored)
             CACHE.mkdir(parents=True, exist_ok=True)
-            cache_path.write_text(json.dumps(raw), encoding="utf-8")
+            raw_path = cache_file(key, doc)
+            raw_path.write_text(json.dumps(raw), encoding="utf-8")
+            source = "live"
         except Exception as e:  # network / quota problems during a demo
-            if not cache_path.exists():
-                return jsonify(error=f"Azure call failed: {type(e).__name__}: {e}"), 502
-            raw, source, note = json.loads(cache_path.read_text(encoding="utf-8")), "saved", f"Azure unavailable ({type(e).__name__})"
+            note = f"Azure unavailable ({type(e).__name__})"
+    if raw is None:
+        raw_path = replay.find(key, doc)
+        if raw_path is None:
+            return jsonify(error=note or "offline: no saved result for this file (samples only)"), 404
+        raw = replay.load(raw_path)
     elapsed = time.perf_counter() - t0
 
     result = ex.parse(raw, f.filename)
+    past = []
     if doc == "ticket":
-        result.raw_response_path = str(cache_path.relative_to(ROOT))
+        result.raw_response_path = str(raw_path.relative_to(ROOT) if raw_path.is_relative_to(ROOT) else raw_path)
+        past = history(result.lines[0].source_ticket_id.value) if result.lines else []
     pages = [{"width": p.get("width"), "height": p.get("height"), "unit": p.get("unit")} for p in raw.get("pages", [])]
     return jsonify(result=result.to_dict(), doc=doc, pages=pages, image_url=f"/uploads/{stored.name}", key=key,
                    is_pdf=ext == ".pdf", source=source, note=note, seconds=round(elapsed, 1),
-                   threshold=threshold())
+                   history=past, threshold=threshold())
 
 
 @app.post("/api/submit")
@@ -137,30 +164,48 @@ def api_submit():
 
     Values come from the saved extraction for this file (by hash), not from the browser.
     The browser only sends the person's review: which flagged fields they confirmed, and
-    any values they corrected (re-checked and normalized here).
+    any values they corrected (re-checked and normalized here), plus "confirmed": true,
+    the person's statement that they checked the ticket.
     """
-    body = request.get_json(silent=True) or {}
-    key, name = str(body.get("key", "")), str(body.get("filename", ""))
-    review = body.get("review") or {}
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify(error="bad request"), 400
+    key, name = str(body.get("key", "")), Path(str(body.get("filename", ""))).name
+    review = body.get("review", {})
     if not isinstance(review, dict) or not all(isinstance(v, dict) for v in review.values()):
         return jsonify(error="bad review payload"), 400
-    cache_path = CACHE / f"{key}.raw.json"
-    if not key.isalnum() or not cache_path.exists():
+    if body.get("confirmed") is not True:
+        return jsonify(error="confirm that you checked the values before sending"), 400
+    if not key.isalnum():
         return jsonify(error="analyze this ticket first"), 404
-    result = extractor.parse(json.loads(cache_path.read_text(encoding="utf-8")), name)
-    conn = to_rules.connect()
+    # use the same response the person was shown: a live one, or the saved sample
+    path = cache_file(key, "ticket") if body.get("source") == "live" else replay.find(key, "ticket")
+    if path is None or not path.exists():
+        return jsonify(error="analyze this ticket first"), 404
+    result = extractor.parse(json.loads(path.read_text(encoding="utf-8")), name)
+    conn = to_rules.connect(DB)
     try:
-        return jsonify(lines=to_rules.submit(conn, result, source_file=name, review=review),
-                       db=str(to_rules.DEMO_DB.relative_to(ROOT)))
+        lines = to_rules.submit(conn, result, source_file=name, review=review)
     except ValueError as e:
         return jsonify(error=str(e)), 422
     finally:
         conn.close()
+    # read back on a new connection: only report "saved" for rows that are really on disk
+    conn = to_rules.connect(DB)
+    try:
+        ids = [ln["submission_id"] for ln in lines]
+        marks = ",".join("?" * len(ids))
+        found = conn.execute(f"SELECT COUNT(*) FROM submissions WHERE submission_id IN ({marks})", ids).fetchone()[0]
+    finally:
+        conn.close()
+    if found != len(ids):
+        return jsonify(error="the submission was not found in the database after saving"), 500
+    return jsonify(lines=lines, saved=True, db=DB.name)
 
 
 @app.get("/api/submissions")
 def api_submissions():
-    conn = to_rules.connect()
+    conn = to_rules.connect(DB)
     try:
         rows = conn.execute("SELECT * FROM submissions ORDER BY submission_id DESC LIMIT 50").fetchall()
         return jsonify([dict(r) for r in rows])
@@ -171,11 +216,11 @@ def api_submissions():
 @app.post("/api/reset-db")
 def api_reset_db():
     """Start the demo database over (POs and invoices reloaded from the test pack)."""
-    to_rules.DEMO_DB.unlink(missing_ok=True)
-    to_rules.connect().close()
+    DB.unlink(missing_ok=True)
+    to_rules.connect(DB).close()
     return jsonify(ok=True)
 
 
 if __name__ == "__main__":
-    print(f"seeded {seed_cache_from_eval_runs()} saved results from eval runs")
+    print(f"live Azure calls: {'ENABLED' if live_enabled() else 'off (replaying saved samples)'}")
     app.run(host="127.0.0.1", port=5000, debug=False)

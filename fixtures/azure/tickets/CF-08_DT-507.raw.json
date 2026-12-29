@@ -1,0 +1,2287 @@
+{
+ "apiVersion": "2024-11-30",
+ "modelId": "prebuilt-layout",
+ "stringIndexType": "textElements",
+ "content": "CivicFlow Demo Supply\nDELIVERY TICKET\nTicket No .:\nDT-507\nPO No .:\nPO-5007\nProject:\nCF-DEMO-01\nDelivery Date:\n4 Nov 2026\nMaterial\nQuantity\nUnit\nPVC pipe 150 mm\n60\nm\nReceived by: Jalen",
+ "pages": [
+  {
+   "pageNumber": 1,
+   "angle": 0.26100221276283264,
+   "width": 1199,
+   "height": 1312,
+   "unit": "pixel",
+   "words": [
+    {
+     "content": "CivicFlow",
+     "polygon": [
+      227,
+      201,
+      392,
+      202,
+      392,
+      243,
+      227,
+      242
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 0,
+      "length": 9
+     }
+    },
+    {
+     "content": "Demo",
+     "polygon": [
+      403,
+      202,
+      501,
+      203,
+      501,
+      244,
+      402,
+      243
+     ],
+     "confidence": 0.991,
+     "span": {
+      "offset": 10,
+      "length": 4
+     }
+    },
+    {
+     "content": "Supply",
+     "polygon": [
+      511,
+      203,
+      630,
+      204,
+      630,
+      246,
+      510,
+      244
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 15,
+      "length": 6
+     }
+    },
+    {
+     "content": "DELIVERY",
+     "polygon": [
+      723,
+      215,
+      927,
+      213,
+      927,
+      254,
+      723,
+      255
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 22,
+      "length": 8
+     }
+    },
+    {
+     "content": "TICKET",
+     "polygon": [
+      938,
+      213,
+      1092,
+      211,
+      1092,
+      252,
+      938,
+      254
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 31,
+      "length": 6
+     }
+    },
+    {
+     "content": "Ticket",
+     "polygon": [
+      100,
+      360,
+      212,
+      361,
+      212,
+      397,
+      100,
+      396
+     ],
+     "confidence": 0.997,
+     "span": {
+      "offset": 38,
+      "length": 6
+     }
+    },
+    {
+     "content": "No",
+     "polygon": [
+      226,
+      361,
+      266,
+      361,
+      266,
+      397,
+      225,
+      397
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 45,
+      "length": 2
+     }
+    },
+    {
+     "content": ".:",
+     "polygon": [
+      273,
+      361,
+      303,
+      361,
+      303,
+      397,
+      273,
+      397
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 48,
+      "length": 2
+     }
+    },
+    {
+     "content": "DT-507",
+     "polygon": [
+      408,
+      363,
+      532,
+      363,
+      532,
+      399,
+      408,
+      398
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 51,
+      "length": 6
+     }
+    },
+    {
+     "content": "PO",
+     "polygon": [
+      102,
+      434,
+      154,
+      434,
+      154,
+      469,
+      102,
+      468
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 58,
+      "length": 2
+     }
+    },
+    {
+     "content": "No",
+     "polygon": [
+      168,
+      434,
+      208,
+      435,
+      208,
+      470,
+      168,
+      470
+     ],
+     "confidence": 0.991,
+     "span": {
+      "offset": 61,
+      "length": 2
+     }
+    },
+    {
+     "content": ".:",
+     "polygon": [
+      215,
+      435,
+      244,
+      435,
+      244,
+      470,
+      215,
+      470
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 64,
+      "length": 2
+     }
+    },
+    {
+     "content": "PO-5007",
+     "polygon": [
+      409,
+      436,
+      565,
+      436,
+      565,
+      472,
+      409,
+      471
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 67,
+      "length": 7
+     }
+    },
+    {
+     "content": "Project:",
+     "polygon": [
+      102,
+      504,
+      244,
+      505,
+      244,
+      544,
+      101,
+      543
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 75,
+      "length": 8
+     }
+    },
+    {
+     "content": "CF-DEMO-01",
+     "polygon": [
+      409,
+      507,
+      641,
+      508,
+      641,
+      542,
+      408,
+      541
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 84,
+      "length": 10
+     }
+    },
+    {
+     "content": "Delivery",
+     "polygon": [
+      103,
+      574,
+      251,
+      575,
+      251,
+      612,
+      102,
+      610
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 95,
+      "length": 8
+     }
+    },
+    {
+     "content": "Date:",
+     "polygon": [
+      263,
+      575,
+      362,
+      576,
+      362,
+      611,
+      263,
+      612
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 104,
+      "length": 5
+     }
+    },
+    {
+     "content": "4",
+     "polygon": [
+      409,
+      575,
+      431,
+      576,
+      431,
+      609,
+      408,
+      609
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 110,
+      "length": 1
+     }
+    },
+    {
+     "content": "Nov",
+     "polygon": [
+      445,
+      576,
+      511,
+      576,
+      511,
+      610,
+      445,
+      609
+     ],
+     "confidence": 0.993,
+     "span": {
+      "offset": 112,
+      "length": 3
+     }
+    },
+    {
+     "content": "2026",
+     "polygon": [
+      523,
+      576,
+      612,
+      576,
+      612,
+      610,
+      523,
+      610
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 116,
+      "length": 4
+     }
+    },
+    {
+     "content": "Material",
+     "polygon": [
+      121,
+      719,
+      270,
+      719,
+      270,
+      753,
+      121,
+      753
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 121,
+      "length": 8
+     }
+    },
+    {
+     "content": "Quantity",
+     "polygon": [
+      695,
+      719,
+      851,
+      720,
+      851,
+      760,
+      694,
+      758
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 130,
+      "length": 8
+     }
+    },
+    {
+     "content": "Unit",
+     "polygon": [
+      959,
+      721,
+      1038,
+      721,
+      1038,
+      755,
+      959,
+      755
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 139,
+      "length": 4
+     }
+    },
+    {
+     "content": "PVC",
+     "polygon": [
+      122,
+      796,
+      190,
+      796,
+      190,
+      835,
+      122,
+      835
+     ],
+     "confidence": 0.998,
+     "span": {
+      "offset": 144,
+      "length": 3
+     }
+    },
+    {
+     "content": "pipe",
+     "polygon": [
+      203,
+      796,
+      273,
+      797,
+      273,
+      836,
+      203,
+      836
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 148,
+      "length": 4
+     }
+    },
+    {
+     "content": "150",
+     "polygon": [
+      287,
+      797,
+      346,
+      797,
+      346,
+      836,
+      287,
+      836
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 153,
+      "length": 3
+     }
+    },
+    {
+     "content": "mm",
+     "polygon": [
+      360,
+      797,
+      422,
+      797,
+      422,
+      835,
+      359,
+      836
+     ],
+     "confidence": 0.999,
+     "span": {
+      "offset": 157,
+      "length": 2
+     }
+    },
+    {
+     "content": "60",
+     "polygon": [
+      750,
+      800,
+      796,
+      799,
+      796,
+      833,
+      750,
+      833
+     ],
+     "confidence": 0.996,
+     "span": {
+      "offset": 160,
+      "length": 2
+     }
+    },
+    {
+     "content": "m",
+     "polygon": [
+      984,
+      808,
+      1018,
+      808,
+      1018,
+      834,
+      984,
+      834
+     ],
+     "confidence": 0.994,
+     "span": {
+      "offset": 163,
+      "length": 1
+     }
+    },
+    {
+     "content": "Received",
+     "polygon": [
+      92,
+      1054,
+      249,
+      1053,
+      248,
+      1095,
+      92,
+      1094
+     ],
+     "confidence": 0.995,
+     "span": {
+      "offset": 165,
+      "length": 8
+     }
+    },
+    {
+     "content": "by:",
+     "polygon": [
+      263,
+      1053,
+      319,
+      1053,
+      319,
+      1095,
+      263,
+      1095
+     ],
+     "confidence": 0.992,
+     "span": {
+      "offset": 174,
+      "length": 3
+     }
+    },
+    {
+     "content": "Jalen",
+     "polygon": [
+      427,
+      998,
+      788,
+      992,
+      788,
+      1101,
+      427,
+      1114
+     ],
+     "confidence": 0.458,
+     "span": {
+      "offset": 178,
+      "length": 5
+     }
+    }
+   ],
+   "lines": [
+    {
+     "content": "CivicFlow Demo Supply",
+     "polygon": [
+      227,
+      200,
+      629,
+      203,
+      629,
+      245,
+      227,
+      241
+     ],
+     "spans": [
+      {
+       "offset": 0,
+       "length": 21
+      }
+     ]
+    },
+    {
+     "content": "DELIVERY TICKET",
+     "polygon": [
+      723,
+      214,
+      1092,
+      211,
+      1092,
+      252,
+      723,
+      255
+     ],
+     "spans": [
+      {
+       "offset": 22,
+       "length": 15
+      }
+     ]
+    },
+    {
+     "content": "Ticket No .:",
+     "polygon": [
+      100,
+      359,
+      303,
+      361,
+      303,
+      397,
+      100,
+      396
+     ],
+     "spans": [
+      {
+       "offset": 38,
+       "length": 12
+      }
+     ]
+    },
+    {
+     "content": "DT-507",
+     "polygon": [
+      408,
+      363,
+      532,
+      363,
+      532,
+      398,
+      408,
+      398
+     ],
+     "spans": [
+      {
+       "offset": 51,
+       "length": 6
+      }
+     ]
+    },
+    {
+     "content": "PO No .:",
+     "polygon": [
+      102,
+      434,
+      244,
+      435,
+      244,
+      470,
+      102,
+      469
+     ],
+     "spans": [
+      {
+       "offset": 58,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "content": "PO-5007",
+     "polygon": [
+      409,
+      436,
+      564,
+      436,
+      564,
+      471,
+      409,
+      471
+     ],
+     "spans": [
+      {
+       "offset": 67,
+       "length": 7
+      }
+     ]
+    },
+    {
+     "content": "Project:",
+     "polygon": [
+      102,
+      504,
+      244,
+      504,
+      244,
+      543,
+      101,
+      543
+     ],
+     "spans": [
+      {
+       "offset": 75,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "content": "CF-DEMO-01",
+     "polygon": [
+      409,
+      507,
+      640,
+      508,
+      640,
+      542,
+      408,
+      541
+     ],
+     "spans": [
+      {
+       "offset": 84,
+       "length": 10
+      }
+     ]
+    },
+    {
+     "content": "Delivery Date:",
+     "polygon": [
+      103,
+      573,
+      362,
+      575,
+      362,
+      612,
+      102,
+      610
+     ],
+     "spans": [
+      {
+       "offset": 95,
+       "length": 14
+      }
+     ]
+    },
+    {
+     "content": "4 Nov 2026",
+     "polygon": [
+      408,
+      575,
+      612,
+      576,
+      612,
+      610,
+      408,
+      609
+     ],
+     "spans": [
+      {
+       "offset": 110,
+       "length": 10
+      }
+     ]
+    },
+    {
+     "content": "Material",
+     "polygon": [
+      121,
+      719,
+      270,
+      719,
+      270,
+      753,
+      121,
+      753
+     ],
+     "spans": [
+      {
+       "offset": 121,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "content": "Quantity",
+     "polygon": [
+      695,
+      719,
+      850,
+      720,
+      850,
+      759,
+      694,
+      758
+     ],
+     "spans": [
+      {
+       "offset": 130,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "content": "Unit",
+     "polygon": [
+      959,
+      721,
+      1038,
+      721,
+      1038,
+      755,
+      959,
+      754
+     ],
+     "spans": [
+      {
+       "offset": 139,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "content": "PVC pipe 150 mm",
+     "polygon": [
+      122,
+      796,
+      421,
+      797,
+      421,
+      836,
+      122,
+      835
+     ],
+     "spans": [
+      {
+       "offset": 144,
+       "length": 15
+      }
+     ]
+    },
+    {
+     "content": "60",
+     "polygon": [
+      750,
+      799,
+      795,
+      799,
+      795,
+      833,
+      750,
+      832
+     ],
+     "spans": [
+      {
+       "offset": 160,
+       "length": 2
+      }
+     ]
+    },
+    {
+     "content": "m",
+     "polygon": [
+      984,
+      807,
+      1018,
+      808,
+      1018,
+      834,
+      984,
+      834
+     ],
+     "spans": [
+      {
+       "offset": 163,
+       "length": 1
+      }
+     ]
+    },
+    {
+     "content": "Received by:",
+     "polygon": [
+      92,
+      1053,
+      319,
+      1053,
+      318,
+      1095,
+      92,
+      1094
+     ],
+     "spans": [
+      {
+       "offset": 165,
+       "length": 12
+      }
+     ]
+    },
+    {
+     "content": "Jalen",
+     "polygon": [
+      426,
+      997,
+      786,
+      991,
+      788,
+      1106,
+      427,
+      1114
+     ],
+     "spans": [
+      {
+       "offset": 178,
+       "length": 5
+      }
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 0,
+     "length": 183
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "rowCount": 4,
+   "columnCount": 2,
+   "cells": [
+    {
+     "rowIndex": 0,
+     "columnIndex": 0,
+     "content": "Ticket No .:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        87,
+        347,
+        383,
+        349,
+        382,
+        416,
+        87,
+        414
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 38,
+       "length": 12
+      }
+     ],
+     "elements": [
+      "/paragraphs/2"
+     ]
+    },
+    {
+     "rowIndex": 0,
+     "columnIndex": 1,
+     "content": "DT-507",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        383,
+        349,
+        664,
+        353,
+        662,
+        419,
+        382,
+        416
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 51,
+       "length": 6
+      }
+     ],
+     "elements": [
+      "/paragraphs/3"
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 0,
+     "content": "PO No .:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        87,
+        414,
+        382,
+        416,
+        382,
+        488,
+        86,
+        487
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 58,
+       "length": 8
+      }
+     ],
+     "elements": [
+      "/paragraphs/4"
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 1,
+     "content": "PO-5007",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        382,
+        416,
+        662,
+        419,
+        661,
+        491,
+        382,
+        488
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 67,
+       "length": 7
+      }
+     ],
+     "elements": [
+      "/paragraphs/5"
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 0,
+     "content": "Project:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        86,
+        487,
+        382,
+        488,
+        382,
+        559,
+        86,
+        558
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 75,
+       "length": 8
+      }
+     ],
+     "elements": [
+      "/paragraphs/6"
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 1,
+     "content": "CF-DEMO-01",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        382,
+        488,
+        661,
+        491,
+        659,
+        561,
+        382,
+        559
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 84,
+       "length": 10
+      }
+     ],
+     "elements": [
+      "/paragraphs/7"
+     ]
+    },
+    {
+     "rowIndex": 3,
+     "columnIndex": 0,
+     "content": "Delivery Date:",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        86,
+        558,
+        382,
+        559,
+        382,
+        624,
+        86,
+        622
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 95,
+       "length": 14
+      }
+     ],
+     "elements": [
+      "/paragraphs/8"
+     ]
+    },
+    {
+     "rowIndex": 3,
+     "columnIndex": 1,
+     "content": "4 Nov 2026",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        382,
+        559,
+        659,
+        561,
+        658,
+        626,
+        382,
+        624
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 110,
+       "length": 10
+      }
+     ],
+     "elements": [
+      "/paragraphs/9"
+     ]
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      95,
+      353,
+      642,
+      353,
+      642,
+      617,
+      95,
+      616
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 38,
+     "length": 82
+    }
+   ]
+  },
+  {
+   "rowCount": 2,
+   "columnCount": 3,
+   "cells": [
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 0,
+     "content": "Material",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        99,
+        698,
+        645,
+        698,
+        645,
+        778,
+        99,
+        777
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 121,
+       "length": 8
+      }
+     ],
+     "elements": [
+      "/paragraphs/10"
+     ]
+    },
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 1,
+     "content": "Quantity",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        645,
+        698,
+        898,
+        699,
+        899,
+        778,
+        645,
+        778
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 130,
+       "length": 8
+      }
+     ],
+     "elements": [
+      "/paragraphs/11"
+     ]
+    },
+    {
+     "kind": "columnHeader",
+     "rowIndex": 0,
+     "columnIndex": 2,
+     "content": "Unit",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        898,
+        699,
+        1091,
+        699,
+        1091,
+        779,
+        899,
+        778
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 139,
+       "length": 4
+      }
+     ],
+     "elements": [
+      "/paragraphs/12"
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 0,
+     "content": "PVC pipe 150 mm",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        99,
+        777,
+        645,
+        778,
+        645,
+        864,
+        99,
+        862
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 144,
+       "length": 15
+      }
+     ],
+     "elements": [
+      "/paragraphs/13"
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 1,
+     "content": "60",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        645,
+        778,
+        899,
+        778,
+        899,
+        865,
+        645,
+        864
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 160,
+       "length": 2
+      }
+     ],
+     "elements": [
+      "/paragraphs/14"
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 2,
+     "content": "m",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        899,
+        778,
+        1091,
+        779,
+        1092,
+        867,
+        899,
+        865
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 163,
+       "length": 1
+      }
+     ],
+     "elements": [
+      "/paragraphs/15"
+     ]
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      96,
+      695,
+      1094,
+      697,
+      1094,
+      869,
+      95,
+      867
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 121,
+     "length": 43
+    }
+   ]
+  }
+ ],
+ "paragraphs": [
+  {
+   "spans": [
+    {
+     "offset": 0,
+     "length": 21
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      227,
+      199,
+      629,
+      203,
+      629,
+      245,
+      227,
+      241
+     ]
+    }
+   ],
+   "content": "CivicFlow Demo Supply"
+  },
+  {
+   "spans": [
+    {
+     "offset": 22,
+     "length": 15
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      723,
+      214,
+      1092,
+      211,
+      1092,
+      252,
+      723,
+      255
+     ]
+    }
+   ],
+   "content": "DELIVERY TICKET"
+  },
+  {
+   "spans": [
+    {
+     "offset": 38,
+     "length": 12
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      87,
+      347,
+      383,
+      349,
+      382,
+      416,
+      87,
+      414
+     ]
+    }
+   ],
+   "content": "Ticket No .:"
+  },
+  {
+   "spans": [
+    {
+     "offset": 51,
+     "length": 6
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      383,
+      349,
+      664,
+      353,
+      662,
+      419,
+      382,
+      416
+     ]
+    }
+   ],
+   "content": "DT-507"
+  },
+  {
+   "spans": [
+    {
+     "offset": 58,
+     "length": 8
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      87,
+      414,
+      382,
+      416,
+      382,
+      488,
+      86,
+      487
+     ]
+    }
+   ],
+   "content": "PO No .:"
+  },
+  {
+   "spans": [
+    {
+     "offset": 67,
+     "length": 7
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      382,
+      416,
+      662,
+      419,
+      661,
+      491,
+      382,
+      488
+     ]
+    }
+   ],
+   "content": "PO-5007"
+  },
+  {
+   "spans": [
+    {
+     "offset": 75,
+     "length": 8
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      86,
+      487,
+      382,
+      488,
+      382,
+      559,
+      86,
+      558
+     ]
+    }
+   ],
+   "content": "Project:"
+  },
+  {
+   "spans": [
+    {
+     "offset": 84,
+     "length": 10
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      382,
+      488,
+      661,
+      491,
+      659,
+      561,
+      382,
+      559
+     ]
+    }
+   ],
+   "content": "CF-DEMO-01"
+  },
+  {
+   "spans": [
+    {
+     "offset": 95,
+     "length": 14
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      86,
+      558,
+      382,
+      559,
+      382,
+      624,
+      86,
+      622
+     ]
+    }
+   ],
+   "content": "Delivery Date:"
+  },
+  {
+   "spans": [
+    {
+     "offset": 110,
+     "length": 10
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      382,
+      559,
+      659,
+      561,
+      658,
+      626,
+      382,
+      624
+     ]
+    }
+   ],
+   "content": "4 Nov 2026"
+  },
+  {
+   "spans": [
+    {
+     "offset": 121,
+     "length": 8
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      99,
+      698,
+      645,
+      698,
+      645,
+      778,
+      99,
+      777
+     ]
+    }
+   ],
+   "content": "Material"
+  },
+  {
+   "spans": [
+    {
+     "offset": 130,
+     "length": 8
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      645,
+      698,
+      898,
+      699,
+      899,
+      778,
+      645,
+      778
+     ]
+    }
+   ],
+   "content": "Quantity"
+  },
+  {
+   "spans": [
+    {
+     "offset": 139,
+     "length": 4
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      898,
+      699,
+      1091,
+      699,
+      1091,
+      779,
+      899,
+      778
+     ]
+    }
+   ],
+   "content": "Unit"
+  },
+  {
+   "spans": [
+    {
+     "offset": 144,
+     "length": 15
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      99,
+      777,
+      645,
+      778,
+      645,
+      864,
+      99,
+      862
+     ]
+    }
+   ],
+   "content": "PVC pipe 150 mm"
+  },
+  {
+   "spans": [
+    {
+     "offset": 160,
+     "length": 2
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      645,
+      778,
+      899,
+      778,
+      899,
+      865,
+      645,
+      864
+     ]
+    }
+   ],
+   "content": "60"
+  },
+  {
+   "spans": [
+    {
+     "offset": 163,
+     "length": 1
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      899,
+      778,
+      1091,
+      779,
+      1092,
+      867,
+      899,
+      865
+     ]
+    }
+   ],
+   "content": "m"
+  },
+  {
+   "spans": [
+    {
+     "offset": 165,
+     "length": 18
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      90,
+      1003,
+      786,
+      991,
+      788,
+      1107,
+      92,
+      1119
+     ]
+    }
+   ],
+   "content": "Received by: Jalen"
+  }
+ ],
+ "keyValuePairs": [
+  {
+   "key": {
+    "content": "Ticket No .:",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       100,
+       360,
+       303,
+       361,
+       303,
+       397,
+       100,
+       396
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 38,
+      "length": 12
+     }
+    ]
+   },
+   "value": {
+    "content": "DT-507",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       408,
+       362,
+       532,
+       363,
+       532,
+       399,
+       408,
+       398
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 51,
+      "length": 6
+     }
+    ]
+   },
+   "confidence": 0.996
+  },
+  {
+   "key": {
+    "content": "PO No .:",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       102,
+       433,
+       244,
+       435,
+       244,
+       470,
+       102,
+       469
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 58,
+      "length": 8
+     }
+    ]
+   },
+   "value": {
+    "content": "PO-5007",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       409,
+       435,
+       565,
+       436,
+       565,
+       472,
+       409,
+       471
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 67,
+      "length": 7
+     }
+    ]
+   },
+   "confidence": 0.997
+  },
+  {
+   "key": {
+    "content": "Project:",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       102,
+       504,
+       244,
+       505,
+       244,
+       544,
+       101,
+       543
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 75,
+      "length": 8
+     }
+    ]
+   },
+   "value": {
+    "content": "CF-DEMO-01",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       409,
+       507,
+       641,
+       508,
+       641,
+       542,
+       408,
+       541
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 84,
+      "length": 10
+     }
+    ]
+   },
+   "confidence": 0.997
+  },
+  {
+   "key": {
+    "content": "Delivery Date:",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       103,
+       573,
+       362,
+       576,
+       362,
+       613,
+       102,
+       611
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 95,
+      "length": 14
+     }
+    ]
+   },
+   "value": {
+    "content": "4 Nov 2026",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       408,
+       575,
+       612,
+       576,
+       612,
+       610,
+       408,
+       609
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 110,
+      "length": 10
+     }
+    ]
+   },
+   "confidence": 0.997
+  },
+  {
+   "key": {
+    "content": "Material",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       121,
+       719,
+       270,
+       719,
+       270,
+       753,
+       121,
+       753
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 121,
+      "length": 8
+     }
+    ]
+   },
+   "value": {
+    "content": "PVC pipe 150 mm",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       122,
+       796,
+       422,
+       797,
+       422,
+       837,
+       122,
+       835
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 144,
+      "length": 15
+     }
+    ]
+   },
+   "confidence": 0.997
+  },
+  {
+   "key": {
+    "content": "Quantity",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       695,
+       719,
+       851,
+       720,
+       851,
+       760,
+       694,
+       758
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 130,
+      "length": 8
+     }
+    ]
+   },
+   "value": {
+    "content": "60",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       750,
+       799,
+       796,
+       799,
+       796,
+       833,
+       750,
+       833
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 160,
+      "length": 2
+     }
+    ]
+   },
+   "confidence": 0.998
+  },
+  {
+   "key": {
+    "content": "Unit",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       959,
+       721,
+       1038,
+       721,
+       1038,
+       755,
+       959,
+       755
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 139,
+      "length": 4
+     }
+    ]
+   },
+   "value": {
+    "content": "m",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       984,
+       808,
+       1018,
+       808,
+       1018,
+       834,
+       984,
+       834
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 163,
+      "length": 1
+     }
+    ]
+   },
+   "confidence": 0.996
+  },
+  {
+   "key": {
+    "content": "Received by:",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       92,
+       1053,
+       319,
+       1053,
+       319,
+       1095,
+       92,
+       1095
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 165,
+      "length": 12
+     }
+    ]
+   },
+   "value": {
+    "content": "Jalen",
+    "boundingRegions": [
+     {
+      "pageNumber": 1,
+      "polygon": [
+       424,
+       998,
+       788,
+       989,
+       791,
+       1105,
+       427,
+       1114
+      ]
+     }
+    ],
+    "spans": [
+     {
+      "offset": 178,
+      "length": 5
+     }
+    ]
+   },
+   "confidence": 0.907
+  }
+ ],
+ "styles": [
+  {
+   "confidence": 1,
+   "spans": [
+    {
+     "offset": 178,
+     "length": 5
+    }
+   ],
+   "isHandwritten": true
+  }
+ ],
+ "contentFormat": "text",
+ "sections": [
+  {
+   "spans": [
+    {
+     "offset": 0,
+     "length": 183
+    }
+   ],
+   "elements": [
+    "/figures/0",
+    "/tables/0",
+    "/tables/1",
+    "/paragraphs/16"
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "1.1",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      114,
+      161,
+      1098,
+      163,
+      1096,
+      278,
+      111,
+      277
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 0,
+     "length": 37
+    }
+   ],
+   "elements": [
+    "/paragraphs/0",
+    "/paragraphs/1"
+   ]
+  }
+ ]
+}

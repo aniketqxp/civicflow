@@ -60,7 +60,7 @@ class Doc:
         return {"rowCount": len(rows), "columnCount": len(rows[0]), "cells": cells}
 
     def raw(self, tables, kvs=()):
-        return {"modelVersion": "2024-11-30", "content": self.content, "tables": tables, "keyValuePairs": list(kvs),
+        return {"apiVersion": "2024-11-30", "modelId": "prebuilt-layout", "content": self.content, "tables": tables, "keyValuePairs": list(kvs),
                 "pages": [{"pageNumber": 1, "words": self.words}]}
 
 
