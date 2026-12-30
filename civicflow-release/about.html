@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>CivicFlow: about this replay</title>
+<style>
+  body { margin:0; font:15px/1.55 "Segoe UI", system-ui, sans-serif; color:#323130; background:#fff; }
+  main { max-width:880px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+  a { color:#0067b8; }
+  img { max-width:100%; height:auto; border:1px solid #c8c6c4; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid #edebe9; }
+  td.n { font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">&larr; Open the replay</a></p>
+  <h1>CivicFlow: AI-read delivery tickets, checked by rules, approved by people</h1>
+  <p>A team prototype (Sheridan work-integrated learning, Fall 2026). This page covers Aniket's part: extraction, review screen and evaluation. All data is synthetic.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><b>Read.</b> Azure Document Intelligence (<code>prebuilt-layout</code> with key-value pairs) reads the image.</li>
+    <li><b>Map and flag.</b> The result becomes ticket fields. Low-confidence or unclear values are flagged.</li>
+    <li><b>Review.</b> A person confirms or edits, then states the values were checked.</li>
+    <li><b>Hand off.</b> The server validates the edits and passes the lines to the rules engine, which decides what happens next.</li>
+  </ol>
+  <p>In the replay: load the sample tickets, press <b>Analyze</b>, open <b>img3</b>, confirm the flagged field, tick the box and send. Editing works on screen, but edited values are only checked by the original server.</p>
+
+  <h2>The original app (screen captures)</h2>
+  <p>A quantity of <code>60abc</code> is refused and nothing is saved:</p>
+  <img src="capture-refused.jpg" alt="The original app refusing the quantity 60abc with a Not sent message">
+  <p>With a valid value, both lines are saved and wait for an invoice:</p>
+  <img src="capture-saved.jpg" alt="The original app showing a saved ticket awaiting its invoice">
+
+  <h2>Measured evidence (replay of saved responses, not live runs)</h2>
+  <table>
+    <tr><th>Measure</th><th>Result</th></tr>
+    <tr><td>Layout model, unique ticket fields, 5 tickets</td><td class="n">33/33</td></tr>
+    <tr><td>Invoice model, same fields (why layout was chosen)</td><td class="n">12/33</td></tr>
+    <tr><td>Tickets still needing a person to check a field</td><td class="n">3/5</td></tr>
+    <tr><td>Inspector-log fields, 5 logs</td><td class="n">152/152</td></tr>
+    <tr><td>Rules routing against the team answer key, 10 further cases not included here (consistency, <b>not</b> extraction accuracy)</td><td class="n">10/10</td></tr>
+  </table>
+  <p>Limits: a small synthetic set; the label mapping was written after seeing these layouts; no held-out, handwritten or real tickets; no production login, roles or payments.</p>
+
+  <h2>Credit</h2>
+  <ul>
+    <li><b>Aniket:</b> extraction, normalization and review flags, review screen, hand-off adapter, offline replay, evaluations.</li>
+    <li><b>Vasudev:</b> database, rules engine and project-manager review page.</li>
+    <li><b>Arpit:</b> Sprint 5 test pack and answer key.</li>
+    <li>AI assistance: Claude helped with code, ground-truth transcription and documentation.</li>
+  </ul>
+  <p>Teammates' source code and test-pack files are not part of this release; the sample inspector logs reuse some of the test pack's synthetic case values. Names of organisations and people on the sample images are made up for the samples.</p>
+</main>
+</body>
+</html>
