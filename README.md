@@ -1,7 +1,7 @@
 # CivicFlow
 
 Sheridan WIL prototype (Fall 2026). Delivery tickets are read by AI, checked by rules, and approved by people.
-All data is synthetic.
+All data is synthetic. The live browser-only demo is at https://civicflow.aniketshinde.dev.
 
 | Folder | What | Owner |
 |---|---|---|
