@@ -9,8 +9,8 @@ A Sheridan team project: delivery tickets and inspector logs are read by AI, che
 
 ## Where things live
 
-- Current version: the private repo `aniketqxp/civicflow`. Every task starts from it and ends in it.
-- Old unsorted changes: branches named `leftovers/<date>` in the private repo. Lines of work that never joined: `before-<date>/*`.
+- Current version: this public repo. Every task starts from it, and finished work goes straight into it.
+- Old unsorted changes: kept privately by the owner, not in this repo.
 - Data: Sample images and saved answers are in Git. Uploads, the demo database and sent inspector logs are written to `runs/`, which is not.
 
 ## Decisions
