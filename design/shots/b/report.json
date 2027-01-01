@@ -1,0 +1,57 @@
+{
+  "target": "file:///D:/Desktop/Main/Projects/civicflow/design/variants/b.html",
+  "design": null,
+  "palette": [],
+  "widths": {
+    "390": {
+      "screenshot": "D:\\Desktop\\Main\\Projects\\civicflow\\design\\shots\\b\\w390.png",
+      "distinctColors": 12,
+      "offPalette": [],
+      "fontFamilies": {
+        "Public Sans": 87
+      },
+      "trackedAllCaps": 0,
+      "radiusOver8px": 0,
+      "boxShadows": 1,
+      "gradients": 4,
+      "nestedCards": 0,
+      "animatedElements": 0,
+      "horizontalOverflow": true
+    },
+    "1024": {
+      "screenshot": "D:\\Desktop\\Main\\Projects\\civicflow\\design\\shots\\b\\w1024.png",
+      "distinctColors": 12,
+      "offPalette": [],
+      "fontFamilies": {
+        "Public Sans": 87
+      },
+      "trackedAllCaps": 0,
+      "radiusOver8px": 0,
+      "boxShadows": 1,
+      "gradients": 4,
+      "nestedCards": 0,
+      "animatedElements": 0,
+      "horizontalOverflow": false
+    },
+    "1440": {
+      "screenshot": "D:\\Desktop\\Main\\Projects\\civicflow\\design\\shots\\b\\w1440.png",
+      "distinctColors": 12,
+      "offPalette": [],
+      "fontFamilies": {
+        "Public Sans": 87
+      },
+      "trackedAllCaps": 0,
+      "radiusOver8px": 0,
+      "boxShadows": 1,
+      "gradients": 4,
+      "nestedCards": 0,
+      "animatedElements": 0,
+      "horizontalOverflow": false
+    }
+  },
+  "warnings": [
+    "No DESIGN.md palette found — off-palette check skipped.",
+    "4 gradient backgrounds",
+    "horizontal overflow at 390px"
+  ]
+}

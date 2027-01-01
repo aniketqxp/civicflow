@@ -40,6 +40,7 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
 .drop svg.i{width:32px;height:32px;stroke-width:.9;color:var(--primary)}
 .link{background:none;border:0;padding:0;color:var(--primary);cursor:pointer;font-size:inherit}
 .link:hover{color:var(--primary-press);text-decoration:underline}
+.link:disabled{color:var(--text-3);cursor:default;text-decoration:none}
 .rail-opts{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .toggle{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;user-select:none}
 .toggle input{position:absolute;opacity:0;width:1px;height:1px}
@@ -227,8 +228,10 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
       </label>
       <div class="rail-opts">
         <button class="link" id="samples" style="align-self:flex-start">Load sample tickets</button>
+        <button class="link" id="reset-demo" style="align-self:flex-start">Reset sent values</button>
         <label class="toggle"><input type="checkbox" id="offline"><i></i>Use saved results</label>
         <p class="note" id="offline-note" hidden>Replays earlier Azure runs. No Azure pages are used.</p>
+        <p class="note" id="reset-note" role="status" hidden></p>
       </div>
     </div>
     <div class="docs" id="docs" data-empty="No tickets yet"></div>
@@ -265,7 +268,6 @@ header h1 span{font-weight:400;color:var(--text-2);margin-left:10px;padding-left
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="values" data-t="Values" aria-selected="true">Values</button>
       <button class="tab" role="tab" data-tab="result" data-t="Result" aria-selected="false">Result</button>
-      <button class="tab" role="tab" data-tab="code" data-t="Code" aria-selected="false">Code</button>
     </div>
     <div class="pane" id="pane" role="tabpanel"></div>
   </section>
@@ -316,6 +318,26 @@ drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("
 $("#samples").addEventListener("click", async () => {
   const names = await (await fetch("/api/samples?doc=" + mode)).json();
   addFiles(await Promise.all(names.map(async n => new File([await (await fetch("/samples/" + n)).blob()], n, {type:"image/png"}))));
+});
+$("#reset-demo").addEventListener("click", async () => {
+  if (!window.confirm("Clear sent ticket and inspector log values so they can be sent again? Extracted documents and your field reviews will stay on screen.")) return;
+  const button = $("#reset-demo"), note = $("#reset-note");
+  button.disabled = true; note.hidden = true;
+  try{
+    const res = await fetch("/api/reset-db", {method:"POST"});
+    const raw = await res.text();
+    let data;
+    try { data = JSON.parse(raw); }
+    catch { throw new Error(`Server returned invalid JSON (HTTP ${res.status}).`); }
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    for (const kind of ["ticket", "log"]) for (const d of lists[kind]) { d.sub = null; d.submitting = false; }
+    note.textContent = "Sent values cleared. You can send them again.";
+    note.hidden = false;
+    refresh(true);
+  }catch(err){
+    note.textContent = `Could not reset sent values: ${err.message}`;
+    note.hidden = false;
+  }finally{ button.disabled = false; }
 });
 
 function addFiles(files){
@@ -405,7 +427,7 @@ function status(d){
     default: {
       const n = unresolved(d);
       return d.stats.fields === 0 ? `<span class="th-st">${I.err}No fields found</span>`
-        : locked(d) ? `<span class="th-st">${I.ok}Sent to rules</span>`
+      : locked(d) ? `<span class="th-st">${I.ok}${d.kind === "log" ? "Sent to handoff" : "Sent to rules"}</span>`
         : isLog(d.data.result) && !d.data.result.materials.length ? `<span class="th-st">${I.warn}No materials found</span>`
         : n ? `<span class="th-st">${I.warn}${n} to review</span>`
         : `<span class="th-st">${I.ok}${d.stats.review ? "Reviewed" : "Done"}</span>`;
@@ -527,12 +549,6 @@ function renderPane(){
     $("#dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"})); a.download = d.name.replace(/\.\w+$/, "") + ".json"; a.click(); };
     return;
   }
-  if (tab === "code"){
-    pane.innerHTML = `<div class="codebar"><span>Python ${I.chev}</span><span><button class="ibtn" id="copy" title="Copy">${I.copy}</button></span></div><pre class="code">${pyLines(d.name, d.kind)}</pre>`;
-    $("#copy").onclick = () => navigator.clipboard?.writeText($(".code").innerText.replace(/^\d+/gm, ""));
-    return;
-  }
-
   if (isLog(r)) return renderLog(d, pane);
   const es = entries(r);
   if (!es.length){ pane.innerHTML = `<div class="mbar warn">${I.warn}<p><b>No fields found.</b> The model did not find ticket fields on this document.</p></div>`; return; }
@@ -573,9 +589,16 @@ function renderLog(d, pane){
   html += tableGroup("Materials received", COLOR.materials, r.materials, MATS, "m", d, t80);
   html += tableGroup("Contractor resources", COLOR.resources, r.resources, RES, "c", d, t80);
   html += metaBlock(data, t80);
-  html += `<div class="rules"><h3>Rules check</h3><div class="mbar info" style="margin-bottom:16px">${I.info}<p><b>Not sent from this page yet.</b> The rules engine checks each Materials received row against the tickets it lists (rule 7). For now the rows go to it as a file (<code>python -m eval.export_logs_csv</code>). The Result tab has the JSON.</p></div></div>`;
+  html += logRulesBlock(d);
   pane.innerHTML = html;
   reveal(d, pane);
+}
+
+function logRulesBlock(d){
+  const n = unresolved(d);
+  const err = d.sub?.error ? `<div class="mbar err" style="margin-bottom:10px">${I.err}<p><b>Not sent.</b> ${esc(d.sub.error)}</p></div>` : "";
+  if (d.sub && !d.sub.error) return `<div class="rules"><h3>Rules check</h3><div class="mbar info">${I.info}<p><b>Inspector log sent.</b> ${d.sub.count} materials received row${d.sub.count === 1 ? "" : "s"} sent for review.</p></div></div>`;
+  return `<div class="rules"><h3>Rules check</h3>${err}<p class="hint">${n ? `<b>Confirm or correct ${n} flagged field${n > 1 ? "s" : ""} first.</b> ` : ""}Send the reviewed Materials received rows to the inspector log CSV handoff. The rules engine can load this file.</p><button class="btn-primary" id="submit"${d.submitting || n || d.editing || !d.data.result.materials.length ? " disabled" : ""}>${d.submitting ? "Sending…" : "Values checked, send inspector log"}</button></div>`;
 }
 
 function reveal(d, pane){
@@ -641,8 +664,12 @@ $("#pane").addEventListener("click", async e => {
   if (unresolved(d) || d.editing) return;
   d.submitting = true; rerender();
   try{
-    const res = await fetch("/api/submit", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({key:d.data.key, filename:d.name, review:d.rev || {}})});
-    const j = await res.json();
+    const isLogDoc = d.kind === "log";
+    const res = await fetch(isLogDoc ? "/api/submit-log" : "/api/submit", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({key:d.data.key, filename:d.name, review:d.rev || {}})});
+    const raw = await res.text();
+    let j;
+    try { j = JSON.parse(raw); }
+    catch { throw new Error(`Server returned invalid JSON (HTTP ${res.status}): ${raw.slice(0, 240) || "empty response"}`); }
     d.sub = res.ok ? j : {error: j.error || res.statusText};
   }catch(err){ d.sub = {error: err.message}; }
   d.submitting = false;
@@ -666,7 +693,7 @@ for (const root of [$("#pane"), $("#canvas")]){
   });
 }
 
-/* JSON and code views with line numbers */
+/* JSON view with line numbers */
 function jsonLines(obj){
   return JSON.stringify(obj, null, 2).split("\n").map(l => `<div>${esc(l)
     .replace(/^(\s*)(&quot;[^&]*?(?:&quot;))(?=:)/, '$1<span class="k">$2</span>')
@@ -674,30 +701,6 @@ function jsonLines(obj){
     .replace(/(: |^\s*)(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)(,?)$/, '$1<span class="n">$2</span>$3')
     .replace(/(: |^\s*)(true|false|null)(,?)$/, '$1<span class="b">$2</span>$3')}</div>`).join("");
 }
-function pyLines(name, kind){
-  const L = [
-    `<span class="c"># Send one ${kind === "log" ? "inspector log" : "ticket"} to the local CivicFlow extraction service</span>`,
-    `<span class="kw">import</span> requests`, ``,
-    `<span class="kw">with</span> open(<span class="s">"${esc(name)}"</span>, <span class="s">"rb"</span>) <span class="kw">as</span> f:`,
-    `    res = requests.post(<span class="s">"http://127.0.0.1:5000/api/extract"</span>, files={<span class="s">"file"</span>: f})`, ``,
-    `result = res.json()[<span class="s">"result"</span>]`,
-    `<span class="kw">for</span> line <span class="kw">in</span> result[<span class="s">"lines"</span>]:`,
-    `    <span class="kw">for</span> name, field <span class="kw">in</span> line.items():`,
-    `        <span class="kw">if</span> isinstance(field, dict):`,
-    `            flag = <span class="s">"REVIEW"</span> <span class="kw">if</span> field[<span class="s">"needs_review"</span>] <span class="kw">else</span> <span class="s">""</span>`,
-    `            print(name, field[<span class="s">"value"</span>], field[<span class="s">"confidence"</span>], flag)`,
-  ];
-  if (kind === "log") L.splice(4, 8,
-    `    res = requests.post(<span class="s">"http://127.0.0.1:5000/api/extract"</span>, files={<span class="s">"file"</span>: f}, data={<span class="s">"doc"</span>: <span class="s">"log"</span>})`, ``,
-    `log = res.json()[<span class="s">"result"</span>]`,
-    `print(log[<span class="s">"report_no"</span>][<span class="s">"value"</span>], log[<span class="s">"log_date"</span>][<span class="s">"value"</span>], log[<span class="s">"inspector"</span>][<span class="s">"value"</span>])`,
-    `<span class="kw">for</span> row <span class="kw">in</span> log[<span class="s">"materials"</span>] + log[<span class="s">"resources"</span>]:`,
-    `    <span class="kw">for</span> name, field <span class="kw">in</span> row.items():`,
-    `        flag = <span class="s">"REVIEW"</span> <span class="kw">if</span> field[<span class="s">"needs_review"</span>] <span class="kw">else</span> <span class="s">""</span>`,
-    `        print(name, field[<span class="s">"value"</span>], field[<span class="s">"confidence"</span>], flag)`);
-  return L.map(l => `<div>${l}</div>`).join("");
-}
-
 refresh(true);
 </script>
 </body>

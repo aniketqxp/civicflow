@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · Field book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Direction B: the inspector's field book beside the ticket. Ledger rules, carbon-copy blue ink,
+   field-book yellow used ONLY as a highlighter on values that disagree. Bold move = reconciliation row. */
+:root{
+  --paper:#ffffff; --graphite:#3a3a38; --graphite-2:#6b6b67; --graphite-3:#9a9a95;
+  --carbon:#2b4c9b; --carbon-tint:#eef2fa; --ledger:#d9dce1; --ledger-soft:#eceef1;
+  --highlighter:#f2d13a; --stamp:#b3261e; --ok:#2e7d32; --desk:#e9ebee;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--graphite);font:14px/20px "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{display:grid;grid-template-rows:52px 1fr}
+header{display:flex;align-items:center;gap:28px;padding:0 24px;border-bottom:2px solid var(--carbon)}
+h1{margin:0;font-size:17px;font-weight:700;color:var(--carbon)}
+.seg{display:flex;border:1px solid var(--ledger);border-radius:4px;overflow:hidden}
+.seg a{padding:5px 14px;color:var(--graphite);text-decoration:none;font-weight:500}
+.seg a.on{background:var(--carbon);color:#fff}
+.day{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--graphite-2)}
+.day b{color:var(--graphite)}
+.day .nav{display:flex;gap:4px}
+.day .nav span{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--ledger);border-radius:4px}
+.app{display:grid;grid-template-columns:minmax(380px,34%) 1fr;min-height:0}
+.sheet{background:var(--desk);padding:20px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.sheet .page{position:relative;flex:1;min-height:0;aspect-ratio:1086/1448;align-self:center;max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.sheet img{width:100%;height:100%;display:block}
+.sheet svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet rect{fill:none;stroke:var(--carbon);stroke-width:2.5}
+.sheet rect.hl{fill:rgba(242,209,58,.45);stroke:none}
+.sheet .cap{font-size:12px;color:var(--graphite-2);text-align:center}
+.book{overflow:auto;padding:24px 32px 40px}
+.head{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--graphite);border-bottom:1px solid var(--ledger)}
+.head div{padding:10px 12px 12px;border-right:1px solid var(--ledger)}
+.head div:last-child{border-right:0}
+.lbl{display:block;font-size:12px;color:var(--graphite-2)}
+.head b{font-size:18px;line-height:26px;font-weight:600}
+.conf{font-size:11px;color:var(--graphite-3)}
+h2{margin:28px 0 8px;font-size:15px;font-weight:700;display:flex;align-items:baseline;gap:10px}
+h2 small{font-weight:400;color:var(--graphite-2);font-size:13px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;font-weight:500;color:var(--graphite-2);padding:6px 10px;border-bottom:1px solid var(--graphite)}
+td{padding:9px 10px;border-bottom:1px solid var(--ledger);vertical-align:top}
+td.num{text-align:right}
+th.num{text-align:right}
+/* the bold move: each delivery reconciled across log, ticket, invoice and PO */
+.recon{margin-top:10px;border:1px solid var(--ledger);border-radius:4px}
+.recon-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ledger);background:var(--carbon-tint)}
+.recon-h b{font-weight:700;color:var(--carbon)}
+.tag{margin-left:auto;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px}
+.tag.hold{color:var(--stamp);border:1.5px solid var(--stamp)}
+.tag.ok{color:var(--ok);border:1.5px solid var(--ok)}
+.recon table th:first-child,.recon table td:first-child{width:150px;color:var(--graphite-2);white-space:nowrap}
+.recon td{border-bottom:1px solid var(--ledger-soft)}
+.recon tr:last-child td{border-bottom:0}
+mark{background:linear-gradient(transparent 12%,var(--highlighter) 12%,var(--highlighter) 88%,transparent 88%);color:inherit;padding:0 3px;margin:0 -3px}
+.note{display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--ledger);font-size:13px}
+.note p{margin:0;flex:1}
+.b{height:30px;padding:0 12px;border:1px solid var(--graphite-3);background:#fff;border-radius:4px;font:inherit;font-weight:600;font-size:13px}
+.b.pri{background:var(--carbon);border-color:var(--carbon);color:#fff}
+.foot{margin-top:28px;font-size:12px;color:var(--graphite-2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>CivicFlow</h1>
+  <nav class="seg"><a href="#">Delivery tickets</a><a href="#" class="on">Inspector logs</a></nav>
+  <div class="day"><div class="nav"><span>‹</span><span>›</span></div><span>Log <b>3 of 6</b></span><span>·</span><span><b>1</b> difference to settle</span></div>
+</header>
+<div class="app">
+  <section class="sheet">
+    <div class="page">
+      <img src="../../imgs/LOG_2026-11-09.png" alt="Inspector daily log, 9 Nov 2026">
+      <svg viewBox="0 0 1086 1448" preserveAspectRatio="none">
+        <rect class="hl" x="908" y="543" width="96" height="56"/>
+        <rect x="83" y="542" width="921" height="56"/>
+      </svg>
+    </div>
+    <div class="cap">LOG_2026-11-09.png · read by azure-di/prebuilt-layout</div>
+  </section>
+  <section class="book">
+    <div class="head">
+      <div><span class="lbl">Project</span><b>CF-DEMO-01</b> <span class="conf">99.7%</span></div>
+      <div><span class="lbl">Log date</span><b>9 Nov 2026</b> <span class="conf">99.7%</span></div>
+      <div><span class="lbl">Inspector</span><b>M. Chen</b> <span class="conf">99.5%</span></div>
+    </div>
+
+    <h2>Deliveries received <small>2 tickets, checked against invoice and PO</small></h2>
+    <div class="recon">
+      <div class="recon-h"><b>DT-504</b><span>HDPE conduit 50 mm · CivicFlow Demo Supply</span><span class="tag hold">Hold</span></div>
+      <table>
+        <tr><th></th><th>Quantity</th><th>Unit</th><th>Date</th></tr>
+        <tr><td>Inspector log</td><td>40</td><td><mark>m</mark></td><td>9 Nov</td></tr>
+        <tr><td>Ticket DT-504</td><td>40</td><td><mark>m</mark></td><td>9 Nov</td></tr>
+        <tr><td>Invoice INV-7104</td><td>40</td><td><mark>ea</mark></td><td>10 Nov</td></tr>
+        <tr><td>PO-5004</td><td>40</td><td><mark>m</mark></td><td>2 Nov</td></tr>
+      </table>
+      <div class="note"><p>The invoice bills <b>each</b>; the log, ticket and PO say <b>metres</b>.</p><button class="b">Edit log</button><button class="b pri">Send to PM</button></div>
+    </div>
+    <div class="recon">
+      <div class="recon-h"><b>DT-505</b><span>Granular base · CivicFlow Demo Supply</span><span class="tag ok">Agrees</span></div>
+      <table>
+        <tr><th></th><th>Quantity</th><th>Unit</th><th>Date</th></tr>
+        <tr><td>Inspector log</td><td>12.5</td><td>t</td><td>9 Nov</td></tr>
+        <tr><td>Ticket DT-505</td><td>12.5</td><td>t</td><td>9 Nov</td></tr>
+        <tr><td>Invoice INV-7105</td><td>12.5</td><td>t</td><td>10 Nov</td></tr>
+        <tr><td>PO-5005</td><td>15 <span class="conf">2.5 left</span></td><td>t</td><td>2 Nov</td></tr>
+      </table>
+    </div>
+
+    <h2>Labour on site <small>2 trades</small></h2>
+    <table>
+      <tr><th>Trade</th><th class="num">Workers</th><th class="num">Hours</th><th class="num">Person-hours</th></tr>
+      <tr><td>Electrical crew</td><td class="num">2</td><td class="num">8</td><td class="num">16</td></tr>
+      <tr><td>Equipment operator</td><td class="num">1</td><td class="num">6</td><td class="num">6</td></tr>
+    </table>
+    <p class="foot">Values are drafted by AI and checked by a person. The comparison above is a preview of rule 7, which belongs to the rules engine.</p>
+  </section>
+</div>
+</body>
+</html>
