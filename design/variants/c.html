@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Flagging tape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Direction C: walking a site where every problem has tape on it. Dense, table-first, keyboard-driven.
+   Bold move = flagging-tape tab on rows a person must look at, and a queue that jumps between them. */
+:root{
+  --stake:#ffffff; --asphalt:#2b2d31; --asphalt-2:#5f636b; --asphalt-3:#9aa0a8;
+  --chalk:#3b7dd8; --chalk-tint:#edf3fc; --grid:#e3e6ea; --grid-soft:#f1f3f5;
+  --tape-pink:#e8247a; --tape-pink-tint:#fde8f1; --marker:#e8650a; --clear:#2f8a46; --desk:#eef0f2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--stake);color:var(--asphalt);font:14px/20px "Atkinson Hyperlegible",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{display:grid;grid-template-rows:48px auto 1fr 36px}
+header{display:flex;align-items:center;gap:20px;padding:0 20px;border-bottom:1px solid var(--grid)}
+h1{margin:0;font-size:16px;font-weight:700}
+.tabs{display:flex;gap:4px}
+.tabs a{padding:5px 12px;border-radius:4px;color:var(--asphalt-2);text-decoration:none}
+.tabs a.on{background:var(--asphalt);color:#fff;font-weight:700}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--asphalt-2)}
+.bar{width:160px;height:6px;background:var(--grid);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:94%;background:var(--clear)}
+.doc{display:flex;align-items:center;gap:24px;padding:10px 20px;border-bottom:1px solid var(--grid);font-size:13px;color:var(--asphalt-2)}
+.doc b{color:var(--asphalt);font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:3px;font-weight:700;font-size:12px}
+.chip.pink{background:var(--tape-pink);color:#fff}
+.chip.orange{background:var(--marker);color:#fff}
+.main{display:grid;grid-template-columns:1fr 420px;min-height:0}
+.list{overflow:auto}
+table{width:100%;border-collapse:collapse}
+thead th{position:sticky;top:0;background:var(--stake);text-align:left;font-size:12px;font-weight:700;color:var(--asphalt-2);padding:8px 12px;border-bottom:1px solid var(--asphalt)}
+td{padding:7px 12px;border-bottom:1px solid var(--grid-soft);white-space:nowrap}
+td.sec{color:var(--asphalt-3);font-size:12px;width:96px}
+td.c{text-align:right;color:var(--asphalt-2);font-size:12px;width:70px}
+td.v{font-weight:700}
+td.s{width:150px;font-size:12px;color:var(--asphalt-2)}
+tr.grp td{background:var(--grid-soft);font-size:12px;font-weight:700;color:var(--asphalt-2);padding:5px 12px}
+/* the bold move: tape on the row, and the current row in the queue */
+tr.taped td:first-child{position:relative}
+tr.taped td:first-child::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;background:var(--tape-pink);
+  clip-path:polygon(0 0,100% 6%,100% 94%,0 100%)}
+tr.taped{background:var(--tape-pink-tint)}
+tr.cur{outline:2px solid var(--asphalt);outline-offset:-2px}
+tr.taped td.s{color:var(--tape-pink);font-weight:700}
+.fix{display:flex;gap:6px}
+.k{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--asphalt-3);border-bottom-width:2px;border-radius:3px;font-size:11px;font-weight:700;color:var(--asphalt)}
+.side{border-left:1px solid var(--grid);background:var(--desk);display:flex;flex-direction:column;min-height:0}
+.zoom{padding:14px 16px;border-bottom:1px solid var(--grid);background:var(--stake)}
+.zoom small{display:block;color:var(--asphalt-2);font-size:12px;margin-bottom:6px}
+.crop{height:84px;background:url(../../imgs/LOG_2026-11-09.png) no-repeat;background-size:1086px 1448px;background-position:-658px -529px;border:1px solid var(--grid);position:relative;overflow:hidden}
+.crop::after{content:"";position:absolute;left:250px;top:14px;width:96px;height:56px;border:3px solid var(--tape-pink)}
+.why{margin-top:10px;font-size:13px}
+.why b{color:var(--tape-pink)}
+.acts{display:flex;gap:8px;margin-top:10px}
+.b{height:30px;padding:0 10px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--asphalt-3);background:#fff;border-radius:4px;font:inherit;font-size:13px;font-weight:700}
+.b.pri{background:var(--asphalt);border-color:var(--asphalt);color:#fff}
+.b.pri .k{color:#fff;border-color:#fff}
+.page{flex:1;min-height:0;padding:16px;display:flex;justify-content:center}
+.page div{position:relative;height:100%;aspect-ratio:1086/1448;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.page img{width:100%;height:100%;display:block}
+.page svg{position:absolute;inset:0;width:100%;height:100%}
+footer{display:flex;align-items:center;gap:18px;padding:0 20px;border-top:1px solid var(--grid);font-size:12px;color:var(--asphalt-2)}
+footer span{display:inline-flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>CivicFlow</h1>
+  <nav class="tabs"><a href="#">Delivery tickets</a><a href="#" class="on">Inspector logs</a></nav>
+  <div class="prog"><span>89 of 90 fields clear</span><div class="bar"><i></i></div><span><b style="color:var(--tape-pink)">1</b> taped</span></div>
+</header>
+<div class="doc"><b>LOG_2026-11-09</b><span>CF-DEMO-01</span><span>9 Nov 2026</span><span>M. Chen</span><span class="chip pink">1 to check</span><span style="margin-left:auto">Log 3 of 6</span></div>
+<div class="main">
+  <section class="list">
+    <table>
+      <thead><tr><th>Section</th><th>Field</th><th>Value</th><th style="text-align:right">Conf.</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="5">Header</td></tr>
+        <tr><td class="sec">Header</td><td>Project</td><td class="v">CF-DEMO-01</td><td class="c">99.7</td><td class="s">Clear</td></tr>
+        <tr><td class="sec">Header</td><td>Log date</td><td class="v">2026-11-09</td><td class="c">99.7</td><td class="s">Clear</td></tr>
+        <tr><td class="sec">Header</td><td>Inspector</td><td class="v">M. Chen</td><td class="c">99.5</td><td class="s">Clear</td></tr>
+        <tr class="grp"><td colspan="5">Deliveries · DT-504</td></tr>
+        <tr><td class="sec">Delivery 1</td><td>Supplier</td><td class="v">CivicFlow Demo Supply</td><td class="c">99.2</td><td class="s">Clear</td></tr>
+        <tr><td class="sec">Delivery 1</td><td>Material</td><td class="v">HDPE conduit 50 mm</td><td class="c">99.2</td><td class="s">Clear</td></tr>
+        <tr><td class="sec">Delivery 1</td><td>Qty verified</td><td class="v">40</td><td class="c">99.9</td><td class="s">Clear</td></tr>
+        <tr class="taped cur"><td class="sec">Delivery 1</td><td>Unit</td><td class="v">m</td><td class="c">99.3</td><td class="s">Invoice says ea</td></tr>
+        <tr class="grp"><td colspan="5">Deliveries · DT-505</td></tr>
+        <tr><td class="sec">Delivery 2</td><td>Supplier</td><td class="v">CivicFlow Demo Supply</td><td class="c">99.2</td><td class="s">Clear</td></tr>
+        <tr><td class="sec">Delivery 2</td><td>Material</td><td class="v">Granular base</td><td class="c">99.2</td><td class="s">Clear</td></tr>
+        <tr><td class="sec">Delivery 2</td><td>Qty verified</td><td class="v">12.5</td><td class="c">98.8</td><td class="s">Clear</td></tr>
+        <tr><td class="sec">Delivery 2</td><td>Unit</td><td class="v">t</td><td class="c">99.4</td><td class="s">Clear</td></tr>
+        <tr class="grp"><td colspan="5">Labour</td></tr>
+        <tr><td class="sec">Labour 1</td><td>Electrical crew</td><td class="v">2 workers · 8 h</td><td class="c">99.6</td><td class="s">Clear</td></tr>
+        <tr><td class="sec">Labour 2</td><td>Equipment operator</td><td class="v">1 worker · 6 h</td><td class="c">99.3</td><td class="s">Clear</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <aside class="side">
+    <div class="zoom">
+      <small>Delivery 1 · Unit, as written on the log</small>
+      <div class="crop"></div>
+      <p class="why">The log reads <b>m</b>. Invoice INV-7104 bills 40 <b>ea</b> for DT-504; PO-5004 is in m.</p>
+      <div class="acts"><button class="b pri"><span class="k">↵</span>Log is right</button><button class="b"><span class="k">E</span>Edit</button><button class="b"><span class="k">J</span>Next</button></div>
+    </div>
+    <div class="page"><div>
+      <img src="../../imgs/LOG_2026-11-09.png" alt="Inspector daily log, 9 Nov 2026">
+      <svg viewBox="0 0 1086 1448" preserveAspectRatio="none"><rect x="908" y="543" width="96" height="56" fill="rgba(232,36,122,.18)" stroke="#e8247a" stroke-width="5"/></svg>
+    </div></div>
+  </aside>
+</div>
+<footer><span><span class="k">J</span><span class="k">K</span> next / previous taped field</span><span><span class="k">↵</span> confirm</span><span><span class="k">E</span> edit</span><span><span class="k">]</span> next log</span><span style="margin-left:auto">Values drafted by AI · a person clears every tape</span></footer>
+</body>
+</html>

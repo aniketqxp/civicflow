@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · DI Studio for city works</title>
+<style>
+/* Direction A: keep the DI Studio layout; tokens named for city works; one bold move = the "Checked by" stamp */
+:root{
+  --permit-blue:#0078d4; --permit-blue-dark:#005a9e; --permit-tint:#eff6fc;
+  --asphalt:#323130; --asphalt-2:#605e5c; --asphalt-3:#a19f9d;
+  --rule:#edebe9; --canvas:#f3f2f1; --white:#fff;
+  --caution:#fff4ce; --caution-ink:#797775; --inspected:#107c10; --red-line:#a4262c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--white);color:var(--asphalt);font:14px/20px "Segoe UI",-apple-system,Roboto,sans-serif}
+body{display:grid;grid-template-rows:48px 1fr}
+header{display:flex;align-items:center;gap:24px;padding:0 20px;border-bottom:1px solid var(--rule)}
+h1{margin:0;font-size:16px;font-weight:600}
+h1 span{font-weight:400;color:var(--asphalt-2);margin-left:10px;padding-left:10px;border-left:1px solid var(--rule)}
+.pivot{display:flex;gap:16px;height:100%}
+.pivot a{display:flex;align-items:center;position:relative;color:var(--asphalt);text-decoration:none}
+.pivot a.on{font-weight:600}
+.pivot a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--permit-blue)}
+.totals{margin-left:auto;display:flex;gap:20px;font-size:12px;color:var(--asphalt-2)}
+.totals b{color:var(--asphalt);margin-left:4px;font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:200px 1fr 440px;min-height:0}
+.rail{border-right:1px solid var(--rule);padding:12px 8px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.th{padding:8px;border:1px solid transparent;font-size:12px}
+.th.sel{border-color:var(--permit-blue);background:var(--permit-tint)}
+.th img{display:block;height:96px;margin:0 auto 6px;box-shadow:0 1.6px 3.6px rgba(0,0,0,.13)}
+.st{color:var(--asphalt-2);display:flex;gap:6px;align-items:center}
+.center{display:flex;flex-direction:column;min-height:0}
+.cmd{height:44px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--rule)}
+.btn{height:32px;padding:0 16px;border:1px solid var(--permit-blue);background:var(--permit-blue);color:#fff;font:inherit;font-weight:600;border-radius:2px}
+.canvas{flex:1;background:var(--canvas);display:flex;align-items:center;justify-content:center;padding:20px;min-height:0}
+.page{position:relative;height:100%;aspect-ratio:1086/1448;box-shadow:0 1.6px 3.6px rgba(0,0,0,.13)}
+.page img{width:100%;height:100%;display:block}
+.page svg{position:absolute;inset:0;width:100%;height:100%}
+.page rect{fill:rgba(255,235,59,.2);stroke-width:2}
+.page rect.hot{fill:rgba(0,120,212,.18);stroke-width:4}
+.panel{border-left:1px solid var(--rule);overflow:auto}
+.tabs{display:flex;gap:16px;height:44px;padding:0 16px;border-bottom:1px solid var(--rule)}
+.tabs span{display:flex;align-items:center;position:relative}
+.tabs .on{font-weight:600}.tabs .on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--permit-blue)}
+.fld{padding:12px 16px;border-bottom:1px solid var(--rule)}
+.top{display:flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%}
+.conf{margin-left:auto;font-size:12px;color:var(--asphalt-2);font-variant-numeric:tabular-nums}
+.val{margin:8px 0 0 22px;font-weight:600}
+.grp-h{padding:12px 16px 4px;display:flex;align-items:center;gap:8px}
+.row{display:grid;grid-template-columns:22px 1fr;margin:0 16px 0 22px;padding:6px 0;border-top:1px solid #e1dfdd}
+.row>span{color:var(--asphalt-2);padding-top:4px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.cell small{display:block;color:var(--asphalt-2);font-size:12px}
+.cell b{font-weight:600}
+.cell.wide{grid-column:1/-1}
+.cell.flag b{color:var(--red-line)}
+.warn{margin:8px 16px 8px 44px;padding:8px 12px;background:var(--caution);font-size:12px;line-height:16px;display:flex;gap:8px}
+.warn svg{flex:none;color:var(--caution-ink)}
+.acts{display:flex;gap:8px;margin-top:8px}
+.b2{height:24px;padding:0 10px;border:1px solid #8a8886;background:#fff;font:inherit;font-size:12px;font-weight:600;border-radius:2px}
+/* the bold move: a person's check, stamped like an inspector's initials */
+.stamp{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0 22px;padding:3px 10px 3px 6px;border:1.5px solid var(--inspected);color:var(--inspected);border-radius:3px;font-size:12px;font-weight:600;transform:rotate(-1.5deg)}
+.stamp i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--inspected);color:#fff;font-size:11px}
+.meta{padding:12px 16px 24px;font-size:12px;color:var(--asphalt-2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>CivicFlow<span>Document extraction</span></h1>
+  <nav class="pivot"><a href="#">Delivery tickets</a><a href="#" class="on">Inspector logs</a></nav>
+  <div class="totals"><span>Logs<b>6</b></span><span>Fields<b>90</b></span><span>To review<b>1</b></span><span>Checked<b>4</b></span></div>
+</header>
+<div class="app">
+  <aside class="rail">
+    <div class="th sel"><img src="../../imgs/LOG_2026-11-09.png" alt="">LOG_2026-11-09.png<div class="st">1 to review</div></div>
+    <div class="th"><img src="../../imgs/LOG_2026-11-10.png" alt="">LOG_2026-11-10.png<div class="st" style="color:var(--inspected)">Checked by A.S.</div></div>
+    <div class="th"><img src="../../imgs/LOG_2026-11-11.png" alt="">LOG_2026-11-11.png<div class="st">Done</div></div>
+  </aside>
+  <section class="center">
+    <div class="cmd"><button class="btn">Analyze</button></div>
+    <div class="canvas">
+      <div class="page">
+        <img src="../../imgs/LOG_2026-11-09.png" alt="Inspector daily log, 9 Nov 2026">
+        <svg viewBox="0 0 1086 1448" preserveAspectRatio="none">
+          <rect x="202" y="328" width="155" height="30" stroke="#d13438"/>
+          <rect x="519" y="331" width="138" height="28" stroke="#8cbd18"/>
+          <rect x="865" y="332" width="98" height="28" stroke="#ffaa44"/>
+          <rect x="83" y="542" width="921" height="56" stroke="#0078d4"/>
+          <rect class="hot" x="908" y="543" width="96" height="56" stroke="#a4262c"/>
+          <rect x="83" y="598" width="922" height="57" stroke="#0078d4"/>
+          <rect x="82" y="840" width="924" height="111" stroke="#8764b8"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="tabs"><span class="on">Values</span><span>Result</span><span>Code</span></div>
+    <div class="fld"><div class="top"><i class="dot" style="background:#d13438"></i>Project<span class="conf">99.70%</span></div><div class="val">CF-DEMO-01</div></div>
+    <div class="fld"><div class="top"><i class="dot" style="background:#8cbd18"></i>Log date<span class="conf">99.70%</span></div><div class="val">2026-11-09</div>
+      <span class="stamp"><i>AS</i>Checked by A. Shinde · 10:42</span></div>
+    <div class="fld"><div class="top"><i class="dot" style="background:#ffaa44"></i>Inspector<span class="conf">99.50%</span></div><div class="val">M. Chen</div></div>
+    <div class="grp-h"><i class="dot" style="background:#0078d4"></i>Deliveries received (2)</div>
+    <div class="row"><span>1</span><div class="cells">
+      <div class="cell wide"><small>Material</small><b>HDPE conduit 50 mm</b></div>
+      <div class="cell"><small>Ticket number</small><b>DT-504</b></div>
+      <div class="cell"><small>Supplier</small><b>CivicFlow Demo Supply</b></div>
+      <div class="cell"><small>Qty verified</small><b>40</b></div>
+      <div class="cell flag"><small>Unit</small><b>m</b></div>
+    </div></div>
+    <div class="warn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M8 1.8 14.8 14H1.2zM8 6.2v4M8 11.9v.2"/></svg>
+      <div><b>Needs review.</b> Invoice INV-7104 bills 40 <b>ea</b> for DT-504; the log and the PO say 40 <b>m</b>.
+      <div class="acts"><button class="b2">Log is right</button><button class="b2">Edit</button></div></div></div>
+    <div class="row"><span>2</span><div class="cells">
+      <div class="cell wide"><small>Material</small><b>Granular base</b></div>
+      <div class="cell"><small>Ticket number</small><b>DT-505</b></div>
+      <div class="cell"><small>Supplier</small><b>CivicFlow Demo Supply</b></div>
+      <div class="cell"><small>Qty verified</small><b>12.5</b></div>
+      <div class="cell"><small>Unit</small><b>t</b></div>
+    </div></div>
+    <div class="grp-h" style="margin-top:8px"><i class="dot" style="background:#8764b8"></i>Labour on site (2)</div>
+    <div class="row"><span>1</span><div class="cells"><div class="cell wide"><small>Trade</small><b>Electrical crew</b></div><div class="cell"><small>Workers</small><b>2</b></div><div class="cell"><small>Hours</small><b>8</b></div></div></div>
+    <div class="row"><span>2</span><div class="cells"><div class="cell wide"><small>Trade</small><b>Equipment operator</b></div><div class="cell"><small>Workers</small><b>1</b></div><div class="cell"><small>Hours</small><b>6</b></div></div></div>
+    <div class="meta">Loaded from a saved result · azure-di/prebuilt-layout. Values are drafted by AI; a person checks and approves.</div>
+  </section>
+</div>
+</body>
+</html>

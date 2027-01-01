@@ -59,7 +59,24 @@ def connect(db_path: Path = DEMO_DB):
         conn = engine.connect(db_path)
         loader(conn, ENGINE_DIR / "CivicFlow_Sprint5_Test_Pack.xlsx")
         return conn
-    return engine.connect(db_path)
+    conn = engine.connect(db_path)
+    # Upgrade demo databases created by earlier UI versions. CREATE TABLE IF NOT
+    # EXISTS does not add columns, so the current rules engine would otherwise fail
+    # with an HTML 500 response when it queries route or writes the new audit fields.
+    migrations = {
+        "tickets": {
+            "invoice_id": "TEXT", "invoice_line": "INTEGER", "flag": "TEXT NOT NULL DEFAULT 'None'",
+            "route": "TEXT NOT NULL DEFAULT 'Hold'",
+        },
+        "submissions": {"all_flags": "TEXT NOT NULL DEFAULT ''"},
+    }
+    for table, columns in migrations.items():
+        existing = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+        for column, definition in columns.items():
+            if column not in existing:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+    conn.commit()
+    return conn
 
 
 def _load_test_pack_loader():

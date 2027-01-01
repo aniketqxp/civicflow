@@ -15,6 +15,7 @@ Uploads, live responses and the demo database go under runs/, or CIVICFLOW_STATE
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 import sys
@@ -28,13 +29,15 @@ sys.path.insert(0, str(ROOT))
 
 from extraction.adi import AdiLayoutExtractor  # noqa: E402
 from extraction.base import threshold  # noqa: E402
-from extraction.logs import AdiLogExtractor  # noqa: E402
+from extraction.logs import (AdiLogExtractor, INSPECTOR_LOG_COLUMNS, NORMALIZERS,  # noqa: E402
+                             to_inspector_rows)
 from extraction import replay, to_rules  # noqa: E402
 
 STATE = Path(os.getenv("CIVICFLOW_STATE_DIR") or ROOT / "runs").resolve()
 UPLOADS = STATE / "uploads"
 CACHE = STATE / "ui_cache"       # responses from live calls only; replay never reads it
 DB = STATE / "civicflow_demo.db"
+SENT_LOGS = STATE / "inspector_logs_sent.csv"   # same columns as handoff/inspector_logs_extracted.csv
 SNAPSHOT = ROOT / "rules_engine" / "civicflow" / "review_page.html"
 ALLOWED = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".pdf"}
 
@@ -46,6 +49,12 @@ EXTRACTORS = {"ticket": extractor, "log": AdiLogExtractor()}
 
 def is_log(name: str) -> bool:
     return Path(name).name.upper().startswith("IDL-")
+
+
+def is_current_sample(name: str) -> bool:
+    """The current demo set is the 10 CF tickets and 5 IDL inspector logs."""
+    upper = Path(name).name.upper()
+    return upper.startswith("CF-") or upper.startswith("IDL-")
 
 
 def cache_file(key: str, doc: str) -> Path:
@@ -97,7 +106,8 @@ def samples():
     Offline, only samples that have a saved result are offered."""
     doc = "log" if request.args.get("doc") == "log" else "ticket"
     return jsonify(sorted(p.name for p in (ROOT / "imgs").iterdir()
-                          if p.suffix.lower() in ALLOWED and is_log(p.name) == (doc == "log")
+                          if p.suffix.lower() in ALLOWED and is_current_sample(p.name)
+                          and is_log(p.name) == (doc == "log")
                           and (live_enabled() or replay.fixture_for(p.name, doc))))
 
 
@@ -169,9 +179,9 @@ def api_submit():
     """
     body = request.get_json(silent=True)
     if not isinstance(body, dict):
-        return jsonify(error="bad request"), 400
+        return jsonify(error="request body must be valid JSON"), 400
     key, name = str(body.get("key", "")), Path(str(body.get("filename", ""))).name
-    review = body.get("review", {})
+    review = body.get("review") or {}
     if not isinstance(review, dict) or not all(isinstance(v, dict) for v in review.values()):
         return jsonify(error="bad review payload"), 400
     if body.get("confirmed") is not True:
@@ -203,6 +213,63 @@ def api_submit():
     return jsonify(lines=lines, saved=True, db=DB.name)
 
 
+@app.post("/api/submit-log")
+def api_submit_log():
+    """Append a reviewed inspector log to a CSV the rules engine can load.
+
+    The current rules engine accepts inspector logs through its CSV loader; it does
+    not expose a live log submission API. Keep the same reviewed, validated handoff
+    format used by eval.export_logs_csv.
+    """
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify(error="request body must be valid JSON"), 400
+    key, name = str(body.get("key", "")), str(body.get("filename", ""))
+    review = body.get("review") or {}
+    path = None
+    if key.isalnum():  # the same response the person was shown: a live one, or the saved sample
+        path = cache_file(key, "log") if body.get("source") == "live" else replay.find(key, "log")
+    if path is None or not path.exists():
+        return jsonify(error="analyze this inspector log first"), 404
+    if not isinstance(review, dict) or not all(isinstance(v, dict) for v in review.values()):
+        return jsonify(error="bad review payload"), 400
+    log = EXTRACTORS["log"].parse(json.loads(path.read_text(encoding="utf-8")), name)
+    if log.warnings:
+        return jsonify(error="; ".join(log.warnings)), 422
+    fields = {f"h-{n}": getattr(log, n) for n in ("report_no", "log_date", "project_no", "inspector")}
+    fields.update({f"m{i}-{n}": f for i, row in enumerate(log.materials) for n, f in row.items()})
+    fields.update({f"c{i}-{n}": f for i, row in enumerate(log.resources) for n, f in row.items()})
+    unknown = sorted(set(review) - set(fields))
+    if unknown:
+        return jsonify(error=f"unknown review fields: {', '.join(unknown)}"), 400
+    unresolved = sorted(k for k, f in fields.items() if f.needs_review and k not in review)
+    if unresolved:
+        return jsonify(error=f"{len(unresolved)} flagged field(s) not yet confirmed or corrected: {', '.join(unresolved)}"), 422
+    for k, action in review.items():
+        f = fields[k]
+        if action.get("action") == "edited":
+            value, problem = NORMALIZERS[f.name](str(action.get("value", "")))
+            if value is None or problem:
+                return jsonify(error=f"{f.name}: {problem or 'empty value'}"), 422
+            f.value = value
+        elif action.get("action") == "confirmed":
+            if f.value is None and f.raw is None:
+                return jsonify(error=f"{k}: there is no value to confirm; edit it instead"), 422
+        else:
+            return jsonify(error=f"{k}: action must be 'confirmed' or 'edited'"), 400
+    rows = to_inspector_rows(log)
+    if not rows:
+        return jsonify(error="no materials received rows to send"), 422
+    SENT_LOGS.parent.mkdir(parents=True, exist_ok=True)
+    is_new = not SENT_LOGS.exists() or SENT_LOGS.stat().st_size == 0
+    with SENT_LOGS.open("a", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=INSPECTOR_LOG_COLUMNS)
+        if is_new:
+            writer.writeheader()
+        writer.writerows(rows)
+    return jsonify(rows=rows, count=len(rows), file=SENT_LOGS.name, destination="engine CSV handoff")
+
+
 @app.get("/api/submissions")
 def api_submissions():
     conn = to_rules.connect(DB)
@@ -215,10 +282,20 @@ def api_submissions():
 
 @app.post("/api/reset-db")
 def api_reset_db():
-    """Start the demo database over (POs and invoices reloaded from the test pack)."""
+    """Clear demo submissions and the sent inspector log rows; POs and invoices are loaded again."""
+    conn = to_rules.connect(DB)
+    try:
+        ticket_submissions = conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0]
+    finally:
+        conn.close()
     DB.unlink(missing_ok=True)
     to_rules.connect(DB).close()
-    return jsonify(ok=True)
+    log_rows = 0
+    if SENT_LOGS.exists():
+        with SENT_LOGS.open(newline="", encoding="utf-8") as fh:
+            log_rows = sum(1 for _ in csv.DictReader(fh))
+        SENT_LOGS.unlink()
+    return jsonify(ok=True, ticket_submissions=ticket_submissions, inspector_log_rows=log_rows)
 
 
 if __name__ == "__main__":
