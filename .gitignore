@@ -16,3 +16,7 @@ runs/*
 # teammate zips are kept unpacked in the repo instead (rules_engine/ is Vasudev's v02)
 *.zip
 rules_engine_v1/
+
+# This computer only
+.claude/settings.local.json
+node_modules/
