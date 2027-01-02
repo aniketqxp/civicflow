@@ -52,6 +52,7 @@ def normalize_edit(
     reference_fields: tuple[str, ...] = ("po_number", "source_ticket_id"),
     reference_list_fields: tuple[str, ...] = (),
     date_fields: tuple[str, ...] = ("date",),
+    echo_unreadable: bool = True,
 ) -> object:
     """A value typed by a person. Stricter than reading the AI: nothing is guessed or trimmed away."""
     if not isinstance(text, str) or not text.strip():
@@ -63,6 +64,8 @@ def normalize_edit(
         raise ValueError(f"{name}: '{text}' must be a plain positive number, without a unit")
     value, problem = (normalizers or normalize.NORMALIZERS)[name](text)
     if value is None:
+        if not echo_unreadable:
+            raise ValueError(f"{name}: {problem or 'empty value'}")
         raise ValueError(f"{name}: '{text}' can't be read")
     if problem:   # includes unrecognized units and ambiguous dates
         raise ValueError(f"{name}: {problem}" + (" (use YYYY-MM-DD)" if name in date_fields else ""))
