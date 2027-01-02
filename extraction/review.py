@@ -43,24 +43,35 @@ _QUANTITY = re.compile(r"(\d{1,3}(,\d{3})+|\d+)(\.\d+)?")
 _REFERENCE = re.compile(r"(?=.*\d)[A-Z0-9]+(-[A-Z0-9]+)*")   # PO-5001, DT-501
 
 
-def _normalize_edit(name: str, text) -> object:
+def normalize_edit(
+    name: str,
+    text,
+    *,
+    normalizers=None,
+    quantity_fields: tuple[str, ...] = ("quantity",),
+    reference_fields: tuple[str, ...] = ("po_number", "source_ticket_id"),
+    reference_list_fields: tuple[str, ...] = (),
+    date_fields: tuple[str, ...] = ("date",),
+) -> object:
     """A value typed by a person. Stricter than reading the AI: nothing is guessed or trimmed away."""
     if not isinstance(text, str) or not text.strip():
         raise ValueError(f"{name}: a corrected value must be non-empty text")
     text = text.strip()
     if len(text) > MAX_TEXT:
         raise ValueError(f"{name}: longer than {MAX_TEXT} characters")
-    if name == "quantity" and not _QUANTITY.fullmatch(text):
-        raise ValueError(f"quantity: '{text}' must be a plain positive number, without a unit")
-    value, problem = normalize.NORMALIZERS[name](text)
+    if name in quantity_fields and not _QUANTITY.fullmatch(text):
+        raise ValueError(f"{name}: '{text}' must be a plain positive number, without a unit")
+    value, problem = (normalizers or normalize.NORMALIZERS)[name](text)
     if value is None:
         raise ValueError(f"{name}: '{text}' can't be read")
     if problem:   # includes unrecognized units and ambiguous dates
-        raise ValueError(f"{name}: {problem}" + (" (use YYYY-MM-DD)" if name == "date" else ""))
-    if name == "quantity" and value <= 0:
-        raise ValueError("quantity: must be greater than zero")
-    if name in ("po_number", "source_ticket_id") and not _REFERENCE.fullmatch(value):
+        raise ValueError(f"{name}: {problem}" + (" (use YYYY-MM-DD)" if name in date_fields else ""))
+    if name in quantity_fields and value <= 0:
+        raise ValueError(f"{name}: must be greater than zero")
+    if name in reference_fields and not _REFERENCE.fullmatch(value):
         raise ValueError(f"{name}: '{text}' is not a reference number")
+    if name in reference_list_fields and not all(_REFERENCE.fullmatch(p) for p in value.split(", ")):
+        raise ValueError(f"{name}: '{text}' is not a valid ticket number list")
     return value
 
 
@@ -90,7 +101,7 @@ def apply_review(result: ExtractionResult, review: dict) -> list[dict]:
         if set(r) - ({"action", "value"} if action == "edited" else {"action"}):
             raise ValueError(f"{k}: unexpected data in review entry")
         if action == "edited":
-            edits[k] = _normalize_edit(k.split("-", 1)[1], r.get("value"))
+            edits[k] = normalize_edit(k.split("-", 1)[1], r.get("value"))
         elif fields[k].value is None and (fields[k].raw is None or "could not normalize" in fields[k].review_reasons):
             raise ValueError(f"{k}: there is no usable value to confirm; type the value")
 
