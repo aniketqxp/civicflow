@@ -32,7 +32,7 @@ from extraction.adi import AdiLayoutExtractor  # noqa: E402
 from extraction.base import threshold  # noqa: E402
 from extraction.logs import (AdiLogExtractor, INSPECTOR_LOG_COLUMNS, NORMALIZERS,  # noqa: E402
                              to_inspector_rows)
-from extraction.review import MAX_TEXT, _QUANTITY, _REFERENCE  # noqa: E402
+from extraction.review import normalize_edit  # noqa: E402
 from extraction import replay, to_rules  # noqa: E402
 
 STATE = Path(os.getenv("CIVICFLOW_STATE_DIR") or ROOT / "runs").resolve()
@@ -278,24 +278,18 @@ def api_submit_log():
         if set(action) - ({"action", "value"} if act == "edited" else {"action"}):
             return jsonify(error=f"{k}: unexpected data in review entry"), 400
         if act == "edited":
-            raw_val = action.get("value")
-            if not isinstance(raw_val, str) or not raw_val.strip():
-                return jsonify(error=f"{field_name}: a corrected value must be non-empty text"), 422
-            text = raw_val.strip()
-            if len(text) > MAX_TEXT:
-                return jsonify(error=f"{field_name}: longer than {MAX_TEXT} characters"), 422
-            if field_name in ("qty", "count") and not _QUANTITY.fullmatch(text):
-                return jsonify(error=f"{field_name}: '{text}' must be a plain positive number, without a unit"), 422
-            value, problem = NORMALIZERS[field_name](text)
-            if value is None or problem:
-                return jsonify(error=f"{field_name}: {problem or 'empty value'}"), 422
-            if field_name in ("qty", "count") and value <= 0:
-                return jsonify(error=f"{field_name}: must be greater than zero"), 422
-            if field_name in ("report_no", "project_no", "po_line") and not _REFERENCE.fullmatch(value):
-                return jsonify(error=f"{field_name}: '{text}' is not a reference number"), 422
-            if field_name == "ticket_nos" and not all(_REFERENCE.fullmatch(p) for p in value.split(", ")):
-                return jsonify(error=f"{field_name}: '{text}' is not a valid ticket number list"), 422
-            f.value = value
+            try:
+                f.value = normalize_edit(
+                    field_name,
+                    action.get("value"),
+                    normalizers=NORMALIZERS,
+                    quantity_fields=("qty", "count"),
+                    reference_fields=("report_no", "project_no", "po_line"),
+                    reference_list_fields=("ticket_nos",),
+                    date_fields=(),
+                )
+            except ValueError as e:
+                return jsonify(error=str(e)), 422
         else:
             if f.value is None and (f.raw is None or "could not normalize" in f.review_reasons):
                 return jsonify(error=f"{k}: there is no usable value to confirm; edit it instead"), 422
