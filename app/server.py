@@ -19,6 +19,7 @@ import csv
 import json
 import os
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -31,6 +32,7 @@ from extraction.adi import AdiLayoutExtractor  # noqa: E402
 from extraction.base import threshold  # noqa: E402
 from extraction.logs import (AdiLogExtractor, INSPECTOR_LOG_COLUMNS, NORMALIZERS,  # noqa: E402
                              to_inspector_rows)
+from extraction.review import MAX_TEXT, _QUANTITY, _REFERENCE  # noqa: E402
 from extraction import replay, to_rules  # noqa: E402
 
 STATE = Path(os.getenv("CIVICFLOW_STATE_DIR") or ROOT / "runs").resolve()
@@ -121,6 +123,36 @@ def uploads(name):
     return send_from_directory(UPLOADS, name)
 
 
+def _parse_submit_request(body, doc: str):
+    """Validate common request envelope and resolve the saved extraction path."""
+    if not isinstance(body, dict):
+        return None, (jsonify(error="request body must be valid JSON"), 400)
+    if "review" in body:
+        review = body["review"]
+        if not isinstance(review, dict) or not all(isinstance(k, str) and isinstance(v, dict) for k, v in review.items()):
+            return None, (jsonify(error="bad review payload"), 400)
+    else:
+        review = {}
+    if body.get("confirmed") is not True:
+        return None, (jsonify(error="confirm that you checked the values before sending"), 400)
+    source = body.get("source")
+    if source is not None and source not in ("replay", "live"):
+        return None, (jsonify(error="bad source"), 400)
+    filename = body.get("filename", "")
+    if not isinstance(filename, str):
+        return None, (jsonify(error="bad filename"), 400)
+    name = Path(filename).name
+    label = "inspector log" if doc == "log" else "ticket"
+    key = body.get("key")
+    if not isinstance(key, str) or not key.isalnum():
+        return None, (jsonify(error=f"analyze this {label} first"), 404)
+    # use the same response the person was shown: a live one, or the saved sample
+    path = cache_file(key, doc) if source == "live" else replay.find(key, doc)
+    if path is None or not path.exists():
+        return None, (jsonify(error=f"analyze this {label} first"), 404)
+    return (key, name, review, path), None
+
+
 @app.post("/api/extract")
 def api_extract():
     f = request.files.get("file")
@@ -129,21 +161,29 @@ def api_extract():
     ext = Path(f.filename).suffix.lower()
     if ext not in ALLOWED:
         return jsonify(error=f"unsupported file type {ext}"), 400
-    data = f.read()
-    key = replay.key_for(data)
-    UPLOADS.mkdir(parents=True, exist_ok=True)
-    stored = UPLOADS / f"{key}{ext}"
-    stored.write_bytes(data)
-    doc = "log" if request.form.get("doc") == "log" else "ticket"
-    ex = EXTRACTORS[doc]
+    raw_doc = request.form.get("doc")
+    if raw_doc in (None, "", "ticket"):
+        doc = "ticket"
+    elif raw_doc == "log":
+        doc = "log"
+    else:
+        return jsonify(error=f"unsupported document type {raw_doc}"), 400
     live = request.form.get("offline") == "0"
     if live and not live_enabled():
         return jsonify(error="live Azure calls are off; start the server with CIVICFLOW_LIVE=1"), 403
+    data = f.read()
+    if not data:
+        return jsonify(error="empty file"), 400
+    key = replay.key_for(data)
+    ex = EXTRACTORS[doc]
 
     raw, source, note, raw_path, t0 = None, "replay", None, None, time.perf_counter()
     if live:
         try:
-            raw = ex.analyze(stored)
+            with tempfile.TemporaryDirectory() as tmp_dir:
+                tmp_path = Path(tmp_dir) / f"{key}{ext}"
+                tmp_path.write_bytes(data)
+                raw = ex.analyze(tmp_path)
             CACHE.mkdir(parents=True, exist_ok=True)
             raw_path = cache_file(key, doc)
             raw_path.write_text(json.dumps(raw), encoding="utf-8")
@@ -158,6 +198,9 @@ def api_extract():
     elapsed = time.perf_counter() - t0
 
     result = ex.parse(raw, f.filename)
+    UPLOADS.mkdir(parents=True, exist_ok=True)
+    stored = UPLOADS / f"{key}{ext}"
+    stored.write_bytes(data)
     past = []
     if doc == "ticket":
         result.raw_response_path = str(raw_path.relative_to(ROOT) if raw_path.is_relative_to(ROOT) else raw_path)
@@ -177,21 +220,10 @@ def api_submit():
     any values they corrected (re-checked and normalized here), plus "confirmed": true,
     the person's statement that they checked the ticket.
     """
-    body = request.get_json(silent=True)
-    if not isinstance(body, dict):
-        return jsonify(error="request body must be valid JSON"), 400
-    key, name = str(body.get("key", "")), Path(str(body.get("filename", ""))).name
-    review = body.get("review") or {}
-    if not isinstance(review, dict) or not all(isinstance(v, dict) for v in review.values()):
-        return jsonify(error="bad review payload"), 400
-    if body.get("confirmed") is not True:
-        return jsonify(error="confirm that you checked the values before sending"), 400
-    if not key.isalnum():
-        return jsonify(error="analyze this ticket first"), 404
-    # use the same response the person was shown: a live one, or the saved sample
-    path = cache_file(key, "ticket") if body.get("source") == "live" else replay.find(key, "ticket")
-    if path is None or not path.exists():
-        return jsonify(error="analyze this ticket first"), 404
+    parsed, err = _parse_submit_request(request.get_json(silent=True), "ticket")
+    if err is not None:
+        return err
+    _, name, review, path = parsed
     result = extractor.parse(json.loads(path.read_text(encoding="utf-8")), name)
     conn = to_rules.connect(DB)
     try:
@@ -221,18 +253,10 @@ def api_submit_log():
     not expose a live log submission API. Keep the same reviewed, validated handoff
     format used by eval.export_logs_csv.
     """
-    body = request.get_json(silent=True)
-    if not isinstance(body, dict):
-        return jsonify(error="request body must be valid JSON"), 400
-    key, name = str(body.get("key", "")), str(body.get("filename", ""))
-    review = body.get("review") or {}
-    path = None
-    if key.isalnum():  # the same response the person was shown: a live one, or the saved sample
-        path = cache_file(key, "log") if body.get("source") == "live" else replay.find(key, "log")
-    if path is None or not path.exists():
-        return jsonify(error="analyze this inspector log first"), 404
-    if not isinstance(review, dict) or not all(isinstance(v, dict) for v in review.values()):
-        return jsonify(error="bad review payload"), 400
+    parsed, err = _parse_submit_request(request.get_json(silent=True), "log")
+    if err is not None:
+        return err
+    _, name, review, path = parsed
     log = EXTRACTORS["log"].parse(json.loads(path.read_text(encoding="utf-8")), name)
     if log.warnings:
         return jsonify(error="; ".join(log.warnings)), 422
@@ -247,16 +271,34 @@ def api_submit_log():
         return jsonify(error=f"{len(unresolved)} flagged field(s) not yet confirmed or corrected: {', '.join(unresolved)}"), 422
     for k, action in review.items():
         f = fields[k]
-        if action.get("action") == "edited":
-            value, problem = NORMALIZERS[f.name](str(action.get("value", "")))
-            if value is None or problem:
-                return jsonify(error=f"{f.name}: {problem or 'empty value'}"), 422
-            f.value = value
-        elif action.get("action") == "confirmed":
-            if f.value is None and f.raw is None:
-                return jsonify(error=f"{k}: there is no value to confirm; edit it instead"), 422
-        else:
+        field_name = k.split("-", 1)[1]
+        act = action.get("action")
+        if act not in ("confirmed", "edited"):
             return jsonify(error=f"{k}: action must be 'confirmed' or 'edited'"), 400
+        if set(action) - ({"action", "value"} if act == "edited" else {"action"}):
+            return jsonify(error=f"{k}: unexpected data in review entry"), 400
+        if act == "edited":
+            raw_val = action.get("value")
+            if not isinstance(raw_val, str) or not raw_val.strip():
+                return jsonify(error=f"{field_name}: a corrected value must be non-empty text"), 422
+            text = raw_val.strip()
+            if len(text) > MAX_TEXT:
+                return jsonify(error=f"{field_name}: longer than {MAX_TEXT} characters"), 422
+            if field_name in ("qty", "count") and not _QUANTITY.fullmatch(text):
+                return jsonify(error=f"{field_name}: '{text}' must be a plain positive number, without a unit"), 422
+            value, problem = NORMALIZERS[field_name](text)
+            if value is None or problem:
+                return jsonify(error=f"{field_name}: {problem or 'empty value'}"), 422
+            if field_name in ("qty", "count") and value <= 0:
+                return jsonify(error=f"{field_name}: must be greater than zero"), 422
+            if field_name in ("report_no", "project_no", "po_line") and not _REFERENCE.fullmatch(value):
+                return jsonify(error=f"{field_name}: '{text}' is not a reference number"), 422
+            if field_name == "ticket_nos" and not all(_REFERENCE.fullmatch(p) for p in value.split(", ")):
+                return jsonify(error=f"{field_name}: '{text}' is not a valid ticket number list"), 422
+            f.value = value
+        else:
+            if f.value is None and (f.raw is None or "could not normalize" in f.review_reasons):
+                return jsonify(error=f"{k}: there is no usable value to confirm; edit it instead"), 422
     rows = to_inspector_rows(log)
     if not rows:
         return jsonify(error="no materials received rows to send"), 422

@@ -17,7 +17,7 @@ def send(client, monkeypatch, tmp_path):  # noqa: F811
     flagged += [f"h-{n}" for n in ("report_no", "log_date", "project_no", "inspector") if getattr(log, n).needs_review]
     review = {k: {"action": "confirmed"} for k in flagged}
     return client.post("/api/submit-log", json={"key": data["key"], "filename": LOG, "review": review,
-                                                "source": data["source"]})
+                                                "confirmed": True, "source": data["source"]})
 
 
 def test_log_rows_are_saved_then_cleared_by_reset(client, monkeypatch, tmp_path):  # noqa: F811
@@ -31,7 +31,7 @@ def test_log_rows_are_saved_then_cleared_by_reset(client, monkeypatch, tmp_path)
 
 
 def test_unknown_log_is_refused(client):  # noqa: F811
-    assert client.post("/api/submit-log", json={"key": "0" * 16, "filename": LOG}).status_code == 404
+    assert client.post("/api/submit-log", json={"key": "0" * 16, "filename": LOG, "confirmed": True}).status_code == 404
 
 
 def test_samples_are_the_current_set(client):  # noqa: F811

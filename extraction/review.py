@@ -67,7 +67,10 @@ def _normalize_edit(name: str, text) -> object:
 def apply_review(result: ExtractionResult, review: dict) -> list[dict]:
     """Check the review covers every flagged field, apply corrections in place, and
     return one record per field per line for the audit table."""
-    review = review or {}
+    if review is None:
+        review = {}
+    if not isinstance(review, dict):
+        raise ValueError("bad review payload")
     known = {_key(n, i) for i in range(len(result.lines)) for n in HEADER_FIELDS + LINE_FIELDS}
     if bad := sorted(set(review) - known):
         raise ValueError(f"unknown review fields: {', '.join(bad)}")
