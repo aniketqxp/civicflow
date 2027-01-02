@@ -14,7 +14,7 @@ import pytest
 
 from app import server
 from extraction import replay
-from extraction.review import apply_review
+from extraction.review import apply_review, normalize_edit
 from extraction.schema import ExtractionResult
 from tests.test_offline import Doc
 from tests.test_replay import line as ticket_line
@@ -267,3 +267,33 @@ def test_submit_endpoints_reject_bad_source_and_filename(isolated_client, endpoi
         "key": "a" * 16, "filename": 123, "review": {}, "confirmed": True, "source": "replay",
     })
     assert r2.status_code == 400
+
+
+@pytest.mark.parametrize("problem, expected_msg", [
+    ("not a valid value", "material: not a valid value"),
+    (None, "material: empty value"),
+])
+def test_submit_log_none_normalizer_error_does_not_echo_raw_text(
+    isolated_client, tmp_path: Path, monkeypatch, problem, expected_msg
+):
+    raw_secret = "SENSITIVE-USER-INPUT-999"
+    key = _setup_synthetic_log(tmp_path, monkeypatch, _synthetic_log_raw(qty="40", qty_conf=0.50))
+    monkeypatch.setitem(server.NORMALIZERS, "material", lambda _text: (None, problem))
+
+    with pytest.raises(ValueError, match=f"^{expected_msg}$"):
+        normalize_edit("material", raw_secret, normalizers=server.NORMALIZERS, echo_unreadable=False)
+
+    r = isolated_client.post("/api/submit-log", json={
+        "key": key,
+        "filename": "synthetic_log.png",
+        "review": {
+            "m0-qty": {"action": "confirmed"},
+            "m0-material": {"action": "edited", "value": raw_secret},
+        },
+        "confirmed": True,
+        "source": "replay",
+    })
+    assert r.status_code == 422
+    assert r.get_json()["error"] == expected_msg
+    assert raw_secret not in r.get_json()["error"]
+    assert not server.SENT_LOGS.exists()

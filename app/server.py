@@ -287,6 +287,7 @@ def api_submit_log():
                     reference_fields=("report_no", "project_no", "po_line"),
                     reference_list_fields=("ticket_nos",),
                     date_fields=(),
+                    echo_unreadable=False,
                 )
             except ValueError as e:
                 return jsonify(error=str(e)), 422
